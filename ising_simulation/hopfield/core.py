@@ -117,10 +117,13 @@ class HopfieldNetwork:
         
         # Run updates until convergence or max_steps
         prev_state = self.state.copy()
-        
+
         # If async, we treat max_steps as number of full N-size sweeps equivalent
         total_updates = max_steps if mode == 'sync' else max_steps * self.n_neurons
-        
+
+        if mode == 'async' and self.is_fixed_point(self.state):
+            return self.state
+
         if mode == 'sync':
             for _ in range(max_steps):
                 self.state = self.update(self.state, mode='sync')
@@ -133,13 +136,24 @@ class HopfieldNetwork:
             for step in range(total_updates):
                 self.state = self.update(self.state, mode='async')
                 
-                # Check convergence every 'N' updates
+                # Check convergence every 'N' updates. Comparing against the
+                # previous state is not enough: N random picks with replacement
+                # miss any given neuron ~37% of the time, so an unchanged state
+                # can still hold unstable spins. Test every neuron instead.
                 if (step + 1) % check_interval == 0:
-                     if np.array_equal(self.state, prev_state):
+                     if self.is_fixed_point(self.state):
                          break
-                     prev_state = self.state.copy()
 
         return self.state
+
+    def is_fixed_point(self, state: np.ndarray) -> bool:
+        """
+        True if no neuron would change under the async update rule,
+        i.e. s_i == sign(h_i) for every i (with h_i == 0 mapped to +1,
+        matching update()).
+        """
+        h = self.W @ state
+        return bool(np.array_equal(state, np.where(h >= 0, 1, -1)))
 
     def compute_energy(self, state: np.ndarray) -> float:
         """

@@ -66,7 +66,7 @@ def run_experiment_1():
                     net.update(net.state, mode='async')
                 
                 # Check Convergence
-                if np.array_equal(net.state, prev_state):
+                if net.is_fixed_point(net.state):
                     steps_taken = epoch + 1
                     trace.append((epoch + 1, net.energy()))
                     break

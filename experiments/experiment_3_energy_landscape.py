@@ -164,7 +164,7 @@ def plot_recall_trajectories(net, pattern_N, pattern_O, L_grid, pca, proj_random
 
             state_history.append(net.state.copy())
 
-            if np.array_equal(net.state, prev_state):
+            if net.is_fixed_point(net.state):
                 break
             prev_state = net.state.copy()
 

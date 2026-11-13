@@ -86,15 +86,15 @@ matrix derived via the Hebbian rule. Using a simulated network of $N=100$
 binary neurons, we evaluate the capacity and robustness of the Hopfield
 architecture in storing and recalling orthographic patterns. We use five
 patterns (N, O, V, E, R) chosen for their visual diversity and mutual
-distinguishability. Quantitative analysis reveals a
-strict recall rate of $68.0\% \pm 6.7\%$ under 25\% input corruption, with
-average convergence achieved in 4.4 asynchronous steps to a stable energy
-minimum. Capacity testing demonstrates progressive degradation as the number
-of stored patterns approaches the Amit--Gutfreund--Sompolinsky theoretical
-limit of $\sim 0.138N$ (13.8 patterns), heavily influenced by pattern
-cross-correlation. Analysis of 500 recalls from random initial states reveals
-near-exact equipartition between stored and inverted attractors (201/201,
-40.2\% each), consistent with the $\Z_2$ symmetry of the Hebbian energy
+distinguishability. With a single stored pattern, strict recall is perfect
+(50 of 50 trials) under 25\% input corruption, converging to the energy
+minimum in 4.1 sweeps on average. Capacity testing shows perfect recall up to
+$P=3$, a first drop to $67.2\% \pm 2.3\%$ at $P=5$ driven by pattern
+cross-correlation, and progressive degradation as the number of stored
+patterns approaches the Amit--Gutfreund--Sompolinsky theoretical limit of
+$\sim 0.138N$ (13.8 patterns). Analysis of 500 recalls from random initial
+states reveals a near-equal split between stored and inverted attractors
+(206 vs.\ 201), consistent with the $\Z_2$ symmetry of the Hebbian energy
 function. By establishing a formal bridge between equilibrium thermodynamics
 and pattern recognition, this work lays the groundwork for the introduction
 of stochasticity and hidden variables in Phase~2.5.
@@ -321,9 +321,13 @@ capacity.
 
 To evaluate recall performance, a stored pattern is selected and subjected to
 a specific degree of uniform random noise (spin flipping). The network then
-executes asynchronous updates. Convergence is declared when the network
-completes a full sweep (100 sequential random updates) without a single spin
-changing state.
+executes asynchronous updates. Convergence is tested after every sweep (100
+random single-neuron updates) and declared only when the state is a true
+fixed point, i.e.\ $s_i = \text{sign}(h_i)$ for every neuron. Comparing the
+state before and after a sweep is not sufficient: because neurons are drawn
+with replacement, any given neuron is left unvisited with probability
+$(1-1/N)^N \approx 0.37$, so an unchanged state can still contain unstable
+spins.
 
 We define successful recall strictly as convergence to a state with Hamming
 distance below a small threshold from the stored target pattern. Convergence
@@ -360,14 +364,14 @@ To assess the basin of attraction for a stored memory, we trained the network
 on a single pattern (the letter `N') and evaluated its recovery against
 increasing levels of random corruption over 50 independent trials.
 
-As shown in Figure~\ref{fig:single_pattern}, the network demonstrates
-exceptional robustness up to a distinct threshold.
+As shown in Figure~\ref{fig:single_pattern}, recall is perfect until the
+corruption level reaches 50\%.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/exp1_single_pattern_results.png}
-    \caption{Recall performance vs.\ corruption level. (Left) Success rate
-    remains high up to 25\% corruption then declines. (Right) Convergence
+    \caption{Recall performance vs.\ corruption level. (Left) Strict success
+    is 100\% at 10\% and 25\% corruption and falls to 50\% at 50\% corruption. (Right) Convergence
     speed---recall completes within a few asynchronous update steps.}
     \label{fig:single_pattern}
 \end{figure*}
@@ -380,34 +384,32 @@ Table~\ref{tab:single_pattern}.
     \caption{Single-pattern recall performance (pattern `N', 50 trials per
     corruption level).}
     \label{tab:single_pattern}
-    \begin{tabular}{lrrr}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
         \toprule
         \textbf{Corruption} & \textbf{Strict} & \textbf{Inv.-Tolerant} & \textbf{SEM} \\
         \midrule
-        10\% & 74.0\% & 74.0\% & $\pm 6.3\%$ \\
-        25\% & 68.0\% & 68.0\% & $\pm 6.7\%$ \\
-        50\% & 46.0\% & 68.0\% & $\pm 7.1\%$ \\
+        10\% & 100.0\% & 100.0\% & $\pm 0.0\%$ \\
+        25\% & 100.0\% & 100.0\% & $\pm 0.0\%$ \\
+        50\% &  50.0\% & 100.0\% & $\pm 7.1\%$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-A striking pattern emerges at 50\% corruption: while 68.0\% of trials
-converged to either the stored pattern or its inverse, only 46.0\% retrieved
-the actual target. The 22-percentage-point gap quantifies the contribution of
-inverted-state retrieval---a known failure mode of Hebbian networks arising
-from the global spin-flip symmetry $E(s) = E(-s)$. The smaller inversion gap
-compared to typical Hopfield demonstrations reflects N's visual asymmetry:
-unlike a more symmetric letter, the inverted N is easier to distinguish from
-N itself, reducing the rate of inversion-driven false successes. Below 25\%
-corruption, the strict and tolerant metrics coincide, indicating that initial
-states remain within the correct basin of attraction. The bifurcation at 50\%
-reveals that strong corruption pushes initial states across the symmetry
-boundary between basins.
+These values match the exact result for a single stored pattern. With
+$W = \xi\xi^{T}/N$ (zero diagonal), the local field is
+$h_i = \xi_i\,(m - s_i\xi_i/N)$, where $m$ is the overlap of the current
+state with $\xi$. Any state with $m > 0$ therefore flows to $\xi$ and any
+state with $m < 0$ flows to $-\xi$; these are the only two fixed points.
+Corruption below 50\% leaves $m > 0$, so strict recall is guaranteed. At
+exactly 50\% corruption $m = 0$, the first few updates break the symmetry at
+random, and the network lands on the pattern or its inverse with equal
+probability: every trial converged to one of the two (100\% tolerant), and
+half of them to the target (50\% strict). This 50-percentage-point gap is the
+direct signature of the global spin-flip symmetry $E(s) = E(-s)$.
 
-In all cases where the network successfully retrieved the target or its
-inverse, the final measured energy was precisely $-48.90$ (averaging over
-trials), corresponding to the global minimum of the single-pattern energy
-well. The rapid convergence speed (under 5 sweeps) highlights the steepness
+In every trial the final energy was exactly $-49.50 = -(N-1)/2$, the global
+minimum of the single-pattern energy well. The rapid convergence speed (under 5 sweeps) highlights the steepness
 of the energy gradient near the attractor.
 
 Figure~\ref{fig:recovery} visually demonstrates this error-correction
@@ -439,8 +441,10 @@ letter patterns and measuring the mean recall accuracy under a standardized
     \label{fig:capacity}
 \end{figure*}
 
-As depicted in Figure~\ref{fig:capacity}, accuracy begins to degrade notably
-as $P$ increases. The measured mean accuracy profiles are summarized in
+As depicted in Figure~\ref{fig:capacity}, recall is perfect up to $P=3$ and
+degrades from $P=5$ onward. For $P \le 5$ the stored patterns are the letters
+N, O, V, E, R in that order; for $P > 5$ the remaining patterns are random and
+redrawn on every trial. The measured mean accuracy profiles are summarized in
 Table~\ref{tab:capacity}.
 
 \begin{table}[H]
@@ -452,33 +456,31 @@ Table~\ref{tab:capacity}.
         \toprule
         \textbf{Patterns ($P$)} & \textbf{Strict Success} & \textbf{SEM} \\
         \midrule
-        1  & 76.0\% & $\pm 6.1\%$ \\
-        2  & 72.0\% & $\pm 4.5\%$ \\
-        3  & 68.7\% & $\pm 3.8\%$ \\
-        5  & 48.8\% & $\pm 3.2\%$ \\
-        7  & 44.0\% & $\pm 2.7\%$ \\
-        10 & 31.4\% & $\pm 2.1\%$ \\
-        12 & 26.8\% & $\pm 1.8\%$ \\
-        14 & 18.0\% & $\pm 1.5\%$ \\
+        1  & 100.0\% & $\pm 0.0\%$ \\
+        2  & 100.0\% & $\pm 0.0\%$ \\
+        3  & 100.0\% & $\pm 0.0\%$ \\
+        5  &  67.2\% & $\pm 2.3\%$ \\
+        7  &  60.3\% & $\pm 2.1\%$ \\
+        10 &  52.0\% & $\pm 2.0\%$ \\
+        12 &  37.5\% & $\pm 1.7\%$ \\
+        14 &  24.9\% & $\pm 1.5\%$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-The SEM ranges from $\sim 1.5\%$ to $\sim 6.1\%$, providing meaningful
-uncertainty bounds. At the 25\% corruption level used here, strict and
-inversion-tolerant metrics coincide, consistent with the Experiment~1 finding
-that the inversion gap only emerges at higher corruption
-(Section~\ref{sec:single_pattern}). The capacity collapse pattern is monotonic
-and consistent with theory.
+At the 25\% corruption level used here, strict and inversion-tolerant metrics
+coincide, consistent with the Experiment~1 finding that the inversion gap
+only emerges at 50\% corruption (Section~\ref{sec:single_pattern}). The
+decline is monotonic, and accuracy falls below 50\% between $P=10$ and
+$P=12$, just under the theoretical limit of $P_{max} \approx 13.8$.
 
-The collapse in accuracy begins well before the theoretical limit of
-$P_{max} \approx 13.8$. This premature degradation is directly attributable to
-the non-orthogonality of the letter patterns. The pattern overlap analysis
-reveals significant cross-correlation, most notably between E and R
-(overlap = 0.48), which share a prominent vertical stroke and horizontal bar.
-Such correlations induce structural interference in the weight matrix, raising
-the energy floor of the attractors and substantially reducing the effective
-capacity.
+The first loss of accuracy, however, occurs much earlier: recall drops from
+100\% at $P=3$ to 67.2\% at $P=5$, the point at which both E and R are
+stored. The pattern overlap analysis reveals significant cross-correlation
+between these two letters (overlap = 0.48), which share a prominent vertical
+stroke and horizontal bar. Such correlations induce structural interference
+in the weight matrix and degrade recall well before the load at which random
+patterns would begin to fail.
 
 \subsection{Spurious States}
 \label{sec:spurious}
@@ -499,7 +501,7 @@ states when initialized from completely random noise configurations for a
 
 The quantitative breakdown of all 500 terminal states confirms that stored and
 inverted patterns consistently occupy the deepest energy wells, jointly
-accounting for 80.4\% of all trials (Table~\ref{tab:spurious_class}).
+accounting for 81.4\% of all trials (Table~\ref{tab:spurious_class}).
 
 \vspace{0.5em}
 \begin{table}[H]
@@ -511,22 +513,21 @@ accounting for 80.4\% of all trials (Table~\ref{tab:spurious_class}).
         \toprule
         \textbf{Category} & \textbf{Count} & \textbf{Percentage} \\
         \midrule
-        Stored patterns    & 201 & 40.2\% \\
+        Stored patterns    & 206 & 41.2\% \\
         Inverted patterns  & 201 & 40.2\% \\
-        Mixture states     &  48 &  9.6\% \\
-        Unknown attractors &  50 & 10.0\% \\
+        Mixture states     &  40 &  8.0\% \\
+        Unknown attractors &  53 & 10.6\% \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-A notable observation is the near-perfect symmetry between stored and
-inverted convergences: exactly 201 trials converged to each category (40.2\%
-each). This empirical equipartition is consistent with the theoretically
-expected $\Z_2$ symmetry $E(s) = E(-s)$ of the Hebbian energy function,
-which guarantees that a pattern and its inversion are energetically
-indistinguishable. While the symmetry follows mathematically from the zero
-bias and symmetric weight matrix, observing it quantitatively in finite
-samples provides useful validation of the simulation.
+Stored and inverted convergences are nearly balanced: 206 and 201 trials
+respectively. For 407 trials split at random between two equally likely
+outcomes the expected statistical fluctuation is about $\pm 10$, so a
+difference of 5 is fully consistent with the $\Z_2$ symmetry
+$E(s) = E(-s)$ of the Hebbian energy function, which guarantees that a
+pattern and its inversion are energetically indistinguishable and have basins
+of equal size.
 
 \begin{table}[H]
     \centering
@@ -542,29 +543,24 @@ samples provides useful validation of the simulation.
         Energy of O & $-50.10$ \\
         Energy of V & $-49.86$ \\
         \midrule
-        Mean energy: stored + inverted (visit-weighted) & $-48.81 \pm 0.08$ \\
+        Mean energy: stored + inverted (visit-weighted) & $-49.62 \pm 0.03$ \\
         Unweighted mean of stored energies & $-49.62$ \\
-        Mean energy: spurious states & $-39.17 \pm 0.45$ \\
+        Mean energy: spurious states & $-39.23 \pm 0.46$ \\
         \midrule
-        Energy gap (spurious vs.\ legitimate) & 9.65 \\
+        Energy gap (spurious vs.\ legitimate) & 10.39 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-We report two complementary measures of the ``legitimate'' energy scale. The
-visit-weighted mean ($-48.81 \pm 0.08$) reflects the average energy of all
-converged trials classified as stored or inverted, dominated by convergence
-frequency. The unweighted mean ($-49.62$) is the simple arithmetic average of
-the three stored pattern energies (N, O, V). The slight discrepancy arises
-because N has the highest energy of the three stored patterns ($-48.90$) and
-also attracts a disproportionate share of trials due to its broader basin of
-attraction.
+We report two measures of the ``legitimate'' energy scale. The visit-weighted
+mean ($-49.62 \pm 0.03$) is the average energy of all converged trials
+classified as stored or inverted. The unweighted mean ($-49.62$) is the
+simple arithmetic average of the three stored pattern energies (N, O, V).
+The two agree, indicating that the three patterns are visited with comparable
+frequency.
 
-The 9.65-unit energy gap quantifies how much shallower the spurious basins are
-compared to the stored attractors. This gap is notably larger than typical
-Hebbian network demonstrations on symmetric letter sets, indicating that the
-NOVER pattern set produces a particularly clean energy landscape with
-well-separated attractors. Spurious states, particularly mixture states formed
+The 10.39-unit energy gap quantifies how much shallower the spurious basins
+are compared to the stored attractors. Spurious states, particularly mixture states formed
 by overlapping patterns, settle at these intermediate energy levels. Inverted
 states, mathematically symmetric to the stored patterns, achieve identical
 global minimum energies.
@@ -681,28 +677,25 @@ emergent property of statistical mechanics.
 \label{sec:quant_agreement}
 
 Our experimental results validate the core operating principles of the
-Hopfield architecture. The network demonstrates robust single-pattern recall,
-maintaining a $68.0\% \pm 6.7\%$ strict success rate even when a quarter of
-the input data is destroyed.
+Hopfield architecture. Single-pattern recall is perfect when a quarter of the
+input is destroyed and splits evenly between the pattern and its inverse at
+50\% corruption, exactly as the single-pattern analysis predicts.
 
-However, the capacity analysis (Figure~\ref{fig:capacity}) underscores a
-critical limitation of the standard Hebbian learning rule. While the
-Amit--Gutfreund--Sompolinsky limit predicts a theoretical capacity of
-$\sim 13.8$ patterns for $N=100$, our network's accuracy crosses below 50\%
-between $P=3$ (68.7\%) and $P=5$ (48.8\%)---less than half the theoretical
-limit. This is not a failure of the theory, but rather a consequence of our
-training data. The theoretical $0.138N$ limit assumes purely orthogonal,
-random patterns. Natural data---like the letters of the alphabet---are highly
-correlated. This correlation induces structural interference in the weight
-matrix, raising the energy floor of the attractors and substantially reducing
-the effective capacity.
+The capacity analysis (Figure~\ref{fig:capacity}) shows two distinct effects.
+Accuracy falls below 50\% between $P=10$ (52.0\%) and $P=12$ (37.5\%), close
+to the Amit--Gutfreund--Sompolinsky value of $\sim 13.8$ patterns for
+$N=100$. That limit is derived for uncorrelated random patterns in the limit
+$N \to \infty$, so a smooth decline at $N=100$ under 25\% input corruption,
+rather than a sharp threshold, is expected. Separately, the standard Hebbian
+rule is sensitive to correlated data: recall first degrades at $P=5$, far
+below the limit, when the correlated pair E and R (overlap 0.48) is stored
+together. Natural data---like the letters of the alphabet---are correlated,
+and this correlation induces structural interference in the weight matrix.
 
 Additionally, the spurious states analysis (Section~\ref{sec:spurious})
-yielded a 201-vs-201 split between stored and inverted convergences,
-consistent with the $\Z_2$ symmetry that underlies both Hopfield networks and
-the original Ising model. While this symmetry is mathematically guaranteed by
-the zero-bias Hebbian energy function, observing near-exact equipartition in
-a finite sample provides empirical validation of the simulation dynamics.
+yielded a 206-vs-201 split between stored and inverted convergences, within
+the expected statistical fluctuation and consistent with the $\Z_2$ symmetry
+that underlies both Hopfield networks and the original Ising model.
 
 \subsection{Recall as Physical Equilibration}
 \label{sec:recall_equilibration}
@@ -764,14 +757,15 @@ Phase~2 has successfully accomplished all stated objectives:
 \begin{itemize}
     \item[$\checkmark$] Implemented Hebbian-trained Hopfield network with
     asynchronous recall dynamics
-    \item[$\checkmark$] Quantified single-pattern robustness ($68.0\% \pm
-    6.7\%$ strict recall at 25\% corruption)
-    \item[$\checkmark$] Mapped storage capacity behavior, observing collapse
-    well below the AGS theoretical limit due to pattern correlations
+    \item[$\checkmark$] Quantified single-pattern robustness (100\% strict
+    recall at 25\% corruption; 50\% strict, 100\% inversion-tolerant at 50\%)
+    \item[$\checkmark$] Mapped storage capacity behavior: perfect recall up to
+    $P=3$, a correlation-driven drop at $P=5$, and accuracy below 50\% near
+    the AGS theoretical limit
     \item[$\checkmark$] Identified and classified spurious attractors via
     500-trial random-initialization analysis
-    \item[$\checkmark$] Observed empirical $\Z_2$ equipartition (201/201
-    stored vs.\ inverted convergences), consistent with theoretical symmetry
+    \item[$\checkmark$] Observed a near-equal split between stored and
+    inverted convergences (206 vs.\ 201), consistent with $\Z_2$ symmetry
     \item[$\checkmark$] Visualized the energy landscape via PCA projection,
     revealing $\sim$49 unit energy gap between random states and stored
     attractors
@@ -797,6 +791,20 @@ simultaneously:
     Networks, opening potential connections to broader frameworks in
     statistical field theory that remain to be explored in later phases.
 \end{itemize}
+
+% ===========================================================================
+% REVISION NOTE
+% ===========================================================================
+\section*{Revision Note}
+
+An earlier version of this report used a convergence test that compared the
+network state before and after each sweep of random updates. That test could
+stop recall while unstable spins remained, which lowered the reported recall
+rates (for example, 68.0\% instead of 100\% for a single pattern at 25\%
+corruption) and affected the capacity and spurious-state statistics. The
+test now checks every neuron for stability
+(Section~\ref{sec:protocol}); all experiments were rerun and every number,
+table, and figure in this version comes from the corrected code.
 
 % ===========================================================================
 % CODE AND DATA AVAILABILITY

@@ -63,7 +63,7 @@ def visualize_recall_process(network: HopfieldNetwork,
         history_energies.append(network.energy())
         
         # Check convergence (if state didn't change from last snapshot)
-        if np.array_equal(history_states[-1], history_states[-2]):
+        if network.is_fixed_point(network.state):
             print(f"Converged at epoch {epoch+1}")
             break
             
@@ -189,7 +189,7 @@ def analyze_convergence(network: HopfieldNetwork,
             trial_hamming.append(d_curr)
             
             # Convergence Check
-            if np.array_equal(network.state, prev_state):
+            if network.is_fixed_point(network.state):
                 # Fill remaining epochs with last value for easier plotting/averaging
                 remaining = max_epochs - epoch - 1
                 trial_energies.extend([e_curr] * remaining)

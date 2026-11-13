@@ -88,7 +88,7 @@ def run_comparison():
         hamming = np.sum(net.state != pattern_N) / N_hopfield
         hopfield_similarities.append(1.0 - hamming)
 
-        if np.array_equal(net.state, prev_state):
+        if net.is_fixed_point(net.state):
             print(f"  Converged at step {step + 1}")
             break
         prev_state = net.state.copy()

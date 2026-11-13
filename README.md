@@ -25,7 +25,7 @@ Quantum Field Theory Connection (Phase 4)
 | Phase | Title | Status | Key Result |
 |-------|-------|--------|------------|
 | 1 | 2D Ising Model | Complete | Tc = 2.2677 (0.05% error vs Onsager exact) |
-| 2 | Hopfield Networks | Complete | 68% strict recall at 25% corruption; Z₂ symmetry empirically confirmed (201/201 split) |
+| 2 | Hopfield Networks | Complete | 100% strict recall at 25% corruption (single pattern); stored/inverted split 206 vs 201, consistent with Z₂ symmetry |
 | 2.5 | Boltzmann Machines | Next | Hidden units + Contrastive Divergence |
 | 3 | Neural Network Gaussian Processes | Planned | Finite → infinite width convergence |
 | 4 | Quantum Field Theory Connection | Planned | NN ↔ Free quantum field theory |
@@ -44,8 +44,9 @@ Quantum Field Theory Connection (Phase 4)
 - **PDF:** [`docs/Hopfield Networks as Learnable Ising Models - Phase 2.pdf`](docs/Hopfield%20Networks%20as%20Learnable%20Ising%20Models%20-%20Phase%202.pdf)
 - **LaTeX source:** [`docs/phase2_project/`](docs/phase2_project/)
 - Demonstrated formal Ising–Hopfield isomorphism
-- Empirically confirmed Z₂ symmetry through 500-trial spurious states analysis
-- 9.65-unit energy gap between stored attractors and spurious states
+- Stored/inverted split of 206 vs 201 in a 500-trial spurious states analysis, consistent with Z₂ symmetry
+- 10.39-unit energy gap between stored attractors and spurious states
+- Revised: an earlier version stopped recall before full convergence and under-reported recall rates (e.g. 68% instead of 100%); all Phase 2 numbers and figures come from the corrected code
 
 ## Authors
 
@@ -230,12 +231,15 @@ Output: `docs/phase2_project/main.pdf`
 
 | Metric | Value |
 |--------|-------|
-| Strict recall at 25% corruption | 68.0% ± 6.7% |
-| Convergence steps (avg) | 4.4 |
-| Capacity collapse (<50%) | Between P=3 and P=5 |
+| Strict recall at 25% corruption (single pattern) | 100% (50/50 trials) |
+| Strict / inversion-tolerant recall at 50% corruption | 50.0% ± 7.1% / 100% |
+| Convergence sweeps at 25% corruption (avg) | 4.1 |
+| Capacity: perfect recall | Up to P=3 |
+| Capacity: first drop (E–R correlation) | 67.2% ± 2.3% at P=5 |
+| Capacity: accuracy below 50% | Between P=10 and P=12 |
 | Theoretical capacity (AGS) | 0.138N = 13.8 patterns |
-| Stored vs Inverted convergence | 201/201 (exact Z₂ symmetry) |
-| Energy gap (spurious vs stored) | 9.65 units |
+| Stored vs Inverted convergence | 206 vs 201 (consistent with Z₂ symmetry) |
+| Energy gap (spurious vs stored) | 10.39 units |
 
 #### Phase 2 Core Visualizations
 
@@ -264,12 +268,12 @@ Output: `docs/phase2_project/main.pdf`
 <summary><b>View Robustness, Storage Capacity, & Spurious Attractors Analysis</b></summary>
 
 - **Corruption Robustness Metrics** (`results/hopfield/exp1_single_pattern_results.png`)
-  Recall success rate and mean convergence steps vs. noise corruption level. The network maintains perfect recall up to 20% noise and completes in under 5 sweeps.
+  Recall success rate and mean convergence steps vs. noise corruption level. The network maintains perfect recall at 10% and 25% noise, splits evenly between the pattern and its inverse at 50%, and converges in under 5 sweeps.
   
   ![Corruption Robustness Metrics](results/hopfield/exp1_single_pattern_results.png)
 
 - **Storage Capacity Limits** (`results/hopfield/exp2_capacity_results.png`)
-  Recall accuracy as a function of the number of stored patterns $P$. Capacity degrades before the theoretical limit $0.138N$ due to cross-correlation among letter patterns (detailed in the inset correlation matrix).
+  Recall accuracy as a function of the number of stored patterns $P$. Recall is perfect up to $P=3$, first drops at $P=5$ due to cross-correlation between E and R (detailed in the inset correlation matrix), and falls below 50% just under the theoretical limit $0.138N$.
   
   ![Storage Capacity Limits](results/hopfield/exp2_capacity_results.png)
 
