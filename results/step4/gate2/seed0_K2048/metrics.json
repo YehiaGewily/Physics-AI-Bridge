@@ -1,0 +1,64 @@
+{
+  "seed": 0,
+  "K": 2048,
+  "config_hash": "4d92bce20f3a16bb4ca0b0460803a5c05954449a90952a9751641623182970e6",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.31662237849426,
+  "n_gen": 2000,
+  "eps": 0.2550587449385129,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 0,
+  "pham_full_memorized_fraction": 0.0,
+  "pham_full_spurious_count": 0,
+  "pham_full_spurious_fraction": 0.0,
+  "pham_full_generalized_count": 2000,
+  "pham_full_generalized_fraction": 1.0,
+  "pham_prop4k_n": 2000,
+  "pham_prop4k_memorized_count": 0,
+  "pham_prop4k_memorized_fraction": 0.0,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 2000,
+  "pham_prop4k_generalized_fraction": 1.0,
+  "t_S_sign": 0.7928663748785479,
+  "t_S_latent": 0.7928737923989019,
+  "t_half_sign": 0.9072234882997089,
+  "t_half_latent": 0.9073452983576618,
+  "t_S_exact_sign": 0.8296582082004492,
+  "t_S_exact_latent": 0.8296563462806581,
+  "t_S_covariance": 0.7790723090232752,
+  "t_C_distance": 0.039445730207527854,
+  "t_C_same_nn": 0.0129731928786754,
+  "provisional_memorized_count": 8,
+  "provisional_memorized_fraction": 0.004,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 1992,
+  "provisional_generalized_fraction": 0.996,
+  "t_S_sign_bootstrap": {
+    "seed": 0,
+    "estimate": 0.7928663748785479,
+    "ci95": [
+      0.6982324040771712,
+      1.1271974561755105
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": null,
+    "0.5": 0.010000000000000004,
+    "1.0": 0.039445730207527854
+  },
+  "per_regime": {
+    "generalized": {
+      "n_base": 200,
+      "t_S_sign": 0.7928663748785479,
+      "t_C_distance": 0.039445730207527854
+    }
+  },
+  "training_seconds": 144.62572170000203,
+  "optimizer_steps": 20000
+}

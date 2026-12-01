@@ -1,0 +1,41 @@
+{
+  "seed": 0,
+  "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+  "letters": [
+    "N",
+    "O",
+    "V",
+    "E",
+    "R"
+  ],
+  "n_visible": 100,
+  "n_hidden": 10,
+  "samples_per_letter": 1000,
+  "flip_probability": 0.05,
+  "observed_flip_fraction": 0.049684,
+  "sampler": "PCD-10",
+  "learning_rate": 0.01,
+  "epochs": 200,
+  "batch_size": 100,
+  "n_generated": 64,
+  "generation_gibbs_steps": 1000,
+  "initialization_weight_std": 0.01,
+  "initialization_bias": 0.0,
+  "data_seed_sequence": [
+    0,
+    0
+  ],
+  "training_seed_sequence": [
+    0,
+    10,
+    1
+  ],
+  "generation_seed_sequence": [
+    0,
+    10,
+    2
+  ],
+  "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+  "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+  "numpy_version": "2.2.6"
+}

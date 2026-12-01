@@ -1,0 +1,45 @@
+{
+  "seed": 0,
+  "sources": {
+    "diffusion_memory\\__init__.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\__init__.py",
+      "sha256": "85ac4548dfeded9cfb34ac198256d5d1e7c5913e66a8fe66dc09a799dcce7244"
+    },
+    "diffusion_memory\\cloning.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\cloning.py",
+      "sha256": "642f59bd3c2f8ca19f10a1bcdb20d8bca61f2378b15644f4ae11d71e6ecc11be"
+    },
+    "diffusion_memory\\config.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\config.py",
+      "sha256": "f575fb239ed611517d19ae34836b71ea1bdb49c5fa6cbf53745245d0a099761f"
+    },
+    "diffusion_memory\\data.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\data.py",
+      "sha256": "8a93be9486da7ae33637fa6c77b75bfcf4127c6459fcbe73aae8e6036815af5c"
+    },
+    "diffusion_memory\\metrics.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\metrics.py",
+      "sha256": "a7ee73226bd0b15eef4ffa1b3b12db859bc9726f8214932a9864c85760e58f75"
+    },
+    "diffusion_memory\\scores.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\scores.py",
+      "sha256": "41a7f7ce0cacaa0543dee1b424dc8ec110af60902748b7ef8c1ab1c2b3e802d6"
+    },
+    "diffusion_memory\\sde.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\diffusion_memory\\sde.py",
+      "sha256": "131ab0cdac13f7fc9b4646438fc3350c35ea3e764cf7f9b0e38848779620cd37"
+    },
+    "experiments\\step4_gate1_speciation.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\experiments\\step4_gate1_speciation.py",
+      "sha256": "6655e3322289f453f03abea02853ee44a31014f98a227a456ff6ccfa16f1ace4"
+    },
+    "tests\\test_diffusion_core.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\tests\\test_diffusion_core.py",
+      "sha256": "2f4bedb890a6a4fcc7f87b221ae0cc508f74f0ead8687b266c200676e874b1b8"
+    },
+    "tests\\test_cloning.py": {
+      "snapshot": "results\\step4\\gate1\\source_snapshot\\tests\\test_cloning.py",
+      "sha256": "822581753acc67a3aa8cf261f535c06a89a827533011c3ec5da43d68e9bb764b"
+    }
+  }
+}

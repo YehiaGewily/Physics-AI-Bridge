@@ -1,0 +1,6 @@
+seed,probe_seed,case,K,d,sigma,optimizer_steps,t,t_C_biroli_eq10,relative_l2,empirical_vs_population_l2,limit,criterion,pass
+0,101,population_pool,200000,50,0.5,20000,0.05,0.16722500833285972,0.023662909865379333,,0.1,relative_l2 <= 0.10,True
+0,101,population_pool,200000,50,0.5,20000,0.1,0.16722500833285972,0.02505514584481716,,0.1,relative_l2 <= 0.10,True
+0,101,population_pool,200000,50,0.5,20000,0.5,0.16722500833285972,0.02509576454758644,,0.1,relative_l2 <= 0.10,True
+0,101,population_pool,200000,50,0.5,20000,1.0,0.16722500833285972,0.024554437026381493,,0.1,relative_l2 <= 0.10,True
+0,101,population_pool,200000,50,0.5,20000,3.0,0.16722500833285972,0.023783423006534576,,0.1,relative_l2 <= 0.10,True

@@ -1,0 +1,510 @@
+Verified 24 Gate 2 models; projected training alone: 2.18 GPU-hours
+ARM A START rho=0.5 seed=0 K=16
+TRAIN seed=0 K=16 step=1/20000 DSM=0.995565 elapsed=0.5s
+TRAIN seed=0 K=16 step=5000/20000 DSM=0.010254 elapsed=62.6s
+TRAIN seed=0 K=16 step=10000/20000 DSM=0.009975 elapsed=118.8s
+TRAIN seed=0 K=16 step=15000/20000 DSM=0.009883 elapsed=172.7s
+TRAIN seed=0 K=16 step=20000/20000 DSM=0.008825 elapsed=209.8s
+ARM A DONE 25/96 rho=0.5 seed=0 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.5 seed=0 K=32
+TRAIN seed=0 K=32 step=1/20000 DSM=0.996808 elapsed=0.0s
+TRAIN seed=0 K=32 step=5000/20000 DSM=0.018474 elapsed=22.8s
+TRAIN seed=0 K=32 step=10000/20000 DSM=0.015699 elapsed=45.3s
+TRAIN seed=0 K=32 step=15000/20000 DSM=0.013024 elapsed=68.4s
+TRAIN seed=0 K=32 step=20000/20000 DSM=0.013259 elapsed=89.8s
+ARM A DONE 26/96 rho=0.5 seed=0 K=32 M=0.9995 G=0.0005
+ARM A START rho=0.5 seed=0 K=64
+TRAIN seed=0 K=64 step=1/20000 DSM=0.996692 elapsed=0.0s
+TRAIN seed=0 K=64 step=5000/20000 DSM=0.035419 elapsed=22.0s
+TRAIN seed=0 K=64 step=10000/20000 DSM=0.025563 elapsed=43.7s
+TRAIN seed=0 K=64 step=15000/20000 DSM=0.015277 elapsed=65.0s
+TRAIN seed=0 K=64 step=20000/20000 DSM=0.020482 elapsed=86.5s
+ARM A DONE 27/96 rho=0.5 seed=0 K=64 M=0.9910 G=0.0090
+ARM A START rho=0.5 seed=0 K=128
+TRAIN seed=0 K=128 step=1/20000 DSM=0.998103 elapsed=0.0s
+TRAIN seed=0 K=128 step=5000/20000 DSM=0.052213 elapsed=22.9s
+TRAIN seed=0 K=128 step=10000/20000 DSM=0.036550 elapsed=46.3s
+TRAIN seed=0 K=128 step=15000/20000 DSM=0.023771 elapsed=72.5s
+TRAIN seed=0 K=128 step=20000/20000 DSM=0.030289 elapsed=95.5s
+ARM A DONE 28/96 rho=0.5 seed=0 K=128 M=0.8660 G=0.1245
+ARM A START rho=0.5 seed=0 K=256
+TRAIN seed=0 K=256 step=1/20000 DSM=0.997705 elapsed=0.0s
+TRAIN seed=0 K=256 step=5000/20000 DSM=0.078089 elapsed=29.9s
+TRAIN seed=0 K=256 step=10000/20000 DSM=0.055369 elapsed=57.7s
+TRAIN seed=0 K=256 step=15000/20000 DSM=0.034913 elapsed=86.3s
+TRAIN seed=0 K=256 step=20000/20000 DSM=0.040625 elapsed=114.8s
+ARM A DONE 29/96 rho=0.5 seed=0 K=256 M=0.6240 G=0.3645
+ARM A START rho=0.5 seed=0 K=512
+TRAIN seed=0 K=512 step=1/20000 DSM=0.998251 elapsed=0.0s
+TRAIN seed=0 K=512 step=5000/20000 DSM=0.122816 elapsed=25.1s
+TRAIN seed=0 K=512 step=10000/20000 DSM=0.082208 elapsed=56.8s
+TRAIN seed=0 K=512 step=15000/20000 DSM=0.061008 elapsed=86.3s
+TRAIN seed=0 K=512 step=20000/20000 DSM=0.059804 elapsed=114.8s
+ARM A DONE 30/96 rho=0.5 seed=0 K=512 M=0.5735 G=0.3720
+ARM A START rho=0.5 seed=0 K=1024
+TRAIN seed=0 K=1024 step=1/20000 DSM=0.998311 elapsed=0.0s
+TRAIN seed=0 K=1024 step=5000/20000 DSM=0.191475 elapsed=32.0s
+TRAIN seed=0 K=1024 step=10000/20000 DSM=0.137859 elapsed=66.2s
+TRAIN seed=0 K=1024 step=15000/20000 DSM=0.100054 elapsed=93.7s
+TRAIN seed=0 K=1024 step=20000/20000 DSM=0.092209 elapsed=122.0s
+ARM A DONE 31/96 rho=0.5 seed=0 K=1024 M=0.1965 G=0.7635
+ARM A START rho=0.5 seed=0 K=2048
+TRAIN seed=0 K=2048 step=1/20000 DSM=0.998838 elapsed=0.0s
+TRAIN seed=0 K=2048 step=5000/20000 DSM=0.323190 elapsed=34.4s
+TRAIN seed=0 K=2048 step=10000/20000 DSM=0.230466 elapsed=64.8s
+TRAIN seed=0 K=2048 step=15000/20000 DSM=0.181151 elapsed=102.5s
+TRAIN seed=0 K=2048 step=20000/20000 DSM=0.164645 elapsed=133.0s
+ARM A DONE 32/96 rho=0.5 seed=0 K=2048 M=0.0005 G=0.9995
+ARM A START rho=0.5 seed=1 K=16
+TRAIN seed=1 K=16 step=1/20000 DSM=1.015821 elapsed=0.0s
+TRAIN seed=1 K=16 step=5000/20000 DSM=0.012766 elapsed=27.4s
+TRAIN seed=1 K=16 step=10000/20000 DSM=0.009930 elapsed=65.6s
+TRAIN seed=1 K=16 step=15000/20000 DSM=0.006139 elapsed=98.0s
+TRAIN seed=1 K=16 step=20000/20000 DSM=0.007568 elapsed=132.7s
+ARM A DONE 33/96 rho=0.5 seed=1 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.5 seed=1 K=32
+TRAIN seed=1 K=32 step=1/20000 DSM=1.014498 elapsed=0.0s
+TRAIN seed=1 K=32 step=5000/20000 DSM=0.021038 elapsed=36.7s
+TRAIN seed=1 K=32 step=10000/20000 DSM=0.012982 elapsed=141.0s
+TRAIN seed=1 K=32 step=15000/20000 DSM=0.011364 elapsed=241.5s
+TRAIN seed=1 K=32 step=20000/20000 DSM=0.008637 elapsed=338.7s
+ARM A DONE 34/96 rho=0.5 seed=1 K=32 M=0.9985 G=0.0015
+ARM A START rho=0.5 seed=1 K=64
+TRAIN seed=1 K=64 step=1/20000 DSM=1.014942 elapsed=0.1s
+TRAIN seed=1 K=64 step=5000/20000 DSM=0.031768 elapsed=99.6s
+TRAIN seed=1 K=64 step=10000/20000 DSM=0.021170 elapsed=190.6s
+TRAIN seed=1 K=64 step=15000/20000 DSM=0.014693 elapsed=258.9s
+TRAIN seed=1 K=64 step=20000/20000 DSM=0.015341 elapsed=324.5s
+ARM A DONE 35/96 rho=0.5 seed=1 K=64 M=0.9925 G=0.0065
+ARM A START rho=0.5 seed=1 K=128
+TRAIN seed=1 K=128 step=1/20000 DSM=1.014199 elapsed=0.0s
+TRAIN seed=1 K=128 step=5000/20000 DSM=0.049315 elapsed=94.8s
+TRAIN seed=1 K=128 step=10000/20000 DSM=0.031926 elapsed=189.9s
+TRAIN seed=1 K=128 step=15000/20000 DSM=0.022775 elapsed=283.2s
+TRAIN seed=1 K=128 step=20000/20000 DSM=0.023622 elapsed=384.7s
+ARM A DONE 36/96 rho=0.5 seed=1 K=128 M=0.8990 G=0.0920
+ARM A START rho=0.5 seed=1 K=256
+TRAIN seed=1 K=256 step=1/20000 DSM=1.014314 elapsed=0.1s
+TRAIN seed=1 K=256 step=5000/20000 DSM=0.074694 elapsed=94.6s
+TRAIN seed=1 K=256 step=10000/20000 DSM=0.048425 elapsed=175.0s
+TRAIN seed=1 K=256 step=15000/20000 DSM=0.040444 elapsed=218.1s
+TRAIN seed=1 K=256 step=20000/20000 DSM=0.036600 elapsed=264.3s
+ARM A DONE 37/96 rho=0.5 seed=1 K=256 M=0.6715 G=0.3080
+ARM A START rho=0.5 seed=1 K=512
+TRAIN seed=1 K=512 step=1/20000 DSM=1.016387 elapsed=0.0s
+TRAIN seed=1 K=512 step=5000/20000 DSM=0.120402 elapsed=42.2s
+TRAIN seed=1 K=512 step=10000/20000 DSM=0.081361 elapsed=100.5s
+TRAIN seed=1 K=512 step=15000/20000 DSM=0.063680 elapsed=161.1s
+TRAIN seed=1 K=512 step=20000/20000 DSM=0.064020 elapsed=227.9s
+ARM A DONE 38/96 rho=0.5 seed=1 K=512 M=0.5290 G=0.4350
+ARM A START rho=0.5 seed=1 K=1024
+TRAIN seed=1 K=1024 step=1/20000 DSM=1.017630 elapsed=0.0s
+TRAIN seed=1 K=1024 step=5000/20000 DSM=0.199919 elapsed=55.9s
+TRAIN seed=1 K=1024 step=10000/20000 DSM=0.134340 elapsed=122.3s
+TRAIN seed=1 K=1024 step=15000/20000 DSM=0.105635 elapsed=181.1s
+TRAIN seed=1 K=1024 step=20000/20000 DSM=0.105434 elapsed=238.6s
+ARM A DONE 39/96 rho=0.5 seed=1 K=1024 M=0.1930 G=0.7585
+ARM A START rho=0.5 seed=1 K=2048
+TRAIN seed=1 K=2048 step=1/20000 DSM=1.016634 elapsed=0.0s
+TRAIN seed=1 K=2048 step=5000/20000 DSM=0.351458 elapsed=62.1s
+TRAIN seed=1 K=2048 step=10000/20000 DSM=0.237154 elapsed=127.7s
+TRAIN seed=1 K=2048 step=15000/20000 DSM=0.193590 elapsed=187.9s
+TRAIN seed=1 K=2048 step=20000/20000 DSM=0.188598 elapsed=257.2s
+ARM A DONE 40/96 rho=0.5 seed=1 K=2048 M=0.0005 G=0.9995
+ARM A START rho=0.5 seed=2 K=16
+TRAIN seed=2 K=16 step=1/20000 DSM=1.005278 elapsed=0.0s
+TRAIN seed=2 K=16 step=5000/20000 DSM=0.015871 elapsed=58.0s
+TRAIN seed=2 K=16 step=10000/20000 DSM=0.008731 elapsed=118.1s
+TRAIN seed=2 K=16 step=15000/20000 DSM=0.006633 elapsed=175.4s
+TRAIN seed=2 K=16 step=20000/20000 DSM=0.008606 elapsed=232.7s
+ARM A DONE 41/96 rho=0.5 seed=2 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.5 seed=2 K=32
+TRAIN seed=2 K=32 step=1/20000 DSM=1.006984 elapsed=0.0s
+TRAIN seed=2 K=32 step=5000/20000 DSM=0.020598 elapsed=55.2s
+TRAIN seed=2 K=32 step=10000/20000 DSM=0.012424 elapsed=120.6s
+TRAIN seed=2 K=32 step=15000/20000 DSM=0.009903 elapsed=188.3s
+TRAIN seed=2 K=32 step=20000/20000 DSM=0.011459 elapsed=250.6s
+ARM A DONE 42/96 rho=0.5 seed=2 K=32 M=0.9995 G=0.0005
+ARM A START rho=0.5 seed=2 K=64
+TRAIN seed=2 K=64 step=1/20000 DSM=1.004602 elapsed=0.1s
+TRAIN seed=2 K=64 step=5000/20000 DSM=0.035811 elapsed=56.5s
+TRAIN seed=2 K=64 step=10000/20000 DSM=0.019323 elapsed=112.9s
+TRAIN seed=2 K=64 step=15000/20000 DSM=0.018386 elapsed=169.6s
+TRAIN seed=2 K=64 step=20000/20000 DSM=0.015511 elapsed=225.2s
+ARM A DONE 43/96 rho=0.5 seed=2 K=64 M=0.9880 G=0.0120
+ARM A START rho=0.5 seed=2 K=128
+TRAIN seed=2 K=128 step=1/20000 DSM=1.003008 elapsed=0.0s
+TRAIN seed=2 K=128 step=5000/20000 DSM=0.051886 elapsed=76.8s
+TRAIN seed=2 K=128 step=10000/20000 DSM=0.029824 elapsed=156.1s
+TRAIN seed=2 K=128 step=15000/20000 DSM=0.027684 elapsed=215.9s
+TRAIN seed=2 K=128 step=20000/20000 DSM=0.022615 elapsed=274.1s
+ARM A DONE 44/96 rho=0.5 seed=2 K=128 M=0.9105 G=0.0810
+ARM A START rho=0.5 seed=2 K=256
+TRAIN seed=2 K=256 step=1/20000 DSM=1.004028 elapsed=0.0s
+TRAIN seed=2 K=256 step=5000/20000 DSM=0.075286 elapsed=56.1s
+TRAIN seed=2 K=256 step=10000/20000 DSM=0.046487 elapsed=121.2s
+TRAIN seed=2 K=256 step=15000/20000 DSM=0.041930 elapsed=185.1s
+TRAIN seed=2 K=256 step=20000/20000 DSM=0.037517 elapsed=242.7s
+ARM A DONE 45/96 rho=0.5 seed=2 K=256 M=0.7020 G=0.2870
+ARM A START rho=0.5 seed=2 K=512
+TRAIN seed=2 K=512 step=1/20000 DSM=1.002666 elapsed=0.0s
+TRAIN seed=2 K=512 step=5000/20000 DSM=0.119732 elapsed=71.0s
+TRAIN seed=2 K=512 step=10000/20000 DSM=0.083353 elapsed=133.5s
+TRAIN seed=2 K=512 step=15000/20000 DSM=0.063508 elapsed=194.9s
+TRAIN seed=2 K=512 step=20000/20000 DSM=0.056738 elapsed=250.8s
+ARM A DONE 46/96 rho=0.5 seed=2 K=512 M=0.5340 G=0.4255
+ARM A START rho=0.5 seed=2 K=1024
+TRAIN seed=2 K=1024 step=1/20000 DSM=1.005652 elapsed=0.0s
+TRAIN seed=2 K=1024 step=5000/20000 DSM=0.203869 elapsed=54.5s
+TRAIN seed=2 K=1024 step=10000/20000 DSM=0.129181 elapsed=108.2s
+TRAIN seed=2 K=1024 step=15000/20000 DSM=0.107543 elapsed=164.4s
+TRAIN seed=2 K=1024 step=20000/20000 DSM=0.093759 elapsed=208.2s
+ARM A DONE 47/96 rho=0.5 seed=2 K=1024 M=0.1965 G=0.7480
+ARM A START rho=0.5 seed=2 K=2048
+TRAIN seed=2 K=2048 step=1/20000 DSM=1.007481 elapsed=0.0s
+TRAIN seed=2 K=2048 step=5000/20000 DSM=0.356905 elapsed=54.1s
+TRAIN seed=2 K=2048 step=10000/20000 DSM=0.228717 elapsed=107.4s
+TRAIN seed=2 K=2048 step=15000/20000 DSM=0.191861 elapsed=157.0s
+TRAIN seed=2 K=2048 step=20000/20000 DSM=0.178598 elapsed=225.8s
+ARM A DONE 48/96 rho=0.5 seed=2 K=2048 M=0.0010 G=0.9990
+ARM A START rho=0.8 seed=0 K=16
+TRAIN seed=0 K=16 step=1/20000 DSM=0.995603 elapsed=0.0s
+TRAIN seed=0 K=16 step=5000/20000 DSM=0.010259 elapsed=41.8s
+TRAIN seed=0 K=16 step=10000/20000 DSM=0.009832 elapsed=93.9s
+TRAIN seed=0 K=16 step=15000/20000 DSM=0.009863 elapsed=151.7s
+TRAIN seed=0 K=16 step=20000/20000 DSM=0.008963 elapsed=200.5s
+ARM A DONE 49/96 rho=0.8 seed=0 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.8 seed=0 K=32
+TRAIN seed=0 K=32 step=1/20000 DSM=0.996976 elapsed=0.0s
+TRAIN seed=0 K=32 step=5000/20000 DSM=0.019200 elapsed=38.9s
+TRAIN seed=0 K=32 step=10000/20000 DSM=0.016851 elapsed=78.9s
+TRAIN seed=0 K=32 step=15000/20000 DSM=0.013420 elapsed=116.2s
+TRAIN seed=0 K=32 step=20000/20000 DSM=0.014038 elapsed=154.6s
+ARM A DONE 50/96 rho=0.8 seed=0 K=32 M=0.9990 G=0.0010
+ARM A START rho=0.8 seed=0 K=64
+TRAIN seed=0 K=64 step=1/20000 DSM=0.996625 elapsed=0.0s
+TRAIN seed=0 K=64 step=5000/20000 DSM=0.036253 elapsed=36.9s
+TRAIN seed=0 K=64 step=10000/20000 DSM=0.025470 elapsed=74.2s
+TRAIN seed=0 K=64 step=15000/20000 DSM=0.015405 elapsed=117.6s
+TRAIN seed=0 K=64 step=20000/20000 DSM=0.020730 elapsed=170.6s
+ARM A DONE 51/96 rho=0.8 seed=0 K=64 M=0.9920 G=0.0080
+ARM A START rho=0.8 seed=0 K=128
+TRAIN seed=0 K=128 step=1/20000 DSM=0.997964 elapsed=0.0s
+TRAIN seed=0 K=128 step=5000/20000 DSM=0.052529 elapsed=53.6s
+TRAIN seed=0 K=128 step=10000/20000 DSM=0.035631 elapsed=103.3s
+TRAIN seed=0 K=128 step=15000/20000 DSM=0.023490 elapsed=151.7s
+TRAIN seed=0 K=128 step=20000/20000 DSM=0.030279 elapsed=199.8s
+ARM A DONE 52/96 rho=0.8 seed=0 K=128 M=0.8650 G=0.1275
+ARM A START rho=0.8 seed=0 K=256
+TRAIN seed=0 K=256 step=1/20000 DSM=0.997760 elapsed=0.0s
+TRAIN seed=0 K=256 step=5000/20000 DSM=0.078561 elapsed=49.3s
+TRAIN seed=0 K=256 step=10000/20000 DSM=0.055979 elapsed=97.1s
+TRAIN seed=0 K=256 step=15000/20000 DSM=0.034754 elapsed=151.0s
+TRAIN seed=0 K=256 step=20000/20000 DSM=0.040691 elapsed=200.4s
+ARM A DONE 53/96 rho=0.8 seed=0 K=256 M=0.6305 G=0.3655
+ARM A START rho=0.8 seed=0 K=512
+TRAIN seed=0 K=512 step=1/20000 DSM=0.998423 elapsed=0.0s
+TRAIN seed=0 K=512 step=5000/20000 DSM=0.122384 elapsed=39.6s
+TRAIN seed=0 K=512 step=10000/20000 DSM=0.081669 elapsed=80.2s
+TRAIN seed=0 K=512 step=15000/20000 DSM=0.060644 elapsed=125.5s
+TRAIN seed=0 K=512 step=20000/20000 DSM=0.059423 elapsed=175.4s
+ARM A DONE 54/96 rho=0.8 seed=0 K=512 M=0.5820 G=0.3765
+ARM A START rho=0.8 seed=0 K=1024
+TRAIN seed=0 K=1024 step=1/20000 DSM=0.998423 elapsed=0.0s
+TRAIN seed=0 K=1024 step=5000/20000 DSM=0.192135 elapsed=50.2s
+TRAIN seed=0 K=1024 step=10000/20000 DSM=0.140769 elapsed=80.6s
+TRAIN seed=0 K=1024 step=15000/20000 DSM=0.100924 elapsed=103.3s
+TRAIN seed=0 K=1024 step=20000/20000 DSM=0.092861 elapsed=126.3s
+ARM A DONE 55/96 rho=0.8 seed=0 K=1024 M=0.1970 G=0.7740
+ARM A START rho=0.8 seed=0 K=2048
+TRAIN seed=0 K=2048 step=1/20000 DSM=0.998878 elapsed=0.0s
+TRAIN seed=0 K=2048 step=5000/20000 DSM=0.325538 elapsed=22.5s
+TRAIN seed=0 K=2048 step=10000/20000 DSM=0.234450 elapsed=45.2s
+TRAIN seed=0 K=2048 step=15000/20000 DSM=0.186742 elapsed=67.5s
+TRAIN seed=0 K=2048 step=20000/20000 DSM=0.167802 elapsed=89.7s
+ARM A DONE 56/96 rho=0.8 seed=0 K=2048 M=0.0000 G=1.0000
+ARM A START rho=0.8 seed=1 K=16
+TRAIN seed=1 K=16 step=1/20000 DSM=1.015988 elapsed=0.0s
+TRAIN seed=1 K=16 step=5000/20000 DSM=0.012927 elapsed=21.6s
+TRAIN seed=1 K=16 step=10000/20000 DSM=0.010178 elapsed=42.9s
+TRAIN seed=1 K=16 step=15000/20000 DSM=0.006132 elapsed=64.2s
+TRAIN seed=1 K=16 step=20000/20000 DSM=0.007623 elapsed=86.2s
+ARM A DONE 57/96 rho=0.8 seed=1 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.8 seed=1 K=32
+TRAIN seed=1 K=32 step=1/20000 DSM=1.014659 elapsed=0.0s
+TRAIN seed=1 K=32 step=5000/20000 DSM=0.021577 elapsed=21.3s
+TRAIN seed=1 K=32 step=10000/20000 DSM=0.012932 elapsed=48.3s
+TRAIN seed=1 K=32 step=15000/20000 DSM=0.011218 elapsed=80.3s
+TRAIN seed=1 K=32 step=20000/20000 DSM=0.009270 elapsed=109.1s
+ARM A DONE 58/96 rho=0.8 seed=1 K=32 M=0.9995 G=0.0005
+ARM A START rho=0.8 seed=1 K=64
+TRAIN seed=1 K=64 step=1/20000 DSM=1.015033 elapsed=0.0s
+TRAIN seed=1 K=64 step=5000/20000 DSM=0.031432 elapsed=29.8s
+TRAIN seed=1 K=64 step=10000/20000 DSM=0.021431 elapsed=60.4s
+TRAIN seed=1 K=64 step=15000/20000 DSM=0.014370 elapsed=91.6s
+TRAIN seed=1 K=64 step=20000/20000 DSM=0.015653 elapsed=119.7s
+ARM A DONE 59/96 rho=0.8 seed=1 K=64 M=0.9940 G=0.0050
+ARM A START rho=0.8 seed=1 K=128
+TRAIN seed=1 K=128 step=1/20000 DSM=1.014282 elapsed=0.0s
+TRAIN seed=1 K=128 step=5000/20000 DSM=0.050297 elapsed=28.4s
+TRAIN seed=1 K=128 step=10000/20000 DSM=0.031451 elapsed=56.7s
+TRAIN seed=1 K=128 step=15000/20000 DSM=0.022021 elapsed=88.9s
+TRAIN seed=1 K=128 step=20000/20000 DSM=0.023865 elapsed=118.2s
+ARM A DONE 60/96 rho=0.8 seed=1 K=128 M=0.9175 G=0.0715
+ARM A START rho=0.8 seed=1 K=256
+TRAIN seed=1 K=256 step=1/20000 DSM=1.014372 elapsed=0.0s
+TRAIN seed=1 K=256 step=5000/20000 DSM=0.073943 elapsed=31.1s
+TRAIN seed=1 K=256 step=10000/20000 DSM=0.049183 elapsed=62.0s
+TRAIN seed=1 K=256 step=15000/20000 DSM=0.039299 elapsed=90.7s
+TRAIN seed=1 K=256 step=20000/20000 DSM=0.036470 elapsed=113.8s
+ARM A DONE 61/96 rho=0.8 seed=1 K=256 M=0.6730 G=0.3125
+ARM A START rho=0.8 seed=1 K=512
+TRAIN seed=1 K=512 step=1/20000 DSM=1.016434 elapsed=0.0s
+TRAIN seed=1 K=512 step=5000/20000 DSM=0.119400 elapsed=22.8s
+TRAIN seed=1 K=512 step=10000/20000 DSM=0.082072 elapsed=45.3s
+TRAIN seed=1 K=512 step=15000/20000 DSM=0.063578 elapsed=68.0s
+TRAIN seed=1 K=512 step=20000/20000 DSM=0.064369 elapsed=98.2s
+ARM A DONE 62/96 rho=0.8 seed=1 K=512 M=0.5405 G=0.4290
+ARM A START rho=0.8 seed=1 K=1024
+TRAIN seed=1 K=1024 step=1/20000 DSM=1.017708 elapsed=0.0s
+TRAIN seed=1 K=1024 step=5000/20000 DSM=0.203325 elapsed=30.8s
+TRAIN seed=1 K=1024 step=10000/20000 DSM=0.136817 elapsed=61.9s
+TRAIN seed=1 K=1024 step=15000/20000 DSM=0.106181 elapsed=95.4s
+TRAIN seed=1 K=1024 step=20000/20000 DSM=0.107149 elapsed=137.7s
+ARM A DONE 63/96 rho=0.8 seed=1 K=1024 M=0.1875 G=0.7590
+ARM A START rho=0.8 seed=1 K=2048
+TRAIN seed=1 K=2048 step=1/20000 DSM=1.016761 elapsed=0.0s
+TRAIN seed=1 K=2048 step=5000/20000 DSM=0.351191 elapsed=30.3s
+TRAIN seed=1 K=2048 step=10000/20000 DSM=0.241510 elapsed=59.9s
+TRAIN seed=1 K=2048 step=15000/20000 DSM=0.193230 elapsed=88.4s
+TRAIN seed=1 K=2048 step=20000/20000 DSM=0.195694 elapsed=116.4s
+ARM A DONE 64/96 rho=0.8 seed=1 K=2048 M=0.0000 G=1.0000
+ARM A START rho=0.8 seed=2 K=16
+TRAIN seed=2 K=16 step=1/20000 DSM=1.004854 elapsed=0.0s
+TRAIN seed=2 K=16 step=5000/20000 DSM=0.016386 elapsed=29.4s
+TRAIN seed=2 K=16 step=10000/20000 DSM=0.008871 elapsed=59.8s
+TRAIN seed=2 K=16 step=15000/20000 DSM=0.006627 elapsed=88.3s
+TRAIN seed=2 K=16 step=20000/20000 DSM=0.008461 elapsed=119.8s
+ARM A DONE 65/96 rho=0.8 seed=2 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.8 seed=2 K=32
+TRAIN seed=2 K=32 step=1/20000 DSM=1.006481 elapsed=0.0s
+TRAIN seed=2 K=32 step=5000/20000 DSM=0.021024 elapsed=41.1s
+TRAIN seed=2 K=32 step=10000/20000 DSM=0.012572 elapsed=80.0s
+TRAIN seed=2 K=32 step=15000/20000 DSM=0.010244 elapsed=116.1s
+TRAIN seed=2 K=32 step=20000/20000 DSM=0.011271 elapsed=168.1s
+ARM A DONE 66/96 rho=0.8 seed=2 K=32 M=0.9995 G=0.0005
+ARM A START rho=0.8 seed=2 K=64
+TRAIN seed=2 K=64 step=1/20000 DSM=1.004001 elapsed=0.1s
+TRAIN seed=2 K=64 step=5000/20000 DSM=0.035336 elapsed=39.3s
+TRAIN seed=2 K=64 step=10000/20000 DSM=0.019344 elapsed=82.7s
+TRAIN seed=2 K=64 step=15000/20000 DSM=0.018828 elapsed=115.3s
+TRAIN seed=2 K=64 step=20000/20000 DSM=0.015455 elapsed=150.9s
+ARM A DONE 67/96 rho=0.8 seed=2 K=64 M=0.9935 G=0.0065
+ARM A START rho=0.8 seed=2 K=128
+TRAIN seed=2 K=128 step=1/20000 DSM=1.002327 elapsed=0.0s
+TRAIN seed=2 K=128 step=5000/20000 DSM=0.051782 elapsed=28.1s
+TRAIN seed=2 K=128 step=10000/20000 DSM=0.029544 elapsed=56.6s
+TRAIN seed=2 K=128 step=15000/20000 DSM=0.027415 elapsed=84.5s
+TRAIN seed=2 K=128 step=20000/20000 DSM=0.022955 elapsed=114.1s
+ARM A DONE 68/96 rho=0.8 seed=2 K=128 M=0.9000 G=0.0900
+ARM A START rho=0.8 seed=2 K=256
+TRAIN seed=2 K=256 step=1/20000 DSM=1.003372 elapsed=0.0s
+TRAIN seed=2 K=256 step=5000/20000 DSM=0.074200 elapsed=27.9s
+TRAIN seed=2 K=256 step=10000/20000 DSM=0.046321 elapsed=55.9s
+TRAIN seed=2 K=256 step=15000/20000 DSM=0.042367 elapsed=84.9s
+TRAIN seed=2 K=256 step=20000/20000 DSM=0.037380 elapsed=116.1s
+ARM A DONE 69/96 rho=0.8 seed=2 K=256 M=0.6850 G=0.3020
+ARM A START rho=0.8 seed=2 K=512
+TRAIN seed=2 K=512 step=1/20000 DSM=1.002166 elapsed=0.0s
+TRAIN seed=2 K=512 step=5000/20000 DSM=0.118644 elapsed=32.3s
+TRAIN seed=2 K=512 step=10000/20000 DSM=0.083465 elapsed=63.7s
+TRAIN seed=2 K=512 step=15000/20000 DSM=0.062770 elapsed=95.7s
+TRAIN seed=2 K=512 step=20000/20000 DSM=0.056275 elapsed=127.6s
+ARM A DONE 70/96 rho=0.8 seed=2 K=512 M=0.5560 G=0.4000
+ARM A START rho=0.8 seed=2 K=1024
+TRAIN seed=2 K=1024 step=1/20000 DSM=1.005055 elapsed=0.0s
+TRAIN seed=2 K=1024 step=5000/20000 DSM=0.204364 elapsed=31.1s
+TRAIN seed=2 K=1024 step=10000/20000 DSM=0.130402 elapsed=69.3s
+TRAIN seed=2 K=1024 step=15000/20000 DSM=0.107615 elapsed=106.2s
+TRAIN seed=2 K=1024 step=20000/20000 DSM=0.095213 elapsed=144.3s
+ARM A DONE 71/96 rho=0.8 seed=2 K=1024 M=0.1915 G=0.7495
+ARM A START rho=0.8 seed=2 K=2048
+TRAIN seed=2 K=2048 step=1/20000 DSM=1.007021 elapsed=0.0s
+TRAIN seed=2 K=2048 step=5000/20000 DSM=0.353491 elapsed=30.8s
+TRAIN seed=2 K=2048 step=10000/20000 DSM=0.230808 elapsed=62.1s
+TRAIN seed=2 K=2048 step=15000/20000 DSM=0.194434 elapsed=93.7s
+TRAIN seed=2 K=2048 step=20000/20000 DSM=0.176970 elapsed=125.6s
+ARM A DONE 72/96 rho=0.8 seed=2 K=2048 M=0.0000 G=1.0000
+ARM A START rho=0.9 seed=0 K=16
+TRAIN seed=0 K=16 step=1/20000 DSM=0.995675 elapsed=0.0s
+TRAIN seed=0 K=16 step=5000/20000 DSM=0.010189 elapsed=32.0s
+TRAIN seed=0 K=16 step=10000/20000 DSM=0.009631 elapsed=64.2s
+TRAIN seed=0 K=16 step=15000/20000 DSM=0.009956 elapsed=96.1s
+TRAIN seed=0 K=16 step=20000/20000 DSM=0.009175 elapsed=126.9s
+ARM A DONE 73/96 rho=0.9 seed=0 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.9 seed=0 K=32
+TRAIN seed=0 K=32 step=1/20000 DSM=0.997085 elapsed=0.0s
+TRAIN seed=0 K=32 step=5000/20000 DSM=0.019235 elapsed=26.0s
+TRAIN seed=0 K=32 step=10000/20000 DSM=0.017478 elapsed=48.8s
+TRAIN seed=0 K=32 step=15000/20000 DSM=0.013297 elapsed=74.3s
+TRAIN seed=0 K=32 step=20000/20000 DSM=0.014318 elapsed=101.1s
+ARM A DONE 74/96 rho=0.9 seed=0 K=32 M=1.0000 G=0.0000
+ARM A START rho=0.9 seed=0 K=64
+TRAIN seed=0 K=64 step=1/20000 DSM=0.996607 elapsed=0.0s
+TRAIN seed=0 K=64 step=5000/20000 DSM=0.036711 elapsed=21.1s
+TRAIN seed=0 K=64 step=10000/20000 DSM=0.025359 elapsed=42.3s
+TRAIN seed=0 K=64 step=15000/20000 DSM=0.015320 elapsed=65.3s
+TRAIN seed=0 K=64 step=20000/20000 DSM=0.021383 elapsed=86.9s
+ARM A DONE 75/96 rho=0.9 seed=0 K=64 M=0.9925 G=0.0075
+ARM A START rho=0.9 seed=0 K=128
+TRAIN seed=0 K=128 step=1/20000 DSM=0.997922 elapsed=0.0s
+TRAIN seed=0 K=128 step=5000/20000 DSM=0.053002 elapsed=22.4s
+TRAIN seed=0 K=128 step=10000/20000 DSM=0.035463 elapsed=43.5s
+TRAIN seed=0 K=128 step=15000/20000 DSM=0.023340 elapsed=65.8s
+TRAIN seed=0 K=128 step=20000/20000 DSM=0.030720 elapsed=88.4s
+ARM A DONE 76/96 rho=0.9 seed=0 K=128 M=0.8760 G=0.1205
+ARM A START rho=0.9 seed=0 K=256
+TRAIN seed=0 K=256 step=1/20000 DSM=0.997813 elapsed=0.0s
+TRAIN seed=0 K=256 step=5000/20000 DSM=0.078159 elapsed=21.3s
+TRAIN seed=0 K=256 step=10000/20000 DSM=0.055613 elapsed=45.0s
+TRAIN seed=0 K=256 step=15000/20000 DSM=0.034781 elapsed=69.8s
+TRAIN seed=0 K=256 step=20000/20000 DSM=0.041285 elapsed=94.0s
+ARM A DONE 77/96 rho=0.9 seed=0 K=256 M=0.6095 G=0.3810
+ARM A START rho=0.9 seed=0 K=512
+TRAIN seed=0 K=512 step=1/20000 DSM=0.998521 elapsed=0.0s
+TRAIN seed=0 K=512 step=5000/20000 DSM=0.120505 elapsed=24.7s
+TRAIN seed=0 K=512 step=10000/20000 DSM=0.080586 elapsed=48.8s
+TRAIN seed=0 K=512 step=15000/20000 DSM=0.059973 elapsed=72.8s
+TRAIN seed=0 K=512 step=20000/20000 DSM=0.058812 elapsed=97.2s
+ARM A DONE 78/96 rho=0.9 seed=0 K=512 M=0.5745 G=0.3910
+ARM A START rho=0.9 seed=0 K=1024
+TRAIN seed=0 K=1024 step=1/20000 DSM=0.998493 elapsed=0.0s
+TRAIN seed=0 K=1024 step=5000/20000 DSM=0.193107 elapsed=24.6s
+TRAIN seed=0 K=1024 step=10000/20000 DSM=0.140134 elapsed=49.3s
+TRAIN seed=0 K=1024 step=15000/20000 DSM=0.101669 elapsed=73.2s
+TRAIN seed=0 K=1024 step=20000/20000 DSM=0.092677 elapsed=96.7s
+ARM A DONE 79/96 rho=0.9 seed=0 K=1024 M=0.2020 G=0.7650
+ARM A START rho=0.9 seed=0 K=2048
+TRAIN seed=0 K=2048 step=1/20000 DSM=0.998911 elapsed=0.0s
+TRAIN seed=0 K=2048 step=5000/20000 DSM=0.326057 elapsed=24.1s
+TRAIN seed=0 K=2048 step=10000/20000 DSM=0.235903 elapsed=49.3s
+TRAIN seed=0 K=2048 step=15000/20000 DSM=0.182781 elapsed=72.9s
+TRAIN seed=0 K=2048 step=20000/20000 DSM=0.167698 elapsed=97.5s
+ARM A DONE 80/96 rho=0.9 seed=0 K=2048 M=0.0000 G=1.0000
+ARM A START rho=0.9 seed=1 K=16
+TRAIN seed=1 K=16 step=1/20000 DSM=1.016072 elapsed=0.0s
+TRAIN seed=1 K=16 step=5000/20000 DSM=0.013229 elapsed=26.8s
+TRAIN seed=1 K=16 step=10000/20000 DSM=0.010276 elapsed=50.9s
+TRAIN seed=1 K=16 step=15000/20000 DSM=0.006080 elapsed=74.3s
+TRAIN seed=1 K=16 step=20000/20000 DSM=0.007622 elapsed=98.6s
+ARM A DONE 81/96 rho=0.9 seed=1 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.9 seed=1 K=32
+TRAIN seed=1 K=32 step=1/20000 DSM=1.014732 elapsed=0.0s
+TRAIN seed=1 K=32 step=5000/20000 DSM=0.021903 elapsed=24.4s
+TRAIN seed=1 K=32 step=10000/20000 DSM=0.013009 elapsed=48.5s
+TRAIN seed=1 K=32 step=15000/20000 DSM=0.011128 elapsed=72.5s
+TRAIN seed=1 K=32 step=20000/20000 DSM=0.009545 elapsed=97.0s
+ARM A DONE 82/96 rho=0.9 seed=1 K=32 M=0.9990 G=0.0010
+ARM A START rho=0.9 seed=1 K=64
+TRAIN seed=1 K=64 step=1/20000 DSM=1.015061 elapsed=0.0s
+TRAIN seed=1 K=64 step=5000/20000 DSM=0.031271 elapsed=25.0s
+TRAIN seed=1 K=64 step=10000/20000 DSM=0.021731 elapsed=46.6s
+TRAIN seed=1 K=64 step=15000/20000 DSM=0.014159 elapsed=68.9s
+TRAIN seed=1 K=64 step=20000/20000 DSM=0.015837 elapsed=91.2s
+ARM A DONE 83/96 rho=0.9 seed=1 K=64 M=0.9930 G=0.0060
+ARM A START rho=0.9 seed=1 K=128
+TRAIN seed=1 K=128 step=1/20000 DSM=1.014308 elapsed=0.0s
+TRAIN seed=1 K=128 step=5000/20000 DSM=0.050859 elapsed=22.7s
+TRAIN seed=1 K=128 step=10000/20000 DSM=0.031622 elapsed=45.3s
+TRAIN seed=1 K=128 step=15000/20000 DSM=0.021848 elapsed=66.9s
+TRAIN seed=1 K=128 step=20000/20000 DSM=0.024090 elapsed=88.1s
+ARM A DONE 84/96 rho=0.9 seed=1 K=128 M=0.9370 G=0.0565
+ARM A START rho=0.9 seed=1 K=256
+TRAIN seed=1 K=256 step=1/20000 DSM=1.014366 elapsed=0.0s
+TRAIN seed=1 K=256 step=5000/20000 DSM=0.074709 elapsed=23.3s
+TRAIN seed=1 K=256 step=10000/20000 DSM=0.049388 elapsed=44.8s
+TRAIN seed=1 K=256 step=15000/20000 DSM=0.039209 elapsed=67.2s
+TRAIN seed=1 K=256 step=20000/20000 DSM=0.036530 elapsed=90.9s
+ARM A DONE 85/96 rho=0.9 seed=1 K=256 M=0.6915 G=0.2940
+ARM A START rho=0.9 seed=1 K=512
+TRAIN seed=1 K=512 step=1/20000 DSM=1.016431 elapsed=0.0s
+TRAIN seed=1 K=512 step=5000/20000 DSM=0.118930 elapsed=23.8s
+TRAIN seed=1 K=512 step=10000/20000 DSM=0.079975 elapsed=47.9s
+TRAIN seed=1 K=512 step=15000/20000 DSM=0.062354 elapsed=72.4s
+TRAIN seed=1 K=512 step=20000/20000 DSM=0.063804 elapsed=96.8s
+ARM A DONE 86/96 rho=0.9 seed=1 K=512 M=0.5205 G=0.4450
+ARM A START rho=0.9 seed=1 K=1024
+TRAIN seed=1 K=1024 step=1/20000 DSM=1.017724 elapsed=0.0s
+TRAIN seed=1 K=1024 step=5000/20000 DSM=0.205258 elapsed=24.6s
+TRAIN seed=1 K=1024 step=10000/20000 DSM=0.136826 elapsed=48.8s
+TRAIN seed=1 K=1024 step=15000/20000 DSM=0.104573 elapsed=73.6s
+TRAIN seed=1 K=1024 step=20000/20000 DSM=0.106374 elapsed=97.7s
+ARM A DONE 87/96 rho=0.9 seed=1 K=1024 M=0.1865 G=0.7735
+ARM A START rho=0.9 seed=1 K=2048
+TRAIN seed=1 K=2048 step=1/20000 DSM=1.016798 elapsed=0.0s
+TRAIN seed=1 K=2048 step=5000/20000 DSM=0.351110 elapsed=24.4s
+TRAIN seed=1 K=2048 step=10000/20000 DSM=0.239469 elapsed=48.3s
+TRAIN seed=1 K=2048 step=15000/20000 DSM=0.194360 elapsed=72.4s
+TRAIN seed=1 K=2048 step=20000/20000 DSM=0.193597 elapsed=97.4s
+ARM A DONE 88/96 rho=0.9 seed=1 K=2048 M=0.0000 G=1.0000
+ARM A START rho=0.9 seed=2 K=16
+TRAIN seed=2 K=16 step=1/20000 DSM=1.004684 elapsed=0.0s
+TRAIN seed=2 K=16 step=5000/20000 DSM=0.015841 elapsed=24.1s
+TRAIN seed=2 K=16 step=10000/20000 DSM=0.008924 elapsed=48.3s
+TRAIN seed=2 K=16 step=15000/20000 DSM=0.006800 elapsed=71.9s
+TRAIN seed=2 K=16 step=20000/20000 DSM=0.008253 elapsed=96.3s
+ARM A DONE 89/96 rho=0.9 seed=2 K=16 M=1.0000 G=0.0000
+ARM A START rho=0.9 seed=2 K=32
+TRAIN seed=2 K=32 step=1/20000 DSM=1.006276 elapsed=0.0s
+TRAIN seed=2 K=32 step=5000/20000 DSM=0.021158 elapsed=24.4s
+TRAIN seed=2 K=32 step=10000/20000 DSM=0.012665 elapsed=49.9s
+TRAIN seed=2 K=32 step=15000/20000 DSM=0.010447 elapsed=74.6s
+TRAIN seed=2 K=32 step=20000/20000 DSM=0.011185 elapsed=99.8s
+ARM A DONE 90/96 rho=0.9 seed=2 K=32 M=0.9995 G=0.0005
+ARM A START rho=0.9 seed=2 K=64
+TRAIN seed=2 K=64 step=1/20000 DSM=1.003766 elapsed=0.0s
+TRAIN seed=2 K=64 step=5000/20000 DSM=0.035059 elapsed=24.6s
+TRAIN seed=2 K=64 step=10000/20000 DSM=0.019448 elapsed=48.9s
+TRAIN seed=2 K=64 step=15000/20000 DSM=0.019202 elapsed=72.8s
+TRAIN seed=2 K=64 step=20000/20000 DSM=0.015275 elapsed=96.8s
+ARM A DONE 91/96 rho=0.9 seed=2 K=64 M=0.9925 G=0.0075
+ARM A START rho=0.9 seed=2 K=128
+TRAIN seed=2 K=128 step=1/20000 DSM=1.002046 elapsed=0.0s
+TRAIN seed=2 K=128 step=5000/20000 DSM=0.051526 elapsed=24.7s
+TRAIN seed=2 K=128 step=10000/20000 DSM=0.029356 elapsed=49.2s
+TRAIN seed=2 K=128 step=15000/20000 DSM=0.027439 elapsed=74.0s
+TRAIN seed=2 K=128 step=20000/20000 DSM=0.022995 elapsed=98.6s
+ARM A DONE 92/96 rho=0.9 seed=2 K=128 M=0.9090 G=0.0840
+ARM A START rho=0.9 seed=2 K=256
+TRAIN seed=2 K=256 step=1/20000 DSM=1.003106 elapsed=0.0s
+TRAIN seed=2 K=256 step=5000/20000 DSM=0.072934 elapsed=23.7s
+TRAIN seed=2 K=256 step=10000/20000 DSM=0.046678 elapsed=47.4s
+TRAIN seed=2 K=256 step=15000/20000 DSM=0.042647 elapsed=72.4s
+TRAIN seed=2 K=256 step=20000/20000 DSM=0.037365 elapsed=96.7s
+ARM A DONE 93/96 rho=0.9 seed=2 K=256 M=0.7040 G=0.2770
+ARM A START rho=0.9 seed=2 K=512
+TRAIN seed=2 K=512 step=1/20000 DSM=1.001975 elapsed=0.0s
+TRAIN seed=2 K=512 step=5000/20000 DSM=0.117277 elapsed=24.7s
+TRAIN seed=2 K=512 step=10000/20000 DSM=0.082864 elapsed=49.4s
+TRAIN seed=2 K=512 step=15000/20000 DSM=0.062362 elapsed=74.2s
+TRAIN seed=2 K=512 step=20000/20000 DSM=0.055763 elapsed=98.4s
+ARM A DONE 94/96 rho=0.9 seed=2 K=512 M=0.5515 G=0.4110
+ARM A START rho=0.9 seed=2 K=1024
+TRAIN seed=2 K=1024 step=1/20000 DSM=1.004797 elapsed=0.0s
+TRAIN seed=2 K=1024 step=5000/20000 DSM=0.202088 elapsed=23.8s
+TRAIN seed=2 K=1024 step=10000/20000 DSM=0.129907 elapsed=48.3s
+TRAIN seed=2 K=1024 step=15000/20000 DSM=0.108784 elapsed=72.4s
+TRAIN seed=2 K=1024 step=20000/20000 DSM=0.096109 elapsed=97.1s
+ARM A DONE 95/96 rho=0.9 seed=2 K=1024 M=0.2140 G=0.7355
+ARM A START rho=0.9 seed=2 K=2048
+TRAIN seed=2 K=2048 step=1/20000 DSM=1.006814 elapsed=0.0s
+TRAIN seed=2 K=2048 step=5000/20000 DSM=0.355169 elapsed=24.9s
+TRAIN seed=2 K=2048 step=10000/20000 DSM=0.232388 elapsed=50.1s
+TRAIN seed=2 K=2048 step=15000/20000 DSM=0.194677 elapsed=74.4s
+TRAIN seed=2 K=2048 step=20000/20000 DSM=0.179847 elapsed=98.7s
+ARM A DONE 96/96 rho=0.9 seed=2 K=2048 M=0.0000 G=1.0000
+ seed  bootstrap_seed  rho     K_star  K_star_ci_low  K_star_ci_high  K_star_seed_mean  K_star_seed_sem  K_star_ci_width_decades  K_star_bootstrap_valid  K_spur  K_spur_ci_low  K_spur_ci_high  K_spur_seed_mean  K_spur_seed_sem  spurious_band_min_K  spurious_band_max_K  spurious_band_width_decades  n_boot
+0;1;2               0  0.0 552.806248     518.304641      573.195648        551.527197        16.865929                 0.043718                    1000    1024          512.0          1024.0        853.333333       170.666667                  NaN                  NaN                          0.0    1000
+0;1;2               0  0.5 560.254346     543.565290      586.082607        559.559244        13.355172                 0.032707                    1000    1024          512.0          1024.0        853.333333       170.666667                  NaN                  NaN                          0.0    1000
+0;1;2               0  0.8 572.806781     554.379799      593.451785        572.454794        11.373340                 0.029578                    1000    1024          512.0          1024.0        853.333333       170.666667                  NaN                  NaN                          0.0    1000
+0;1;2               0  0.9 564.302789     534.252241      588.133558        563.835730        15.777122                 0.041730                    1000    1024          512.0          1024.0        853.333333       170.666667                  NaN                  NaN                          0.0    1000

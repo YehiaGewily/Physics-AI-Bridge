@@ -1,0 +1,9 @@
+{
+  "seed": 0,
+  "rho": 0.9,
+  "density_q01": -50.0126573869717,
+  "eps": 0.25252894099304934,
+  "training_pool_sha256": "9741f665a640b47d22ef22c63ae8171c36d298cd85967a7712fffd4a1e547029",
+  "reference_sha256": "80dba53c483f9e1c51a56a851657414a6f93c78b9e8492784b81c139b0c50ba6",
+  "density_reference_sha256": "1184c0dd2a8e1552eec2258b80306bf55dcc13f45ed00a960b41b55f702d41d8"
+}

@@ -1,0 +1,4 @@
+seed,case,K,optimizer_steps,strict_comparisons,strict_max_relative_l2,implicit_comparisons,all_checks_pass,source
+0,empirical_K2,2,20000,5,0.030262129381299,0,True,results\step4\gate2\exact_tests\empirical_K2_seed0\score_convergence.csv
+0,population_pool,200000,20000,5,0.0250957645475864,0,True,results\step4\gate2\exact_tests\population_pool_seed0\score_convergence.csv
+0,finite_K5000_biroli_regime,5000,20000,3,0.0737736895680427,2,True,results\step4\gate2\exact_tests\finite_K5000_biroli_regime_seed0\score_convergence.csv

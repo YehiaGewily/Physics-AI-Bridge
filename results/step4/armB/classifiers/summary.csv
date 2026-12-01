@@ -1,0 +1,4 @@
+seed,pair,train_n,validation_n,test_n,test_evaluations,test_accuracy,epochs,training_data_sha256,pass
+0,O_V,4320,480,800,1,0.99625,11,6ef04c180e2510d9634416d9605188335eb0dcec16be3711d0662ab5501eb618,True
+0,T_X,4320,480,800,1,0.99,15,841ac9f21b48cca9a9d732d24d9158115526cb710a09ac81f77b9fcceb9c326f,True
+0,E_R,4320,480,800,1,0.9975,10,e5864ecc6a253d743e6b7bee613b039e3d423b63f0ac341e882a7fddb72ce92d,True

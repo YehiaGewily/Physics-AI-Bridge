@@ -2,6 +2,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
+import argparse
+import random
 import sys
 import os
 
@@ -268,8 +270,12 @@ def plot_recall_trajectories(net, pattern_N, pattern_O, L_grid, pca, proj_random
     plt.close()
 
 
-def run_experiment_3():
+def run_experiment_3(seed: int = 42):
+    """Run Experiment 3. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
     print("=== Experiment 3: Energy Landscape & Recall Trajectories ===")
+    print(f"Seed: {seed}")
 
     L_grid = 10
     N = L_grid * L_grid
@@ -292,4 +298,6 @@ def run_experiment_3():
 
 
 if __name__ == "__main__":
-    run_experiment_3()
+    parser = argparse.ArgumentParser(description="Phase 2 Experiment 3: energy landscape.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    run_experiment_3(seed=parser.parse_args().seed)

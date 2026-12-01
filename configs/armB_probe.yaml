@@ -1,0 +1,18 @@
+# Laptop probe before the Arm B grid: does `steps` = 10000 put K* inside the grid's K range?
+# Same recipe as configs/armB.yaml; 3 of its 45 runs (E/R, seed 0, K = 256, 1024, 4096).
+# Outputs stay separate from the grid (results/step4/armB/probe), so the grid runs on one GPU type.
+arm: B
+seed: 0
+seeds: [0]
+pairs: [E/R]
+K: [256, 1024, 4096]
+steps: 10000
+batch_size: 128
+lr: 0.0002
+grid_N: 500
+n_gen: 2000
+n_base: 200
+n_clone_times: 25
+inference_chunk_size: 512
+emnist_root: data/emnist
+output: results/step4/armB/probe

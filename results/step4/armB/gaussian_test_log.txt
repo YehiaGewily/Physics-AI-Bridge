@@ -1,0 +1,8 @@
+IMAGE TRAIN gaussian_seed0 step=1000/6000 DSM=0.661991 seconds/1000=57.11
+IMAGE TRAIN gaussian_seed0 step=2000/6000 DSM=0.657266 seconds/1000=55.26
+IMAGE TRAIN gaussian_seed0 step=3000/6000 DSM=0.624101 seconds/1000=55.42
+IMAGE TRAIN gaussian_seed0 step=4000/6000 DSM=0.587905 seconds/1000=50.20
+IMAGE TRAIN gaussian_seed0 step=5000/6000 DSM=0.593471 seconds/1000=41.74
+IMAGE TRAIN gaussian_seed0 step=6000/6000 DSM=0.582314 seconds/1000=42.70
+.
+1 passed, 5 deselected in 411.12s (0:06:51)

@@ -1,0 +1,12 @@
+{
+  "seed": 0,
+  "pair": "E_R",
+  "train_n": 4320,
+  "validation_n": 480,
+  "test_n": 800,
+  "test_evaluations": 1,
+  "test_accuracy": 0.9975,
+  "epochs": 10,
+  "training_data_sha256": "e5864ecc6a253d743e6b7bee613b039e3d423b63f0ac341e882a7fddb72ce92d",
+  "pass": true
+}

@@ -1,0 +1,14 @@
+{
+  "seed": [
+    0,
+    1,
+    2
+  ],
+  "models_checked": 9,
+  "epoch_rows_checked": 1800,
+  "generated_samples_checked": 576,
+  "saved_parameter_mse_recomputed": true,
+  "mean_and_sem_recomputed": true,
+  "existing_run_overwrite_refused": true,
+  "scope": "binary RBM rebuild only; no report, README or NOTES edits"
+}

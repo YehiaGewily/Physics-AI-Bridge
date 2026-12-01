@@ -1,0 +1,71 @@
+{
+  "seed": 2,
+  "K": 512,
+  "config_hash": "1e842a67cc326be13803d4ae8bf5dde3409246a8b76055e4064e2072c29ff684",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -49.980635899088625,
+  "n_gen": 2000,
+  "eps": 0.2546239164556517,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 1112,
+  "pham_full_memorized_fraction": 0.556,
+  "pham_full_spurious_count": 88,
+  "pham_full_spurious_fraction": 0.044,
+  "pham_full_generalized_count": 800,
+  "pham_full_generalized_fraction": 0.4,
+  "pham_prop4k_n": 2000,
+  "pham_prop4k_memorized_count": 1112,
+  "pham_prop4k_memorized_fraction": 0.556,
+  "pham_prop4k_spurious_count": 88,
+  "pham_prop4k_spurious_fraction": 0.044,
+  "pham_prop4k_generalized_count": 800,
+  "pham_prop4k_generalized_fraction": 0.4,
+  "t_S_sign": 0.2449063241844746,
+  "t_S_latent": 0.2373306597090136,
+  "t_half_sign": 0.27637579191703654,
+  "t_half_latent": 0.27569241776793135,
+  "t_S_exact_sign": 0.2636672619459998,
+  "t_S_exact_latent": 0.2507328170827306,
+  "t_S_covariance": 0.06988097118757922,
+  "t_C_distance": 0.05861381645140291,
+  "t_C_same_nn": 0.05921418841490446,
+  "provisional_memorized_count": 1234,
+  "provisional_memorized_fraction": 0.617,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 766,
+  "provisional_generalized_fraction": 0.383,
+  "t_S_sign_bootstrap": {
+    "seed": 2,
+    "estimate": 0.2449063241844746,
+    "ci95": [
+      0.14475433513682218,
+      0.3553584661691119
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": 0.014859356422870073,
+    "0.5": 0.032508729738543456,
+    "1.0": 0.05861381645140291
+  },
+  "per_regime": {
+    "memorized": {
+      "n_base": 110,
+      "t_S_sign": 0.36880771722615435,
+      "t_C_distance": 0.07177942912713624
+    },
+    "generalized": {
+      "n_base": 81,
+      "t_S_sign": 0.13252261591477954,
+      "t_C_distance": 0.039445730207527854
+    }
+  },
+  "rho": 0.8,
+  "training_seconds": 127.64559670000017,
+  "optimizer_steps": 20000,
+  "evaluation_seconds": 39.42779529999825
+}

@@ -28,3 +28,22 @@ docs/phase2_project/*.log
 docs/phase2_project/*.out
 docs/phase2_project/*.synctex.gz
 docs/phase2_project/main.pdf
+
+docs/phase25_project/*.aux
+docs/phase25_project/*.bbl
+docs/phase25_project/*.blg
+docs/phase25_project/*.fdb_latexmk
+docs/phase25_project/*.fls
+docs/phase25_project/*.log
+docs/phase25_project/*.out
+docs/phase25_project/*.synctex.gz
+docs/phase25_project/main.pdf
+
+# Downloaded datasets (Step 2+)
+data/
+
+# Large replica pickles and model weights
+results/phase1/*.pkl
+results/**/model.pt
+results/**/*.parquet
+results/**/samples.pt

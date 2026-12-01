@@ -2,6 +2,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
+import argparse
+import random
 import sys
 import os
 
@@ -16,8 +18,12 @@ from ising_simulation.hopfield.core import HopfieldNetwork
 from ising_simulation.hopfield.utils import create_letter_pattern, corrupt_pattern
 
 
-def run_comparison():
+def run_comparison(seed: int = 42):
+    """Build the comparison figure. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
     print("=== Ising ↔ Hopfield Comparison ===")
+    print(f"Seed: {seed}")
 
     L_grid = 10
     N_hopfield = L_grid * L_grid
@@ -193,4 +199,6 @@ def run_comparison():
 
 
 if __name__ == "__main__":
-    run_comparison()
+    parser = argparse.ArgumentParser(description="Ising-Hopfield comparison figure.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    run_comparison(seed=parser.parse_args().seed)

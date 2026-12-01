@@ -1,0 +1,12 @@
+{
+  "seed": 0,
+  "pair": "O_V",
+  "train_n": 4320,
+  "validation_n": 480,
+  "test_n": 800,
+  "test_evaluations": 1,
+  "test_accuracy": 0.99625,
+  "epochs": 11,
+  "training_data_sha256": "6ef04c180e2510d9634416d9605188335eb0dcec16be3711d0662ab5501eb618",
+  "pass": true
+}

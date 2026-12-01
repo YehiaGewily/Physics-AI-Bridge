@@ -1,0 +1,19 @@
+{
+  "seed": 2,
+  "config_hash": "d4ecfcbd99d4bc7e23d5227a1a94e14676332b868c9b14f48488950220c66f5e",
+  "row": {
+    "seed": 2,
+    "K": 16,
+    "d": 100,
+    "sigma": 1.0,
+    "eps": 0.5670004764995902,
+    "t_C_distance": 1.5922087270511707,
+    "t_C_same_nn": 1.6567077415327223,
+    "t_sign_075": 2.1729843763382006,
+    "t_sign_0775": 2.069332071366345,
+    "endpoint_max_rms": 4.76837158203125e-08,
+    "endpoint_memorized_fraction": 1.0,
+    "predicted_power": 0.33290280325697674,
+    "predicted_biroli_eq10": 1.459919667295717
+  }
+}

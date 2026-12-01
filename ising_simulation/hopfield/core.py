@@ -46,7 +46,7 @@ class HopfieldNetwork:
             X_list.append(p_flat)
         
         # Stack patterns into matrix X of shape (P, N)
-        X = np.array(X_list)
+        X = np.array(X_list, dtype=np.float64)  # int8 patterns would overflow X.T @ X for P >= 128
         
         # Hebbian Rule: W = (1/N) * X.T @ X
         self.W = (X.T @ X) / self.n_neurons

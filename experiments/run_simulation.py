@@ -1,3 +1,5 @@
+import argparse
+import random
 import sys
 import os
 import numpy as np
@@ -5,7 +7,7 @@ import pickle
 import time
 from tqdm import tqdm
 from dataclasses import dataclass, field
-from typing import List, Dict
+from typing import List, Dict, Optional
 
 # Add spin-equilibrium to path explicitly
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'spin-equilibrium')))
@@ -21,6 +23,7 @@ class SimulationResults:
     specific_heat: List[float] = field(default_factory=list)
     autocorrelation_times: List[float] = field(default_factory=list)
     spatial_correlations: Dict[float, np.ndarray] = field(default_factory=dict) # T -> C(r) array
+    seed: Optional[int] = None  # run seed (set in main)
 
 def compute_integrated_autocorrelation_time(series: np.ndarray) -> float:
     """
@@ -136,7 +139,11 @@ def run_single_lattice(L: int, temps: np.ndarray,
         
     return results
 
-def main():
+def main(seed: int = 42):
+    """Run the full thermodynamic sweep. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
+    print(f"Seed: {seed}")
     # Parameters according to requirements
     LATTICE_SIZES = [32, 64, 128, 256]
     TEMPS = np.linspace(0.5, 4.0, 50)
@@ -156,6 +163,7 @@ def main():
     
     for L in LATTICE_SIZES:
         sim_result = run_single_lattice(L, TEMPS)
+        sim_result.seed = seed
         all_results[L] = sim_result
         
         # Intermediate Save
@@ -176,4 +184,6 @@ def main():
     # We stick to pickle for NumPy structures as requested "pickle/json"
     
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Phase 1 full thermodynamic sweep.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    main(seed=parser.parse_args().seed)

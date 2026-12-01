@@ -1,0 +1,43 @@
+{
+  "seed": 0,
+  "rho": 0.95,
+  "config_hash": "d4ecfcbd99d4bc7e23d5227a1a94e14676332b868c9b14f48488950220c66f5e",
+  "bootstrap": {
+    "phi_sign_0.75": {
+      "seed": 0,
+      "n_boot": 1000,
+      "valid_resamples": 1000,
+      "ci95": [
+        0.09749068938195844,
+        0.10919373299802858
+      ]
+    },
+    "phi_sign_0.775": {
+      "seed": 0,
+      "n_boot": 1000,
+      "valid_resamples": 1000,
+      "ci95": [
+        0.0761876726841584,
+        0.08404555584943502
+      ]
+    },
+    "phi_latent_0.75": {
+      "seed": 0,
+      "n_boot": 1000,
+      "valid_resamples": 1000,
+      "ci95": [
+        0.003864968624586447,
+        0.007753959424950107
+      ]
+    },
+    "phi_latent_0.775": {
+      "seed": 0,
+      "n_boot": 1000,
+      "valid_resamples": 0,
+      "ci95": [
+        null,
+        null
+      ]
+    }
+  }
+}

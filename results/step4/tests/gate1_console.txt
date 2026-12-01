@@ -1,0 +1,134 @@
+Part A seed=0 rho=0: max errors sign=0.00710 latent=0.00711; 30.4s
+Part A seed=0 rho=0.5: max errors sign=0.01430 latent=0.01430; 28.2s
+Part A seed=0 rho=0.8: max errors sign=0.01037 latent=0.01009; 29.0s
+Part A seed=0 rho=0.9: max errors sign=0.00868 latent=0.00707; 30.4s
+Part A seed=0 rho=0.95: max errors sign=0.00769 latent=0.00401; 32.6s
+Part A seed=1 rho=0: max errors sign=0.00882 latent=0.00882; 32.3s
+Part A seed=1 rho=0.5: max errors sign=0.00854 latent=0.00851; 34.8s
+Part A seed=1 rho=0.8: max errors sign=0.00641 latent=0.00578; 31.2s
+Part A seed=1 rho=0.9: max errors sign=0.00816 latent=0.00554; 29.9s
+Part A seed=1 rho=0.95: max errors sign=0.00752 latent=0.00393; 30.3s
+Part A seed=2 rho=0: max errors sign=0.01141 latent=0.01139; 27.7s
+Part A seed=2 rho=0.5: max errors sign=0.01106 latent=0.01061; 28.8s
+Part A seed=2 rho=0.8: max errors sign=0.00826 latent=0.00794; 27.6s
+Part A seed=2 rho=0.9: max errors sign=0.00777 latent=0.00541; 30.8s
+Part A seed=2 rho=0.95: max errors sign=0.00907 latent=0.00428; 26.4s
+Part B seed=0 K=16: tC distance=1.5922 same_nn=1.6545; 87.1s
+Part B seed=0 K=64: tC distance=1.2853 same_nn=1.4050; 117.4s
+Part B seed=0 K=256: tC distance=1.1508 same_nn=1.2369; 257.1s
+Part B seed=0 K=1024: tC distance=1.0375 same_nn=1.1091; 858.9s
+Part B seed=1 K=16: tC distance=1.5922 same_nn=1.6494; 123.9s
+Part B seed=1 K=64: tC distance=1.2853 same_nn=1.3883; 141.9s
+Part B seed=1 K=256: tC distance=1.1508 same_nn=1.2185; 271.2s
+Part B seed=1 K=1024: tC distance=1.0375 same_nn=1.1013; 876.3s
+Part B seed=2 K=16: tC distance=1.5922 same_nn=1.6567; 139.4s
+Part B seed=2 K=64: tC distance=1.2853 same_nn=1.3865; 134.5s
+Part B seed=2 K=256: tC distance=1.1508 same_nn=1.2353; 273.6s
+Part B seed=2 K=1024: tC distance=1.0375 same_nn=1.1104; 876.8s
+PASS A_rho0_seed0_sign_curve
+PASS A_rho0_seed0_sign_crossing_0.75
+PASS A_rho0_seed0_sign_crossing_0.775
+PASS A_rho0_seed0_latent_curve
+PASS A_rho0_seed0_latent_crossing_0.75
+PASS A_rho0_seed0_latent_crossing_0.775
+PASS A_rho0.5_seed0_sign_curve
+PASS A_rho0.5_seed0_sign_crossing_0.75
+PASS A_rho0.5_seed0_sign_crossing_0.775
+PASS A_rho0.5_seed0_latent_curve
+PASS A_rho0.5_seed0_latent_crossing_0.75
+PASS A_rho0.5_seed0_latent_crossing_0.775
+PASS A_rho0.8_seed0_sign_curve
+PASS A_rho0.8_seed0_sign_crossing_0.75
+PASS A_rho0.8_seed0_sign_crossing_0.775
+PASS A_rho0.8_seed0_latent_curve
+PASS A_rho0.8_seed0_latent_crossing_0.75
+PASS A_rho0.8_seed0_latent_crossing_0.775
+PASS A_rho0.9_seed0_sign_curve
+PASS A_rho0.9_seed0_sign_crossing_0.75
+PASS A_rho0.9_seed0_sign_crossing_0.775
+PASS A_rho0.9_seed0_latent_curve
+PASS A_rho0.9_seed0_latent_crossing_0.75
+PASS A_rho0.9_seed0_latent_crossing_0.775
+PASS A_rho0.95_seed0_sign_curve
+PASS A_rho0.95_seed0_sign_crossing_0.75
+PASS A_rho0.95_seed0_sign_crossing_0.775
+PASS A_rho0.95_seed0_latent_curve
+PASS A_rho0.95_seed0_latent_crossing_0.75
+PASS A_rho0.95_seed0_latent_crossing_0.775
+PASS A_rho0_seed1_sign_curve
+PASS A_rho0_seed1_sign_crossing_0.75
+PASS A_rho0_seed1_sign_crossing_0.775
+PASS A_rho0_seed1_latent_curve
+PASS A_rho0_seed1_latent_crossing_0.75
+PASS A_rho0_seed1_latent_crossing_0.775
+PASS A_rho0.5_seed1_sign_curve
+PASS A_rho0.5_seed1_sign_crossing_0.75
+PASS A_rho0.5_seed1_sign_crossing_0.775
+PASS A_rho0.5_seed1_latent_curve
+PASS A_rho0.5_seed1_latent_crossing_0.75
+PASS A_rho0.5_seed1_latent_crossing_0.775
+PASS A_rho0.8_seed1_sign_curve
+PASS A_rho0.8_seed1_sign_crossing_0.75
+PASS A_rho0.8_seed1_sign_crossing_0.775
+PASS A_rho0.8_seed1_latent_curve
+PASS A_rho0.8_seed1_latent_crossing_0.75
+PASS A_rho0.8_seed1_latent_crossing_0.775
+PASS A_rho0.9_seed1_sign_curve
+PASS A_rho0.9_seed1_sign_crossing_0.75
+PASS A_rho0.9_seed1_sign_crossing_0.775
+PASS A_rho0.9_seed1_latent_curve
+PASS A_rho0.9_seed1_latent_crossing_0.75
+PASS A_rho0.9_seed1_latent_crossing_0.775
+PASS A_rho0.95_seed1_sign_curve
+PASS A_rho0.95_seed1_sign_crossing_0.75
+PASS A_rho0.95_seed1_sign_crossing_0.775
+PASS A_rho0.95_seed1_latent_curve
+PASS A_rho0.95_seed1_latent_crossing_0.75
+PASS A_rho0.95_seed1_latent_crossing_0.775
+PASS A_rho0_seed2_sign_curve
+PASS A_rho0_seed2_sign_crossing_0.75
+PASS A_rho0_seed2_sign_crossing_0.775
+PASS A_rho0_seed2_latent_curve
+PASS A_rho0_seed2_latent_crossing_0.75
+PASS A_rho0_seed2_latent_crossing_0.775
+PASS A_rho0.5_seed2_sign_curve
+PASS A_rho0.5_seed2_sign_crossing_0.75
+PASS A_rho0.5_seed2_sign_crossing_0.775
+PASS A_rho0.5_seed2_latent_curve
+PASS A_rho0.5_seed2_latent_crossing_0.75
+PASS A_rho0.5_seed2_latent_crossing_0.775
+PASS A_rho0.8_seed2_sign_curve
+PASS A_rho0.8_seed2_sign_crossing_0.75
+PASS A_rho0.8_seed2_sign_crossing_0.775
+PASS A_rho0.8_seed2_latent_curve
+PASS A_rho0.8_seed2_latent_crossing_0.75
+PASS A_rho0.8_seed2_latent_crossing_0.775
+PASS A_rho0.9_seed2_sign_curve
+PASS A_rho0.9_seed2_sign_crossing_0.75
+PASS A_rho0.9_seed2_sign_crossing_0.775
+PASS A_rho0.9_seed2_latent_curve
+PASS A_rho0.9_seed2_latent_crossing_0.75
+PASS A_rho0.9_seed2_latent_crossing_0.775
+PASS A_rho0.95_seed2_sign_curve
+PASS A_rho0.95_seed2_sign_crossing_0.75
+PASS A_rho0.95_seed2_sign_crossing_0.775
+PASS A_rho0.95_seed2_latent_curve
+PASS A_rho0.95_seed2_latent_crossing_0.75
+PASS A_rho0.95_seed2_latent_crossing_0.775
+PASS B_K16_seed0_endpoints
+PASS B_K64_seed0_endpoints
+PASS B_K256_seed0_endpoints
+PASS B_K1024_seed0_endpoints
+PASS B_K16_seed1_endpoints
+PASS B_K64_seed1_endpoints
+PASS B_K256_seed1_endpoints
+PASS B_K1024_seed1_endpoints
+PASS B_K16_seed2_endpoints
+PASS B_K64_seed2_endpoints
+PASS B_K256_seed2_endpoints
+PASS B_K1024_seed2_endpoints
+FAIL t_C_distance_vs_predicted_power
+PASS t_C_distance_vs_predicted_biroli_eq10
+FAIL t_C_same_nn_vs_predicted_power
+PASS t_C_same_nn_vs_predicted_biroli_eq10
+GATE 1 FAIL; stopped before training; results: E:\side projects\Physics-AI-Bridge\results\step4\gate1

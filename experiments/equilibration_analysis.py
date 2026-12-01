@@ -1,3 +1,5 @@
+import argparse
+import random
 import sys
 import os
 import numpy as np
@@ -214,7 +216,11 @@ def plot_autocorrelation(acf_data, tau_results, L):
     plt.savefig("results/figures/Fig_Tau_vs_T.png", dpi=300)
     plt.close()
 
-def main():
+def main(seed: int = 42):
+    """Run the equilibration and autocorrelation study (global RNGs seeded with ``seed``)."""
+    random.seed(seed)
+    np.random.seed(seed)
+    print(f"Seed: {seed}")
     L = 64
     temps_eq = [1.0, 2.0, 2.269, 3.0]
     
@@ -234,7 +240,7 @@ def main():
     
     # Save Table
     df = pd.DataFrame([
-        {"T": T, "Tau_exp": d['tau_exp'], "Tau_int": d['tau_int']}
+        {"T": T, "Tau_exp": d['tau_exp'], "Tau_int": d['tau_int'], "seed": seed}
         for T, d in tau_results.items()
     ])
     df.to_csv("results/equilibration_stats.csv", index=False)
@@ -242,4 +248,6 @@ def main():
     print(df)
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Phase 1 equilibration and autocorrelation study.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    main(seed=parser.parse_args().seed)

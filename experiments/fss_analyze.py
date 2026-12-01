@@ -94,6 +94,161 @@ def fit_tc_scaling(L, T_L):
     Tc_extrap = intercept
     return Tc_extrap, slope
 
+# --------------------------------------------------------------------------------------------
+# Error analysis over independent replicas (Prompt 0.6). Input: results/phase1/fss_replicas.pkl
+# --------------------------------------------------------------------------------------------
+TC_ONSAGER = 2.0 / np.log(1.0 + np.sqrt(2.0))  # 2.269185..., exact 2D Ising (J = k_B = 1)
+GAMMA_OVER_NU_EXACT = 1.75
+
+
+def wls_line(x, y, sigma):
+    """Weighted least-squares line y = slope * x + intercept with weights 1 / sigma^2."""
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    w = 1.0 / np.asarray(sigma, dtype=float) ** 2
+    xm = np.sum(w * x) / np.sum(w)
+    ym = np.sum(w * y) / np.sum(w)
+    slope = np.sum(w * (x - xm) * (y - ym)) / np.sum(w * (x - xm) ** 2)
+    return float(slope), float(ym - slope * xm)
+
+
+def _per_L_mean_sem(Ls, data, transform=None):
+    """Mean and SEM (std ddof=1 / sqrt(n)) over replicas, per L. SEM floored at 1e-12 so a
+    degenerate bootstrap resample (all draws the same replica) cannot divide by zero."""
+    means, sems = [], []
+    for L in Ls:
+        v = np.asarray(data[int(L)], dtype=float)
+        if transform is not None:
+            v = transform(v)
+        means.append(v.mean())
+        sems.append(max(v.std(ddof=1) / np.sqrt(len(v)), 1e-12))
+    return np.array(means), np.array(sems)
+
+
+def fit_gamma_over_nu(Ls, heights):
+    """gamma/nu = slope of the weighted fit of <ln chi_max>_replicas against ln L.
+
+    heights: {L: array of per-replica peak heights}. Weights 1/SEM^2 of ln chi_max.
+    """
+    y, s = _per_L_mean_sem(Ls, heights, np.log)
+    return wls_line(np.log(np.asarray(Ls, dtype=float)), y, s)[0]
+
+
+def fit_tc(Ls, tpeaks, nu=1.0):
+    """Tc(inf) = intercept of the weighted fit of <T_peak(L)> = Tc + a * L^(-1/nu) (nu = 1 fixed)."""
+    y, s = _per_L_mean_sem(Ls, tpeaks)
+    return wls_line(np.asarray(Ls, dtype=float) ** (-1.0 / nu), y, s)[1]
+
+
+def bootstrap_samples(Ls, data, fit, n_boot=1000, rng=None):
+    """Bootstrap over replicas: resample replicas with replacement independently for each L,
+    rerun the whole fit (means, SEMs, weights) and collect the estimate."""
+    rng = rng if rng is not None else np.random.default_rng(0)
+    out = np.empty(n_boot)
+    for b in range(n_boot):
+        resampled = {}
+        for L in Ls:
+            v = np.asarray(data[int(L)])
+            resampled[int(L)] = v[rng.integers(0, len(v), size=len(v))]
+        out[b] = fit(Ls, resampled)
+    return out
+
+
+def bootstrap_std(Ls, data, fit, n_boot=1000, rng=None):
+    """1-sigma bootstrap error: std (ddof=1) of the bootstrap estimates."""
+    return float(np.std(bootstrap_samples(Ls, data, fit, n_boot, rng), ddof=1))
+
+
+def replica_peaks(runs):
+    """Per-replica chi peak (height and location) by the same parabolic fit as the original
+    analysis. Also counts replicas whose discrete maximum sits on the edge of the T grid
+    (peak not bracketed, so its location and height are not trustworthy)."""
+    heights, tpeaks, at_edge = {}, {}, {}
+    for run in runs:
+        T = np.asarray(run["T"], dtype=float)
+        chi = np.asarray(run["Chi"], dtype=float)
+        t_peak, h_peak = parabolic_fit_peak(T, chi)
+        L = int(run["L"])
+        heights.setdefault(L, []).append(h_peak)
+        tpeaks.setdefault(L, []).append(t_peak)
+        idx = int(np.argmax(chi))
+        at_edge[L] = at_edge.get(L, 0) + int(idx in (0, len(T) - 1))
+    return ({L: np.array(v) for L, v in heights.items()},
+            {L: np.array(v) for L, v in tpeaks.items()}, at_edge)
+
+
+def _fit_block(Ls, heights, tpeaks, n_boot, seed):
+    g = fit_gamma_over_nu(Ls, heights)
+    g_boot = bootstrap_samples(Ls, heights, fit_gamma_over_nu, n_boot, np.random.default_rng(seed))
+    tc = fit_tc(Ls, tpeaks)
+    tc_boot = bootstrap_samples(Ls, tpeaks, fit_tc, n_boot, np.random.default_rng(seed + 1))
+    g_err = float(np.std(g_boot, ddof=1))
+    tc_err = float(np.std(tc_boot, ddof=1))
+    return {
+        "L": [int(L) for L in Ls],
+        "gamma_over_nu": g, "gamma_over_nu_err": g_err,
+        "gamma_over_nu_ci95": [float(np.percentile(g_boot, 2.5)), float(np.percentile(g_boot, 97.5))],
+        "gamma_over_nu_minus_exact_in_sigma": (g - GAMMA_OVER_NU_EXACT) / g_err,
+        "gamma_over_nu_exact_within_2sigma": bool(abs(g - GAMMA_OVER_NU_EXACT) <= 2 * g_err),
+        "Tc": tc, "Tc_err": tc_err,
+        "Tc_ci95": [float(np.percentile(tc_boot, 2.5)), float(np.percentile(tc_boot, 97.5))],
+        "Tc_rel_error_vs_onsager": (tc - TC_ONSAGER) / TC_ONSAGER,
+        "Tc_minus_onsager_in_sigma": (tc - TC_ONSAGER) / tc_err,
+        "Tc_onsager_within_2sigma": bool(abs(tc - TC_ONSAGER) <= 2 * tc_err),
+    }
+
+
+def errors_analysis(replicas_path="results/phase1/fss_replicas.pkl",
+                    out_path="results/phase1/fss_errors.json", n_boot=1000, boot_seed=0):
+    """gamma/nu and Tc(inf) with bootstrap errors over replicas; writes fss_errors.json."""
+    import json
+    with open(replicas_path, "rb") as f:
+        payload = pickle.load(f)
+    meta, runs = payload["meta"], payload["runs"]
+    heights, tpeaks, at_edge = replica_peaks(runs)
+    Ls = np.array(sorted(heights))
+
+    result = {
+        "source": replicas_path.replace("\\", "/"),
+        "run_seed": meta["run_seed"], "worker_seeds": meta["worker_seeds"],
+        "bootstrap_seed": boot_seed, "n_boot": n_boot,
+        "L": [int(L) for L in Ls], "n_rep": int(meta["n_rep"]), "T_grid": meta["T_grid"],
+        "sweeps_equil": meta["sweeps_equil"], "sweeps_meas": meta["sweeps_meas"],
+        "method": ("per-replica chi peak by parabolic fit (+/-3 grid points around the discrete max); "
+                   "gamma/nu = WLS slope of mean ln chi_max vs ln L (weights 1/SEM^2); "
+                   "Tc = WLS intercept of mean T_peak vs 1/L (nu = 1 fixed); errors = std of "
+                   f"{n_boot} bootstrap resamples of replicas within each L"),
+        "exact": {"gamma_over_nu": GAMMA_OVER_NU_EXACT, "Tc_onsager": TC_ONSAGER},
+        "fits": {
+            "all_L": _fit_block(Ls, heights, tpeaks, n_boot, boot_seed),
+            "exclude_L16": _fit_block(Ls[Ls != 16], heights, tpeaks, n_boot, boot_seed),
+        },
+        "per_L": [
+            {"L": int(L), "n_rep": int(len(heights[L])),
+             "chi_max_mean": float(heights[L].mean()),
+             "chi_max_sem": float(heights[L].std(ddof=1) / np.sqrt(len(heights[L]))),
+             "T_peak_mean": float(tpeaks[L].mean()),
+             "T_peak_sem": float(tpeaks[L].std(ddof=1) / np.sqrt(len(tpeaks[L]))),
+             "replicas_with_peak_at_grid_edge": int(at_edge[L])}
+            for L in Ls
+        ],
+    }
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=2)
+
+    for name, fit in result["fits"].items():
+        print(f"[{name}] L={fit['L']}")
+        print(f"  gamma/nu = {fit['gamma_over_nu']:.4f} +/- {fit['gamma_over_nu_err']:.4f}  "
+              f"(exact 1.75; {fit['gamma_over_nu_minus_exact_in_sigma']:+.2f} sigma; "
+              f"within 2 sigma: {fit['gamma_over_nu_exact_within_2sigma']})")
+        print(f"  Tc(inf)  = {fit['Tc']:.5f} +/- {fit['Tc_err']:.5f}  "
+              f"(Onsager {TC_ONSAGER:.5f}; rel. error {fit['Tc_rel_error_vs_onsager']:+.3%}; "
+              f"{fit['Tc_minus_onsager_in_sigma']:+.2f} sigma)")
+    print(f"Saved {out_path}")
+    return result
+
+
 def quality_of_collapse(params, data_map, quantity='Chi'):
     """
     Objective function for data collapse.
@@ -163,7 +318,7 @@ def plot_fss(data_map, peak_data, output_dir):
     plt.loglog(Ls, peak_data['Chi_max'], 'o', markersize=8, color='blue')
     
     A, gamma_nu = fit_power_law(Ls, peak_data['Chi_max'])
-    plt.plot(Ls, A * Ls**gamma_nu, 'r--', label=f"Fit $\gamma/\\nu = {gamma_nu:.3f}$")
+    plt.plot(Ls, A * Ls**gamma_nu, 'r--', label=rf"Fit $\gamma/\nu = {gamma_nu:.3f}$")
     plt.plot(Ls, A * Ls**1.75, 'k:', label=r"Theory $\gamma/\nu = 1.75$")
     
     plt.xlabel(r"Lattice Size $L$")
@@ -289,4 +444,17 @@ def main():
     df.to_csv("results/critical_exponents.csv", index=False)
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description="Phase 1 FSS analysis. Default: original plots from "
+                                                 "results/fss_data.pkl. --errors: replica error analysis.")
+    parser.add_argument("--errors", action="store_true",
+                        help="bootstrap error analysis of results/phase1/fss_replicas.pkl -> fss_errors.json")
+    parser.add_argument("--replicas", default="results/phase1/fss_replicas.pkl")
+    parser.add_argument("--out", default="results/phase1/fss_errors.json")
+    parser.add_argument("--n-boot", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=0, help="bootstrap seed (default 0)")
+    a = parser.parse_args()
+    if a.errors:
+        errors_analysis(a.replicas, a.out, n_boot=a.n_boot, boot_seed=a.seed)
+    else:
+        main()

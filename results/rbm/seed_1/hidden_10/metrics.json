@@ -1,0 +1,8 @@
+{
+  "seed": 1,
+  "n_hidden": 10,
+  "epochs": 200,
+  "initial_train_reconstruction_mse": 0.25000491507039396,
+  "train_reconstruction_mse": 0.04916667492516008,
+  "clean_reconstruction_mse": 0.005666145542525715
+}

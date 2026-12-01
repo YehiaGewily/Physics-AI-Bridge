@@ -1,6 +1,8 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+import argparse
+import random
 import sys
 import os
 import pandas as pd
@@ -31,8 +33,12 @@ def generate_mix_patterns(n_patterns, size=10):
         
     return patterns
 
-def run_experiment_2():
+def run_experiment_2(seed: int = 42):
+    """Run Experiment 2. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
     print("=== Experiment 2: Network Capacity ===")
+    print(f"Seed: {seed}")
     
     L_grid = 10
     N = L_grid * L_grid
@@ -111,6 +117,7 @@ def run_experiment_2():
                     "strict_success": int(is_strict),
                     "inversion_tolerant_success": int(is_tolerant),
                     "final_energy": net.energy(),
+                    "seed": seed,
                 })
             
             strict_accuracy = strict_successes / P
@@ -183,10 +190,9 @@ def run_experiment_2():
     
     plt.tight_layout()
     
-    # Save to both output paths
+    # Single source of truth: results/hopfield/ (the paper copy is made by scripts/sync_paper_assets.py)
     output_paths = [
         "results/hopfield/exp2_capacity_results.png",
-        "experiments/results/figures/exp2_capacity_results.png",
     ]
     for path in output_paths:
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -201,4 +207,6 @@ def run_experiment_2():
     print(f"Trial data saved to {csv_path}")
 
 if __name__ == "__main__":
-    run_experiment_2()
+    parser = argparse.ArgumentParser(description="Phase 2 Experiment 2: storage capacity.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    run_experiment_2(seed=parser.parse_args().seed)

@@ -1,6 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter
+import argparse
+import random
 import sys
 import os
 
@@ -10,8 +12,12 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from ising_simulation.hopfield.core import HopfieldNetwork
 from ising_simulation.hopfield.utils import create_letter_pattern, corrupt_pattern
 
-def main():
+def main(seed: int = 42):
+    """Generate the recall animation. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
     print("Generating Hopfield Recall Animation...")
+    print(f"Seed: {seed}")
     # Setup network
     L_grid = 10
     N = L_grid * L_grid
@@ -131,4 +137,6 @@ def main():
         print(f"Could not save MP4 (FFmpeg might not be installed or configured): {e}")
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Hopfield recall animation (GIF/MP4).")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    main(seed=parser.parse_args().seed)

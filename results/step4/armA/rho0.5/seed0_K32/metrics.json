@@ -1,0 +1,66 @@
+{
+  "seed": 0,
+  "K": 32,
+  "config_hash": "7483790783264180cc53fb72eaf0c24843c4d48f9a375057687b367a381634de",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.31662237787963,
+  "n_gen": 2000,
+  "eps": 0.25500460057730123,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 1999,
+  "pham_full_memorized_fraction": 0.9995,
+  "pham_full_spurious_count": 0,
+  "pham_full_spurious_fraction": 0.0,
+  "pham_full_generalized_count": 1,
+  "pham_full_generalized_fraction": 0.0005,
+  "pham_prop4k_n": 128,
+  "pham_prop4k_memorized_count": 128,
+  "pham_prop4k_memorized_fraction": 1.0,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 0,
+  "pham_prop4k_generalized_fraction": 0.0,
+  "t_S_sign": 0.7264695094510965,
+  "t_S_latent": 0.7263471279883622,
+  "t_half_sign": 0.9036494737223016,
+  "t_half_latent": 0.739715154272481,
+  "t_S_exact_sign": 0.5501570702593915,
+  "t_S_exact_latent": 0.5497806959738267,
+  "t_S_covariance": 0.4581453659370777,
+  "t_C_distance": 0.4207266283844442,
+  "t_C_same_nn": 0.48510229954859024,
+  "provisional_memorized_count": 1999,
+  "provisional_memorized_fraction": 0.9995,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 1,
+  "provisional_generalized_fraction": 0.0005,
+  "t_S_sign_bootstrap": {
+    "seed": 0,
+    "estimate": 0.7264695094510965,
+    "ci95": [
+      0.6025595860743577,
+      0.9120108393559098
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": 0.4207266283844442,
+    "0.5": 0.4207266283844442,
+    "1.0": 0.4207266283844442
+  },
+  "per_regime": {
+    "memorized": {
+      "n_base": 199,
+      "t_S_sign": 0.7271630761354805,
+      "t_C_distance": 0.4207266283844442
+    }
+  },
+  "rho": 0.5,
+  "training_seconds": 89.80497919999834,
+  "optimizer_steps": 20000,
+  "evaluation_seconds": 29.58195809999961
+}

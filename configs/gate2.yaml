@@ -1,0 +1,28 @@
+seed: 0
+seeds: [0, 1, 2]
+K: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
+d: 50
+R: 3.0
+sigma: 0.5
+rho: 0.0
+batch_size: 256
+width: 512
+blocks: 3
+time_dim: 64
+lr: 0.0003
+min_lr: 0.00001
+weight_decay: 0.0001
+gradient_clip: 1.0
+ema_decay: 0.999
+t_min: 0.001
+T: 10.0
+grid_N: 1000
+n_gen: 2000
+n_base: 200
+n_clone_times: 30
+n_bootstrap: 1000
+tau_M_rms: 0.1
+tau_dup_rms: 0.1
+density_reference_n: 10000
+device: cuda
+output: results/step4/gate2

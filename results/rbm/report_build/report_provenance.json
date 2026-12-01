@@ -1,0 +1,422 @@
+{
+  "seed": 0,
+  "experiment_seeds": [
+    0,
+    1,
+    2
+  ],
+  "tiny_model": {
+    "n_visible": 6,
+    "n_hidden": 4,
+    "weight_normal_std": 0.5,
+    "visible_bias_normal_std": 0.3,
+    "hidden_bias_normal_std": 0.3,
+    "source": "tests/test_rbm_exact.py (_tiny_model AST)"
+  },
+  "validation": {
+    "free_energy_max_abs_error": 8.881784197e-16,
+    "sampler_seed": 1.0,
+    "parameter_seed": 0.0,
+    "retained": 100000.0,
+    "TV": 0.01002797,
+    "chi_square_p": 0.20648017,
+    "enumerated_hidden_free_energy_max_abs_error": 8.881784197e-16,
+    "gaussian_hidden_seed": 0.0,
+    "states": 256.0,
+    "expected_offset": 1.5,
+    "offset_max_abs_error": 1.7763568394e-15,
+    "offset_spread": 1.7763568394e-15,
+    "numerical_integral_max_abs_error": 1.7763568394e-15
+  },
+  "validation_source": "results/rbm/exact_tests/rbm_pytest.txt",
+  "experiment_configs": [
+    {
+      "path": "results/rbm/seed_0/hidden_10/config.json",
+      "seed": 0,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 10,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.049684,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        0,
+        0
+      ],
+      "training_seed_sequence": [
+        0,
+        10,
+        1
+      ],
+      "generation_seed_sequence": [
+        0,
+        10,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_0/hidden_25/config.json",
+      "seed": 0,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 25,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.049684,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        0,
+        0
+      ],
+      "training_seed_sequence": [
+        0,
+        25,
+        1
+      ],
+      "generation_seed_sequence": [
+        0,
+        25,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_0/hidden_5/config.json",
+      "seed": 0,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 5,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.049684,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        0,
+        0
+      ],
+      "training_seed_sequence": [
+        0,
+        5,
+        1
+      ],
+      "generation_seed_sequence": [
+        0,
+        5,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_1/hidden_10/config.json",
+      "seed": 1,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 10,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.050298,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        1,
+        0
+      ],
+      "training_seed_sequence": [
+        1,
+        10,
+        1
+      ],
+      "generation_seed_sequence": [
+        1,
+        10,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_1/hidden_25/config.json",
+      "seed": 1,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 25,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.050298,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        1,
+        0
+      ],
+      "training_seed_sequence": [
+        1,
+        25,
+        1
+      ],
+      "generation_seed_sequence": [
+        1,
+        25,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_1/hidden_5/config.json",
+      "seed": 1,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 5,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.050298,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        1,
+        0
+      ],
+      "training_seed_sequence": [
+        1,
+        5,
+        1
+      ],
+      "generation_seed_sequence": [
+        1,
+        5,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_2/hidden_10/config.json",
+      "seed": 2,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 10,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.050006,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        2,
+        0
+      ],
+      "training_seed_sequence": [
+        2,
+        10,
+        1
+      ],
+      "generation_seed_sequence": [
+        2,
+        10,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_2/hidden_25/config.json",
+      "seed": 2,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 25,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.050006,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        2,
+        0
+      ],
+      "training_seed_sequence": [
+        2,
+        25,
+        1
+      ],
+      "generation_seed_sequence": [
+        2,
+        25,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    },
+    {
+      "path": "results/rbm/seed_2/hidden_5/config.json",
+      "seed": 2,
+      "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+      "letters": [
+        "N",
+        "O",
+        "V",
+        "E",
+        "R"
+      ],
+      "n_visible": 100,
+      "n_hidden": 5,
+      "samples_per_letter": 1000,
+      "flip_probability": 0.05,
+      "observed_flip_fraction": 0.050006,
+      "sampler": "PCD-10",
+      "learning_rate": 0.01,
+      "epochs": 200,
+      "batch_size": 100,
+      "n_generated": 64,
+      "generation_gibbs_steps": 1000,
+      "initialization_weight_std": 0.01,
+      "initialization_bias": 0.0,
+      "data_seed_sequence": [
+        2,
+        0
+      ],
+      "training_seed_sequence": [
+        2,
+        5,
+        1
+      ],
+      "generation_seed_sequence": [
+        2,
+        5,
+        2
+      ],
+      "reconstruction_definition": "mean((v-sigmoid(a+sigmoid(b+v@W)@W.T))**2)",
+      "metric_scope": "training augmentation and clean templates; no held-out evaluation",
+      "numpy_version": "2.2.6"
+    }
+  ],
+  "summary_source": "results/rbm/summary.csv",
+  "summary_rounding_and_sem_checked": true,
+  "figure_files_checked": [
+    "seed_0/hidden_5/samples.png",
+    "seed_0/hidden_10/samples.png",
+    "seed_0/hidden_25/samples.png",
+    "seed_2/hidden_5/samples.png",
+    "seed_2/hidden_10/samples.png",
+    "seed_2/hidden_25/samples.png"
+  ]
+}

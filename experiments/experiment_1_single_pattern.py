@@ -1,6 +1,8 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+import argparse
+import random
 import sys
 import os
 import pandas as pd
@@ -11,8 +13,12 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from ising_simulation.hopfield.core import HopfieldNetwork
 from ising_simulation.hopfield.utils import create_letter_pattern, corrupt_pattern
 
-def run_experiment_1():
+def run_experiment_1(seed: int = 42):
+    """Run Experiment 1. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
     print("=== Experiment 1: Single Pattern Robustness ===")
+    print(f"Seed: {seed}")
     
     # 1. Initialize
     L_grid = 10
@@ -104,6 +110,7 @@ def run_experiment_1():
                 "steps_to_converge": steps_taken,
                 "initial_energy": initial_energy,
                 "final_energy": final_energy,
+                "seed": seed,
             })
         
         # Stats — strict success rate with SEM
@@ -195,10 +202,9 @@ def run_experiment_1():
     fig.suptitle("Hopfield Network — Single Pattern Robustness (N=100)", fontsize=14, fontweight='bold')
     plt.tight_layout()
     
-    # Save to both output paths
+    # Single source of truth: results/hopfield/ (the paper copy is made by scripts/sync_paper_assets.py)
     output_paths = [
         "results/hopfield/exp1_single_pattern_results.png",
-        "experiments/results/figures/exp1_single_pattern_results.png",
     ]
     for path in output_paths:
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -254,4 +260,6 @@ def run_experiment_1():
     print(df.to_string(index=False))
 
 if __name__ == "__main__":
-    run_experiment_1()
+    parser = argparse.ArgumentParser(description="Phase 2 Experiment 1: single-pattern robustness.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    run_experiment_1(seed=parser.parse_args().seed)

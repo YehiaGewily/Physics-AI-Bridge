@@ -1,0 +1,64 @@
+{
+  "seed": 2,
+  "K": 2048,
+  "config_hash": "4d92bce20f3a16bb4ca0b0460803a5c05954449a90952a9751641623182970e6",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.14248096414672,
+  "n_gen": 2000,
+  "eps": 0.2554094671249671,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 5,
+  "pham_full_memorized_fraction": 0.0025,
+  "pham_full_spurious_count": 0,
+  "pham_full_spurious_fraction": 0.0,
+  "pham_full_generalized_count": 1995,
+  "pham_full_generalized_fraction": 0.9975,
+  "pham_prop4k_n": 2000,
+  "pham_prop4k_memorized_count": 5,
+  "pham_prop4k_memorized_fraction": 0.0025,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 1995,
+  "pham_prop4k_generalized_fraction": 0.9975,
+  "t_S_sign": 0.6982324040771712,
+  "t_S_latent": 0.7856189054571795,
+  "t_half_sign": 0.7989139416674046,
+  "t_half_latent": 0.7993861694159283,
+  "t_S_exact_sign": 0.8296582082004494,
+  "t_S_exact_latent": 0.829656346280658,
+  "t_S_covariance": 0.7790723090232751,
+  "t_C_distance": 0.039445730207527854,
+  "t_C_same_nn": 0.011219922155005125,
+  "provisional_memorized_count": 22,
+  "provisional_memorized_fraction": 0.011,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 1978,
+  "provisional_generalized_fraction": 0.989,
+  "t_S_sign_bootstrap": {
+    "seed": 2,
+    "estimate": 0.6982324040771712,
+    "ci95": [
+      0.6194410750767814,
+      0.9036494737223016
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": null,
+    "0.5": 0.010000000000000004,
+    "1.0": 0.039445730207527854
+  },
+  "per_regime": {
+    "generalized": {
+      "n_base": 200,
+      "t_S_sign": 0.6982324040771712,
+      "t_C_distance": 0.039445730207527854
+    }
+  },
+  "training_seconds": 133.50128539999787,
+  "optimizer_steps": 20000
+}

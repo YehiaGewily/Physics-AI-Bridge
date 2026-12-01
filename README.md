@@ -1,10 +1,10 @@
 # Physics-AI Bridge
 
-A structured research project tracing the mathematical foundation of artificial intelligence back to its roots in statistical mechanics. Each phase proves that the same energy minimization principle that governs physical systems also governs neural computation.
+A structured research project tracing the mathematical foundation of artificial intelligence back to its roots in statistical mechanics. Each phase demonstrates and reproduces a known connection: the same energy minimization principle that governs physical systems also appears in neural computation.
 
 ## The Big Idea
 
-Inspired by the ScienceClic English video "The Physics of A.I.", this project proves that AI is not "just code" — it is the laws of statistical mechanics in action. We trace a single mathematical thread from 19th-century physics through modern deep learning to quantum field theory.
+Inspired by the ScienceClic English video "The Physics of A.I.", this project explores the idea that AI is not "just code" but builds on the laws of statistical mechanics. We trace a single mathematical thread from 19th-century physics through modern deep learning to quantum field theory.
 
 ```
 Ising Model (Phase 1)
@@ -24,20 +24,24 @@ Quantum Field Theory Connection (Phase 4)
 
 | Phase | Title | Status | Key Result |
 |-------|-------|--------|------------|
-| 1 | 2D Ising Model | Complete | Tc = 2.2677 (0.05% error vs Onsager exact) |
+| 1 | 2D Ising Model | Complete | Tc = 2.2710 ± 0.0027 (0.08% from Onsager's exact 2.2692) |
 | 2 | Hopfield Networks | Complete | 100% strict recall at 25% corruption (single pattern); stored/inverted split 206 vs 201, consistent with Z₂ symmetry |
-| 2.5 | Boltzmann Machines | Next | Hidden units + Contrastive Divergence |
+| 2.5 | [Restricted Boltzmann Machines](results/rbm/phase25_report.pdf) | Complete | Gibbs sampler agrees with enumerated Boltzmann distribution; free energy agrees with hidden-state enumeration ([test log](results/rbm/exact_tests/rbm_pytest.txt)) |
 | 3 | Neural Network Gaussian Processes | Planned | Finite → infinite width convergence |
 | 4 | Quantum Field Theory Connection | Planned | NN ↔ Free quantum field theory |
 
-## Published Papers
+## Roadmap
+
+Next step (Step 4, in progress): how does the correlation between data classes shift the two transitions of a diffusion model — memorization to generalization as the training set grows, and speciation during generation? Phase 2 showed that correlated letters break Hopfield recall early; Step 4 asks whether class correlation moves these transitions, using a synthetic Gaussian mixture and EMNIST letter pairs.
+
+## Technical Reports
 
 ### Phase 1: 2D Ising Model
 
 - **PDF:** [`docs/Computational_2D_Ising_Simulation_Phase1.pdf`](docs/Computational_2D_Ising_Simulation_Phase1.pdf)
-- Validated Tc to 0.05% accuracy against Onsager's exact solution
+- Tc = 2.2677 from finite-size scaling, 0.07% from Onsager's exact 2.2692 (results/critical_exponents.csv)
 - 60 FPS real-time simulation of 65,536 spins
-- Critical exponents within 4.5% of theory
+- γ/ν = 1.672 vs exact 1.75 in the report (L = 16–64, no error bars); a rerun with 8 replicas and L up to 96 gives γ/ν = 1.740 ± 0.011 and Tc = 2.2710 ± 0.0027 (results/phase1/fss_errors.json)
 
 ### Phase 2: Hopfield Networks
 
@@ -152,10 +156,12 @@ Output: `docs/phase2_project/main.pdf`
 
 | Metric | Measured | Theory | Error |
 |--------|----------|--------|-------|
-| Critical temperature Tc | 2.2677 ± 0.001 | 2.269 | 0.05% |
-| Critical exponent γ/ν | 1.672 ± 0.05 | 1.75 | 4.5% |
+| Critical temperature Tc | 2.2710 ± 0.0027 | 2.2692 | 0.08% (+0.7σ) |
+| Critical exponent γ/ν | 1.740 ± 0.011 | 1.75 | 0.6% (−0.9σ) |
 | Peak susceptibility | 63.2 at T=2.269 | — | — |
 | Autocorrelation at Tc | ~85 sweeps | — | 160× from T=1.0 |
+
+Tc and γ/ν: `results/phase1/fss_errors.json` (L = 16, 32, 48, 64, 96; 8 replicas per L; seed 42; errors from 1,000 bootstrap resamples of replicas). The original Phase 1 report used L = 16–64 without error bars: Tc = 2.2677 (0.07% from Onsager) and γ/ν = 1.672 (`results/critical_exponents.csv`). The figures below are from that original run.
 
 #### Phase 1 Core Visualizations
 
@@ -188,12 +194,12 @@ Output: `docs/phase2_project/main.pdf`
 <summary><b>View Advanced Finite-Size Scaling & Universality Analysis</b></summary>
 
 - **Peak Susceptibility scaling** (`results/ising/Fig_FSS_Peak_Scaling.png`)
-  Log-log plot of peak susceptibility versus lattice size $L$. The power-law fit $\chi_{max} \sim L^{\gamma/\nu}$ yields a critical exponent ratio of $1.672$, matching the exact 2D Ising exponent of $1.75$ within $4.5\%$.
+  Log-log plot of peak susceptibility versus lattice size $L$. The power-law fit $\chi_{max} \sim L^{\gamma/\nu}$ yields a critical exponent ratio of $1.672$ for the original run (L = 16–64), $4.5\%$ below the exact 2D Ising value $1.75$. The rerun with error bars gives $1.740 \pm 0.011$ (`results/phase1/fss_errors.json`).
   
   ![Peak Susceptibility Scaling](results/ising/Fig_FSS_Peak_Scaling.png)
 
 - **Critical Temperature Extrapolation** (`results/ising/Fig_FSS_Tc_Scaling.png`)
-  Pseudo-critical temperatures $T_{\chi}(L)$ plotted against inverse lattice size $1/L$. Linear extrapolation to the thermodynamic limit ($1/L \to 0$) yields $T_c(\infty) = 2.2677 \pm 0.002$ (0.05% error).
+  Pseudo-critical temperatures $T_{\chi}(L)$ plotted against inverse lattice size $1/L$. Linear extrapolation to the thermodynamic limit ($1/L \to 0$) yields $T_c(\infty) = 2.2677$ for the original run (0.07% from Onsager's 2.2692). The rerun with error bars gives $T_c(\infty) = 2.2710 \pm 0.0027$ (`results/phase1/fss_errors.json`).
   
   ![Critical Temperature Extrapolation](results/ising/Fig_FSS_Tc_Scaling.png)
 

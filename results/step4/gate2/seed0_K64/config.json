@@ -1,0 +1,32 @@
+{
+  "seed": 0,
+  "config": {
+    "seed": 0,
+    "device": "cuda",
+    "batch_size": 256,
+    "width": 512,
+    "blocks": 3,
+    "time_dim": 64,
+    "lr": 0.0003,
+    "min_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "ema_decay": 0.999,
+    "t_min": 0.001,
+    "T": 10.0,
+    "steps": null,
+    "log_every": 250
+  },
+  "K": 64,
+  "d": 50,
+  "optimizer_steps": 20000,
+  "data_sha256": "f060f034a9785eab89d814fbd40ef023a170275dd0b64baff9e565d671339549",
+  "source_sha256": {
+    "train.py": "940fac5661729b8bbdd7ae7e6898af03d1c60f10e97245812c0ffce07bf63469",
+    "models.py": "941e850f48073705258c4f3f0451c33d915f3d9ae5c496e107aa488ffd000925"
+  },
+  "loss": "mean((sqrt(Delta)*score+z)^2), per coordinate; t log-uniform",
+  "config_hash": "7e7fce025276a5855f915da45fa11b2fc91e22a790f93c52047499b6d28649c9",
+  "git_commit": "9539b9df3eaf5fa094b73339b53039b48054d8eb",
+  "torch": "2.5.1+cu121"
+}

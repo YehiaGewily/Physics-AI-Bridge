@@ -1,0 +1,29 @@
+{
+  "seed": 0,
+  "armA_models": 96,
+  "armA_reused": 24,
+  "armA_trained": 72,
+  "training_configuration_hashes_recomputed": 96,
+  "pilot_samples": 2000,
+  "pilot_clone_rows": 5000,
+  "classifier_test_evaluations_per_pair": 1,
+  "full_test_output": "103 passed in 427.40s (0:07:07)",
+  "training_minutes": 72.17677165333335,
+  "generation_minutes": 2.6480577083333325,
+  "cloning_minutes": 7.552703821666667,
+  "evaluation_minutes": 10.20076153,
+  "peak_allocated_GiB": 0.8150167465209961,
+  "peak_reserved_GiB": 1.046875,
+  "projected_63_training_hours": 75.78561023600001,
+  "projected_63_total_hours": 86.49640984250001,
+  "projected_30_total_hours": 41.18876659166667,
+  "interrupted_attempt_logged_minutes": 22.021953639999992,
+  "pilot_training_recipe_and_data_unchanged_after_restart": true,
+  "full_armB_grid_launched": false,
+  "sources": [
+    "results/step4/armA/armA_report.json",
+    "results/step4/armA/seed_summary.csv",
+    "results/step4/armB/classifiers/summary.csv",
+    "results/step4/armB/pilot_E_R_K256_seed0/pilot_report.json"
+  ]
+}

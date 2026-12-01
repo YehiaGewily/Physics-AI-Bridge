@@ -1,7 +1,9 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+import argparse
 import os
+import random
 from collections import Counter
 import sys
 
@@ -84,7 +86,10 @@ def cluster_states(states, threshold=HAMMING_THRESHOLD):
 
 
 # ── Main experiment ────────────────────────────────────────
-def run_experiment_2b():
+def run_experiment_2b(seed: int = 42):
+    """Run Experiment 2b. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
     print("=" * 60)
     print("Experiment 2b — Spurious States Detection")
     print("=" * 60)
@@ -157,6 +162,7 @@ def run_experiment_2b():
     p("=" * 60)
     p("RESULTS SUMMARY")
     p("=" * 60)
+    p(f"Seed:                         {seed}")
     p(f"Total trials:                 {N_TRIALS}")
     p(f"Convergence to stored:        {counter['Stored']:3d} ({counter['Stored']/N_TRIALS*100:5.1f}%)")
     p(f"Convergence to inverted:      {counter['Inverted']:3d} ({counter['Inverted']/N_TRIALS*100:5.1f}%)")
@@ -182,9 +188,9 @@ def run_experiment_2b():
     csv_path = "results/hopfield/exp2b_results.csv"
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
     with open(csv_path, "w") as f:
-        f.write("trial,classification,final_energy,hamming_to_nearest_stored\n")
+        f.write("trial,classification,final_energy,hamming_to_nearest_stored,seed\n")
         for t in range(N_TRIALS):
-            f.write(f"{t},{classifications[t]},{energies[t]:.6f},{hamming_to_stored[t]}\n")
+            f.write(f"{t},{classifications[t]},{energies[t]:.6f},{hamming_to_stored[t]},{seed}\n")
     print(f"CSV saved to {csv_path}")
 
     # ── Save summary txt ───────────────────────────────────
@@ -261,4 +267,6 @@ def run_experiment_2b():
 
 
 if __name__ == "__main__":
-    run_experiment_2b()
+    parser = argparse.ArgumentParser(description="Phase 2 Experiment 2b: spurious states.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    run_experiment_2b(seed=parser.parse_args().seed)

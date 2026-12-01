@@ -1,0 +1,20 @@
+# Prompt 4.9: Arm B grid (3 pairs x 3 seeds x 5 K = 45 models).
+# The recipe is the approved E/R pilot (results/step4/armB/pilot_E_R_K256_seed0): same batch, learning
+# rate, sampler grid, pool size, base trajectories, clone times and chunk size (checked in code).
+# Only `steps` and the grid lists differ from the pilot. steps and K are provisional until the
+# laptop probe (configs/armB_probe.yaml) shows that this K range brackets K*.
+arm: B
+seed: 0
+seeds: [0, 1, 2]
+pairs: [O/V, T/X, E/R]
+K: [64, 256, 512, 1024, 4096]
+steps: 10000
+batch_size: 128
+lr: 0.0002
+grid_N: 500
+n_gen: 2000
+n_base: 200
+n_clone_times: 25
+inference_chunk_size: 512
+emnist_root: data/emnist
+output: results/step4/armB/grid

@@ -1,0 +1,6 @@
+free_energy_max_abs_error=8.881784197e-16
+.sampler_seed=1 parameter_seed=0 retained=100000 TV=0.01002797 chi_square_p=0.20648017
+.enumerated_hidden_free_energy_max_abs_error=8.881784197e-16
+.gaussian_hidden_seed=0 states=256 expected_offset=1.5 offset_max_abs_error=1.7763568394e-15 offset_spread=1.7763568394e-15 numerical_integral_max_abs_error=1.7763568394e-15
+..........
+13 passed in 9.68s

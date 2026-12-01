@@ -1,0 +1,48 @@
+# Step 2.2: the three EMNIST Balanced letter pairs for arm B (decided 2026-11-14).
+# Every metric is copied from results/step2/emnist_pairs.csv, which experiments/step2_emnist_stats.py --seed 0
+# produced (train split, images in [-1, 1], global mean over all 26 uppercase letters).
+# t_S_pred_sep = 0.5 ln(lambda_sep), t_S_pred_1 = 0.5 ln(lambda_1) (Biroli et al. 2024, Eq. 4).
+# Overlap levels are ranked by t_S_pred_sep (gaps 0.235 and 0.241).
+source: results/step2/emnist_pairs.csv
+dataset: EMNIST Balanced (torchvision), split train
+seed: 0
+
+pairs:
+  - name: O/V
+    overlap: low
+    classes: [O, V]
+    both_uppercase_only: false   # O and V are merged upper/lower classes in EMNIST Balanced
+    centred_cosine: -0.1431157083738248
+    binary_overlap: 0.6683673469387755
+    separation_ratio: 0.9438180427529752
+    lambda_sep: 52.16419877422125
+    lambda_1: 52.78303869753687
+    t_S_pred_sep: 1.9771982061753213
+    t_S_pred_1: 1.983094951157776
+    u1_dot_dir: 0.99163620167247
+
+  - name: T/X
+    overlap: middle
+    classes: [T, X]
+    both_uppercase_only: false   # T is uppercase-only, X is merged
+    centred_cosine: 0.1422947710952387
+    binary_overlap: 0.673469387755102
+    separation_ratio: 0.7378622441372771
+    lambda_sep: 32.571541321833806
+    lambda_1: 33.39013609448525
+    t_S_pred_sep: 1.7417194707641923
+    t_S_pred_1: 1.7541302649263877
+    u1_dot_dir: 0.9821211200277172
+
+  - name: E/R
+    overlap: high
+    classes: [E, R]
+    both_uppercase_only: true
+    centred_cosine: 0.3303720976094444
+    binary_overlap: 0.8571428571428571
+    separation_ratio: 0.459297724071798
+    lambda_sep: 20.116525655206782
+    lambda_1: 28.991237522467884
+    t_S_pred_sep: 1.5007708245838436
+    t_S_pred_1: 1.6834968149654888
+    u1_dot_dir: 0.5319337629505583

@@ -1,3 +1,5 @@
+import argparse
+import random
 import sys
 import os
 import numpy as np
@@ -110,9 +112,9 @@ def analyze_hysteresis(b_vals, m_vals):
     
     return Bc, Mr, abs(area)
 
-def plot_hysteresis(results_dict):
+def plot_hysteresis(results_dict, seed=None):
     """
-    Plot M vs B for all temperatures.
+    Plot M vs B for all temperatures. ``seed`` is written into the stats CSV.
     """
     sns.set_context("paper", font_scale=1.4)
     sns.set_style("ticks")
@@ -125,7 +127,7 @@ def plot_hysteresis(results_dict):
     
     for i, (T, (b, m)) in enumerate(results_dict.items()):
         Bc, Mr, Area = analyze_hysteresis(b, m)
-        summary_stats.append({"T": T, "Bc": Bc, "Mr": Mr, "Area": Area})
+        summary_stats.append({"T": T, "Bc": Bc, "Mr": Mr, "Area": Area, "seed": seed})
         
         label = f"T={T:.1f}\n$B_c$={Bc:.2f}, $M_r$={Mr:.2f}"
         ax.plot(b, m, label=label, color=colors[i], linewidth=2)
@@ -163,7 +165,11 @@ def plot_hysteresis(results_dict):
     print("Stats saved to results/hysteresis_stats.csv")
     print(df)
 
-def main():
+def main(seed: int = 42):
+    """Run the hysteresis loops. All randomness comes from the global RNGs seeded with ``seed``."""
+    random.seed(seed)
+    np.random.seed(seed)
+    print(f"Seed: {seed}")
     L = 64
     temps = [1.0, 1.5, 2.0, 2.5]
     
@@ -176,7 +182,9 @@ def main():
         results[T] = (b, m)
         
     os.makedirs("results/figures", exist_ok=True)
-    plot_hysteresis(results)
+    plot_hysteresis(results, seed=seed)
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Phase 1 hysteresis loops.")
+    parser.add_argument("--seed", type=int, default=42, help="seed for numpy and random (default 42)")
+    main(seed=parser.parse_args().seed)

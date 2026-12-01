@@ -1,0 +1,4 @@
+seed=0
+Original simulation source archive: 10 hashes verified
+Current numerical modules: 7 hashes unchanged from the active collector
+Driver/test revisions implement the separately approved reporting policy.
