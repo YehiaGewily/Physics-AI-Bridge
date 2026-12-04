@@ -1,0 +1,143 @@
+{
+  "seed": 0,
+  "config": {
+    "arm": "B",
+    "seed": 0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pairs": [
+      "O/V",
+      "T/X",
+      "E/R"
+    ],
+    "K": [
+      64,
+      256,
+      512,
+      1024,
+      4096
+    ],
+    "steps": 10000,
+    "batch_size": 128,
+    "lr": 0.0002,
+    "grid_N": 500,
+    "n_gen": 2000,
+    "n_base": 200,
+    "n_clone_times": 25,
+    "inference_chunk_size": 512,
+    "emnist_root": "/kaggle/input/datasets/yehiagewily/armb-bundle/emnist",
+    "output": "results/step4/armB/grid"
+  },
+  "config_hash": "9774e8035201feed187745ab203558cf7b4b4925ea4ca3ae238c97f05b408ae6",
+  "shard_index": 4,
+  "shard_count": 6,
+  "source_sha256": {
+    "experiments/step4_sweep.py": "3f8e5d319642d6062bfb0a22e354cf4c4757a3cee36ff75e1944cdd044bc882a",
+    "diffusion_memory/sde.py": "26a008cb8cde14e57d6b2e341f07f9826deaf3d729a7f82a14ea82981459e524",
+    "diffusion_memory/cloning.py": "06ef6c974faab5ea6ae09e4fc59152a1100480c851c57d382c5a6f0bf8a7f952",
+    "diffusion_memory/metrics.py": "a4ed954dcddd1e19e5ab4520214c958e4f41516f647df02f3decf17d0ff44f45",
+    "diffusion_memory/data.py": "922723081a72cde0f08ddd25d3f22140835927221e6dd2817b4537f6e39dda94",
+    "diffusion_memory/models.py": "872cd17c7ee537ea1cc7a643956fb61fac49c22a620d3c39615f66c674cb2edb",
+    "diffusion_memory/train.py": "e850bc711bfd041dbc4809a4898ff86c8fa9805b332c88e26331caee54221fea"
+  },
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "planned": [
+    {
+      "pair": "O/V",
+      "seed": 0,
+      "K": 4096
+    },
+    {
+      "pair": "E/R",
+      "seed": 0,
+      "K": 64
+    },
+    {
+      "pair": "O/V",
+      "seed": 1,
+      "K": 256
+    },
+    {
+      "pair": "T/X",
+      "seed": 1,
+      "K": 512
+    },
+    {
+      "pair": "E/R",
+      "seed": 1,
+      "K": 1024
+    },
+    {
+      "pair": "O/V",
+      "seed": 2,
+      "K": 4096
+    },
+    {
+      "pair": "E/R",
+      "seed": 2,
+      "K": 64
+    }
+  ],
+  "runs": [
+    {
+      "pair": "O/V",
+      "seed": 0,
+      "K": 4096,
+      "path": "results/step4/armB/grid/O_V/seed0_K4096",
+      "config_hash": "20fd5d178bfe9763f5a0eba20afe93176b6b456cba73b5e7ee6f2cd750d8e047",
+      "data_sha256": "7869fb64398062b8e87882ba1b621111306783e02f7a93cdf2f452eb342dfec5"
+    },
+    {
+      "pair": "E/R",
+      "seed": 0,
+      "K": 64,
+      "path": "results/step4/armB/grid/E_R/seed0_K64",
+      "config_hash": "6255e1c144db46bb1517e3d0bf0849a4fcf45489da5e296b5e612dd30f984c16",
+      "data_sha256": "670db3aaf4645651d72b500ec30bf67d3661418d561b72852811216480de4ed1"
+    },
+    {
+      "pair": "O/V",
+      "seed": 1,
+      "K": 256,
+      "path": "results/step4/armB/grid/O_V/seed1_K256",
+      "config_hash": "56109d589039aba043a9e7e98b18e3d579264b374461461ff83cd401493b9345",
+      "data_sha256": "3541535c9862aa8423641a906530ab7792bfaa3607fecc39e5c75f9c16e01468"
+    },
+    {
+      "pair": "T/X",
+      "seed": 1,
+      "K": 512,
+      "path": "results/step4/armB/grid/T_X/seed1_K512",
+      "config_hash": "55e67a2a93e752385c217ecfaa559302e98792dfca2f0f1d043be6b7ee378fbe",
+      "data_sha256": "0adfb1929bb50c6be8d31e8a8830467516cfd84e1bbb50f50e53987443f84aa9"
+    },
+    {
+      "pair": "E/R",
+      "seed": 1,
+      "K": 1024,
+      "path": "results/step4/armB/grid/E_R/seed1_K1024",
+      "config_hash": "fa4cfa90a1dffc092e9363f424f7c608b0be5bfaf7db501375623cd34208d38d",
+      "data_sha256": "8390604be16834e5a657599c490bc7c2d06daa62705186ae6a1f7f71e52c6569"
+    },
+    {
+      "pair": "O/V",
+      "seed": 2,
+      "K": 4096,
+      "path": "results/step4/armB/grid/O_V/seed2_K4096",
+      "config_hash": "85634e4f0d4c34fd7a5f6343eff7104d6ca90f29b008a02100658daf8556fcb5",
+      "data_sha256": "3e4416056c379cad45ca2d2e5e0c11de2f5910f0867d0153994c769df4d327e7"
+    },
+    {
+      "pair": "E/R",
+      "seed": 2,
+      "K": 64,
+      "path": "results/step4/armB/grid/E_R/seed2_K64",
+      "config_hash": "5390190b3a4bb903412bfe77553ed6b6463e9d9b77898721fff2b52c8887a50e",
+      "data_sha256": "0a00c5a7514a1a442d69f77917481f634024b2261ced28fc2cde20ca59f56072"
+    }
+  ]
+}

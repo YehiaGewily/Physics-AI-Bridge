@@ -1,0 +1,20 @@
+{
+  "seed": 1,
+  "steps": 10000,
+  "batch_size": 128,
+  "lr": 0.0002,
+  "min_lr": 1e-05,
+  "weight_decay": 0.0,
+  "gradient_clip": 1.0,
+  "ema_decay": 0.999,
+  "t_min": 0.001,
+  "T": 10.0,
+  "population_sigma": null,
+  "data_sha256": "3541535c9862aa8423641a906530ab7792bfaa3607fecc39e5c75f9c16e01468",
+  "dtype": "float32",
+  "source_sha256": {
+    "train.py": "e850bc711bfd041dbc4809a4898ff86c8fa9805b332c88e26331caee54221fea",
+    "models.py": "872cd17c7ee537ea1cc7a643956fb61fac49c22a620d3c39615f66c674cb2edb"
+  },
+  "config_hash": "c6d63909d985e915bdf61fe8b4bda7b48d030fda1dffd65cd0a47183cd9e0233"
+}
