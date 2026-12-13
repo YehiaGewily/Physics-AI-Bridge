@@ -115,7 +115,7 @@ def test_collapse_wrapper_preserves_operational_definition():
 
 
 def test_gate2_four_preregistered_criteria_use_primary_full_pool_only():
-    from experiments.step4_gate2_baseline import evaluate_gate2_summary
+    from experiments.diffusion_baseline_check import evaluate_gate2_summary
     rows=[]
     for seed in (0,1,2):
         for K in (2,4,8,16,32,64,128,256,512,1024,2048):
@@ -140,7 +140,7 @@ def test_gate2_four_preregistered_criteria_use_primary_full_pool_only():
 
 
 def test_gate2_transition_uses_second_and_penultimate_grid_points():
-    from experiments.step4_gate2_baseline import evaluate_gate2_summary
+    from experiments.diffusion_baseline_check import evaluate_gate2_summary
     grid=[2,4,8,16,32,64,128,256,512,1024,2048]
     for star, expected in ((512., True),(1024., True),(1500., False)):
         frame=pd.DataFrame([{"seed":seed,"K":K,
@@ -156,7 +156,7 @@ def test_gate2_legacy_resume_accepts_only_the_approved_grid_extension():
     import hashlib
     import json
     from dataclasses import asdict
-    from experiments.step4_gate2_baseline import Gate2Config, legacy_grid_hash
+    from experiments.diffusion_baseline_check import Gate2Config, legacy_grid_hash
     cfg=Gate2Config(seed=0,seeds=[0,1,2],K=[2,4,8,16,32,64,128,256,512,1024,2048])
     old=asdict(cfg)
     old["K"]=old["K"][:-2]
@@ -175,7 +175,7 @@ def test_gate2_legacy_resume_accepts_only_the_approved_grid_extension():
 
 @pytest.mark.parametrize("seed",[0,1,2])
 def test_gate2_fixed_pool_preserves_all_old_prefixes_and_references(seed):
-    from experiments.step4_gate2_baseline import Gate2Config, baseline_data
+    from experiments.diffusion_baseline_check import Gate2Config, baseline_data
     cfg=Gate2Config(seed=0,seeds=[0,1,2],K=[2,4,8,16,32,64,128,256,512,1024,2048])
     means,_,direction,sample=gaussian_mixture(50,0.,3.,.5,seed)
     pool,labels=sample(4096)

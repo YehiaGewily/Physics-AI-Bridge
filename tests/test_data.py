@@ -1,4 +1,4 @@
-"""Exact checks for the Step 2 data utilities (Prompt 2.1). No EMNIST download needed.
+"""Exact checks for the Part 4 data utilities (Prompt 2.1). No EMNIST download needed.
 
 Pair statistics on synthetic data. Two equal-weight classes N(mu_a, I) and N(mu_b, I) in d dimensions,
 with D = mu_a - mu_b:

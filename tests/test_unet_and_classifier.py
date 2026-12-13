@@ -1,4 +1,4 @@
-"""Arm A provenance and Arm B OU image-score/classifier acceptance tests."""
+"""Mixtures provenance and Letters OU image-score/classifier acceptance tests."""
 from __future__ import annotations
 
 from dataclasses import asdict
@@ -17,8 +17,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_armA_settled_recipe_and_gate2_reuse_hashes():
-    from experiments.step4_sweep import load_armA_config, verify_gate2_run
-    cfg=load_armA_config(ROOT/"configs/armA.yaml")
+    from experiments.diffusion_sweep import load_armA_config, verify_gate2_run
+    cfg=load_armA_config(ROOT/"configs/gaussian_mixture.yaml")
     assert cfg.correlations==[0.,.5,.8,.9]
     assert cfg.K==[16,32,64,128,256,512,1024,2048] and cfg.seeds==[0,1,2]
     assert (cfg.d,cfg.R,cfg.sigma,cfg.width,cfg.blocks,cfg.time_dim)==(50,3.,.5,512,3,64)
@@ -34,7 +34,7 @@ def test_armA_settled_recipe_and_gate2_reuse_hashes():
 
 
 def test_armA_aggregation_exact_transition_peak_and_seed_bootstrap():
-    from experiments.step4_aggregate import aggregate_frame
+    from experiments.diffusion_aggregate import aggregate_frame
     rows=[]
     for rho in (0.,.5):
         for seed,star in enumerate((64.,128.,256.)):
@@ -104,9 +104,9 @@ def test_classifier_validation_and_final_test_are_separate(tmp_path,monkeypatch)
 def test_unet_learns_single_gaussian_and_round_trip():
     """Fresh population N(0,I) probes: <=10% score error and <=3% variance error."""
     from diffusion_memory.models import UNetDenoiser
-    from experiments.step4_sweep import train_image_score, ChunkedScore
+    from experiments.diffusion_sweep import train_image_score, ChunkedScore
     assert torch.cuda.is_available(),"the approved image convergence test requires CUDA"
-    out=ROOT/"results/step4/armB/exact_tests/gaussian_seed0"
+    out=ROOT/"results/diffusion/emnist_pairs/exact_tests/gaussian_seed0"
     trained=train_image_score(None,seed=0,steps=6000,batch_size=64,lr=2e-4,
                               output_dir=out,population_sigma=1.)
     model=trained["ema"].model.eval()
@@ -130,7 +130,7 @@ def test_unet_learns_single_gaussian_and_round_trip():
 
 @pytest.mark.slow
 def test_all_pair_classifiers_held_out_accuracy():
-    from experiments.step4_sweep import prepare_classifiers
+    from experiments.diffusion_sweep import prepare_classifiers
     summary=prepare_classifiers(seed=0)
     assert set(summary.pair)=={"O_V","T_X","E_R"}
     assert np.all(summary.train_n==4320) and np.all(summary.validation_n==480)

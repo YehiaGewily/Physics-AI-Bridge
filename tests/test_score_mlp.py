@@ -26,11 +26,11 @@ def test_exact_score_reexports_are_identity_aliases():
 
 
 def test_raw_cache_ignore_rules_preserve_small_outputs():
-    for path in ("results/step4/gate1/cache.parquet", "results/step4/gate2/run/samples.pt"):
+    for path in ("results/diffusion/speciation_check/cache.parquet", "results/diffusion/baseline_check/run/samples.pt"):
         result = subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT)
         assert result.returncode == 0, path
     for suffix in ("csv", "json", "png"):
-        result = subprocess.run(["git", "check-ignore", "-q", f"results/step4/gate2/check.{suffix}"], cwd=ROOT)
+        result = subprocess.run(["git", "check-ignore", "-q", f"results/diffusion/baseline_check/check.{suffix}"], cwd=ROOT)
         assert result.returncode == 1, suffix
 
 
@@ -113,7 +113,7 @@ def test_score_convergence_against_exact_reference(case):
     training, _ = sample(K)
     points = torch.tensor(training, dtype=torch.float32)
     config = TrainConfig(seed=0, device="cuda", batch_size=256, steps=20_000)
-    destination = ROOT/"results"/"step4"/"gate2"/"exact_tests"/f"{case}_seed0"
+    destination = ROOT/"results"/"diffusion"/"baseline_check"/"exact_tests"/f"{case}_seed0"
     trained = train_score_model(points, config, destination, resume=True)
     model = trained["ema"].model.eval()
     device = next(model.parameters()).device

@@ -1,4 +1,4 @@
-"""Validated, seeded YAML configuration for the exact-score Gate 1 study."""
+"""Validated, seeded YAML configuration for the exact-score speciation check study."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -12,7 +12,7 @@ import yaml
 
 @dataclass
 class Gate1Config:
-    """Gate 1 parameters; Part A uses the exact one-dimensional class projection."""
+    """Speciation check parameters; Part A uses the exact one-dimensional class projection."""
 
     seed: int = 0
     seeds: list[int] = field(default_factory=lambda: [0, 1, 2])
@@ -32,7 +32,7 @@ class Gate1Config:
     part_b_sigma: float = 1.
     part_b_R: float = 10.
     part_b_clone_times: int = 65
-    output: str = "results/step4/gate1"
+    output: str = "results/diffusion/speciation_check"
     device: str = "cpu"
 
     def __post_init__(self) -> None:

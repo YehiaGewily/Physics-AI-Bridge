@@ -1,0 +1,268 @@
+{
+  "seed": 0,
+  "level": 0.775,
+  "n_runs": 45,
+  "source_grid": "results/step4/armB/grid",
+  "pool": {
+    "O/V": {
+      "pool_half_separation": 6.553570406282386,
+      "pool_sigma_sep": 3.035607633427116,
+      "pool_lambda_sep": 52.164198774221255,
+      "pool_half_ln_lambda_sep": 1.9771982061753215,
+      "pool_one_d_latent": 1.7746470040736249,
+      "pool_one_d_sign": 1.787178733653445,
+      "pool_full_latent": 1.7819590570549193
+    },
+    "T/X": {
+      "pool_half_separation": 5.093725644375705,
+      "pool_sigma_sep": 2.5740047361384395,
+      "pool_lambda_sep": 32.571541321833806,
+      "pool_half_ln_lambda_sep": 1.7417194707641923,
+      "pool_one_d_latent": 1.5066237440499077,
+      "pool_one_d_sign": 1.5296852024414984,
+      "pool_full_latent": 1.522861790980681
+    },
+    "E/R": {
+      "pool_half_separation": 3.5337012847130898,
+      "pool_sigma_sep": 2.762151495777131,
+      "pool_lambda_sep": 20.116525655206786,
+      "pool_half_ln_lambda_sep": 1.5007708245838436,
+      "pool_one_d_latent": 0.8852145749932566,
+      "pool_one_d_sign": 1.1462292424362246,
+      "pool_full_latent": 1.0210873711859763
+    }
+  },
+  "gaps": {
+    "t_S_predicted_signal": {
+      "mean_gap": -0.19447599344120195,
+      "sem_gap": 0.013199645324850637,
+      "min_gap": -0.3913638059832796,
+      "max_gap": -0.01534198374115947,
+      "runs_above_prediction": 0,
+      "runs_with_prediction_inside_ci95": 15,
+      "by_pair": {
+        "E/R": {
+          "mean_gap": -0.192871925137838,
+          "sem_gap": 0.028229654376737957
+        },
+        "O/V": {
+          "mean_gap": -0.22973699295470298,
+          "sem_gap": 0.018800109318228016
+        },
+        "T/X": {
+          "mean_gap": -0.1608190622310648,
+          "sem_gap": 0.01795776583272904
+        }
+      }
+    },
+    "pool_one_d_latent": {
+      "mean_gap": 0.15659173269432075,
+      "sem_gap": 0.03161977707606088,
+      "min_gap": -0.13873477099602738,
+      "max_gap": 0.6002142658494275,
+      "runs_above_prediction": 32,
+      "runs_with_prediction_inside_ci95": 26,
+      "by_pair": {
+        "E/R": {
+          "mean_gap": 0.42268432445274906,
+          "sem_gap": 0.028229654376737953
+        },
+        "O/V": {
+          "mean_gap": -0.02718579085300658,
+          "sem_gap": 0.018800109318228016
+        },
+        "T/X": {
+          "mean_gap": 0.07427666448321976,
+          "sem_gap": 0.017957765832729043
+        }
+      }
+    },
+    "pool_one_d_sign": {
+      "mean_gap": 0.05772244755619445,
+      "sem_gap": 0.017615776720744193,
+      "min_gap": -0.15126650057584756,
+      "max_gap": 0.3391995984064595,
+      "runs_above_prediction": 28,
+      "runs_with_prediction_inside_ci95": 36,
+      "by_pair": {
+        "E/R": {
+          "mean_gap": 0.161669657009781,
+          "sem_gap": 0.028229654376737957
+        },
+        "O/V": {
+          "mean_gap": -0.03971752043282676,
+          "sem_gap": 0.018800109318228016
+        },
+        "T/X": {
+          "mean_gap": 0.05121520609162908,
+          "sem_gap": 0.017957765832729043
+        }
+      }
+    },
+    "pool_full_latent": {
+      "mean_gap": 0.10345076732605828,
+      "sem_gap": 0.023889422539345184,
+      "min_gap": -0.14604682397732183,
+      "max_gap": 0.46434146965670786,
+      "runs_above_prediction": 31,
+      "runs_with_prediction_inside_ci95": 29,
+      "by_pair": {
+        "E/R": {
+          "mean_gap": 0.28681152826002937,
+          "sem_gap": 0.028229654376737957
+        },
+        "O/V": {
+          "mean_gap": -0.034497843834301024,
+          "sem_gap": 0.018800109318228016
+        },
+        "T/X": {
+          "mean_gap": 0.05803861755244652,
+          "sem_gap": 0.017957765832729043
+        }
+      }
+    },
+    "subset_one_d_sign": {
+      "mean_gap": 0.04371653522903306,
+      "sem_gap": 0.015062019366052228,
+      "min_gap": -0.13651074626299353,
+      "max_gap": 0.26708471983330817,
+      "runs_above_prediction": 30,
+      "runs_with_prediction_inside_ci95": 39,
+      "by_pair": {
+        "E/R": {
+          "mean_gap": 0.1351640731515652,
+          "sem_gap": 0.023821474852094755
+        },
+        "O/V": {
+          "mean_gap": -0.035123841928698406,
+          "sem_gap": 0.015169150269356018
+        },
+        "T/X": {
+          "mean_gap": 0.031109374464232373,
+          "sem_gap": 0.01699324587101345
+        }
+      }
+    },
+    "subset_full_latent": {
+      "mean_gap": 0.07039314249061171,
+      "sem_gap": 0.01861818339498861,
+      "min_gap": -0.1312341269412074,
+      "max_gap": 0.37089135416846486,
+      "runs_above_prediction": 31,
+      "runs_with_prediction_inside_ci95": 33,
+      "by_pair": {
+        "E/R": {
+          "mean_gap": 0.21144986281619543,
+          "sem_gap": 0.022761684503992834
+        },
+        "O/V": {
+          "mean_gap": -0.03201570226467223,
+          "sem_gap": 0.014807375488964648
+        },
+        "T/X": {
+          "mean_gap": 0.031745266920311946,
+          "sem_gap": 0.01593488124219177
+        }
+      }
+    }
+  },
+  "empirical_score": {
+    "description": "exact EmpiricalScore of the K=4096 seed-0 subset, Arm B cloning protocol, frozen PairClassifier labels",
+    "level": 0.775,
+    "by_pair": {
+      "O/V": {
+        "seed": 0,
+        "K": 4096,
+        "n_base": 400,
+        "grid_N": 500,
+        "t_S": 1.7932756804284578,
+        "t_half": 1.8575528396120267,
+        "ci95": [
+          1.7146395854926455,
+          1.9153898588926992
+        ],
+        "valid_resamples": 1000,
+        "n_boot": 1000,
+        "t_C_same_nn": 1.0047027050831216,
+        "phi_at_first_time": 1.0,
+        "first_clone_time": 0.010000000000000004,
+        "classifier_accuracy_on_subset_t0": 0.99853515625,
+        "classifier_sha256": "5f7860715858e234d7d40a003a9cb603fe57b7f15f53a7afc915f14e781f0f98",
+        "data_sha256": "7869fb64398062b8e87882ba1b621111306783e02f7a93cdf2f452eb342dfec5",
+        "gaussian_one_d_overlap_t0": 0.015429000177847499,
+        "m_over_sigma_sep": 2.158899040217391,
+        "pool_one_d_sign": 1.787178733653445,
+        "pool_one_d_latent": 1.7746470040736249,
+        "pool_full_latent": 1.7819590570549193,
+        "pool_half_ln_lambda_sep": 1.9771982061753215,
+        "dtype": "float32",
+        "device": "cuda",
+        "unet_K4096_t_S_mean": 1.753258785556005,
+        "unet_K4096_t_S_sem": 0.015391747656536642,
+        "unet_K4096_minus_empirical": -0.04001689487245286
+      },
+      "T/X": {
+        "seed": 0,
+        "K": 4096,
+        "n_base": 400,
+        "grid_N": 500,
+        "t_S": 1.6882181747945708,
+        "t_half": 1.7536241104824104,
+        "ci95": [
+          1.6203170427400007,
+          1.7862061448765951
+        ],
+        "valid_resamples": 1000,
+        "n_boot": 1000,
+        "t_C_same_nn": 1.1049177054204349,
+        "phi_at_first_time": 1.0,
+        "first_clone_time": 0.010000000000000004,
+        "classifier_accuracy_on_subset_t0": 0.999755859375,
+        "classifier_sha256": "de04288c7f79a6992625beb33f8f7ef70be6501f5188864d1b9f2767e7fd77d0",
+        "data_sha256": "63682ca8847f2f8ae8e3e9cfb0f5187882bd12e95ebd091088db8d29ba749e19",
+        "gaussian_one_d_overlap_t0": 0.02391302782456044,
+        "m_over_sigma_sep": 1.978910750575148,
+        "pool_one_d_sign": 1.5296852024414984,
+        "pool_one_d_latent": 1.5066237440499077,
+        "pool_full_latent": 1.522861790980681,
+        "pool_half_ln_lambda_sep": 1.7417194707641923,
+        "dtype": "float32",
+        "device": "cuda",
+        "unet_K4096_t_S_mean": 1.580027271680269,
+        "unet_K4096_t_S_sem": 0.01923666550766671,
+        "unet_K4096_minus_empirical": -0.1081909031143018
+      },
+      "E/R": {
+        "seed": 0,
+        "K": 4096,
+        "n_base": 400,
+        "grid_N": 500,
+        "t_S": 1.5293536943143515,
+        "t_half": 1.5886048094058334,
+        "ci95": [
+          1.4441386214668324,
+          1.6078830114562668
+        ],
+        "valid_resamples": 1000,
+        "n_boot": 1000,
+        "t_C_same_nn": 1.21099204393825,
+        "phi_at_first_time": 1.0,
+        "first_clone_time": 0.010000000000000004,
+        "classifier_accuracy_on_subset_t0": 0.99755859375,
+        "classifier_sha256": "a9605b68ce2b06cc1cc7bcda1835a7c94bf13fa66cc440886e5e9b773f33fa8d",
+        "data_sha256": "7940707e90396c7428e2d5587b5a5bfaed84b6a81b70d8938d43fdb877f8725c",
+        "gaussian_one_d_overlap_t0": 0.1003905629538861,
+        "m_over_sigma_sep": 1.279329280133812,
+        "pool_one_d_sign": 1.1462292424362246,
+        "pool_one_d_latent": 0.8852145749932566,
+        "pool_full_latent": 1.0210873711859763,
+        "pool_half_ln_lambda_sep": 1.5007708245838436,
+        "dtype": "float32",
+        "device": "cuda",
+        "unet_K4096_t_S_mean": 1.3274793226563428,
+        "unet_K4096_t_S_sem": 0.03857874840134353,
+        "unet_K4096_minus_empirical": -0.2018743716580087
+      }
+    }
+  }
+}

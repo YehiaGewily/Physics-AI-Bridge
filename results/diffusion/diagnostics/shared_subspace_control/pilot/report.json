@@ -1,0 +1,50 @@
+{
+  "seed": 0,
+  "n_runs": 21,
+  "elapsed_seconds": 8765.922525600006,
+  "output": "E:\\side projects\\Physics-AI-Bridge\\results\\step4\\diagnostics\\shared_subspace_control\\pilot",
+  "transitions": [
+    {
+      "d_shared": 0,
+      "n_seeds": 1,
+      "K_star_pham_full": 984.8280333084,
+      "K_star_provisional": 419.6827313564,
+      "spurious_peak_pham_full": 0.3015,
+      "K_spur_pham_full": 1024,
+      "K_star_dm_0.050": 452.6482152702,
+      "K_star_dm_0.075": 649.971439627,
+      "K_star_dm_0.100": 984.8280333084,
+      "K_star_dm_0.150": null,
+      "K_star_dm_0.200": null,
+      "K_star_dm_0.250": null
+    },
+    {
+      "d_shared": 5,
+      "n_seeds": 1,
+      "K_star_pham_full": 1168.9021996057,
+      "K_star_provisional": 482.90879759,
+      "spurious_peak_pham_full": 0.264,
+      "K_spur_pham_full": 1024,
+      "K_star_dm_0.050": 539.4254413223,
+      "K_star_dm_0.075": 719.3153134863,
+      "K_star_dm_0.100": 1168.9021996057,
+      "K_star_dm_0.150": null,
+      "K_star_dm_0.200": null,
+      "K_star_dm_0.250": null
+    },
+    {
+      "d_shared": 10,
+      "n_seeds": 1,
+      "K_star_pham_full": 1366.251188975,
+      "K_star_provisional": 583.6420794098,
+      "spurious_peak_pham_full": 0.196,
+      "K_spur_pham_full": 1024,
+      "K_star_dm_0.050": 627.0642025412,
+      "K_star_dm_0.075": 829.8583617418,
+      "K_star_dm_0.100": 1366.251188975,
+      "K_star_dm_0.150": null,
+      "K_star_dm_0.200": null,
+      "K_star_dm_0.250": null
+    }
+  ]
+}

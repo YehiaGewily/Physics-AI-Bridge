@@ -64,7 +64,7 @@ def test_estimators_exact_interpolation_absence_and_reference():
 
 def test_gate1_predictions_and_regression_are_independent():
     from diffusion_memory.metrics import collapse_predictions
-    from experiments.step4_gate1_speciation import regression_check
+    from experiments.diffusion_speciation_check import regression_check
     for K in (16, 64, 256, 1024):
         predictions = collapse_predictions(K, 100, 1.)
         assert predictions["predicted_power"] == pytest.approx(.5*np.log(1+K**(-.02)))
@@ -77,7 +77,7 @@ def test_gate1_predictions_and_regression_are_independent():
 
 
 def test_gate1_approved_policy_keeps_alternative_fit_diagnostic():
-    from experiments.step4_gate1_speciation import apply_gate_policy
+    from experiments.diffusion_speciation_check import apply_gate_policy
     original = {"seed": 0, "part_a_pass": True, "checks": [
         {"name": "A_curve", "pass": True},
         {"name": "B_K16_seed0_endpoints", "pass": True},

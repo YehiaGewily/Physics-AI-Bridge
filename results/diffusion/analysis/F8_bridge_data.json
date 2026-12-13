@@ -1,0 +1,886 @@
+{
+  "seed": 0,
+  "hopfield": {
+    "seed": 0,
+    "N": 784,
+    "P": 6,
+    "letters": [
+      "O",
+      "V",
+      "T",
+      "X",
+      "E",
+      "R"
+    ],
+    "prototype": "sign(class mean - mean of the six class means), EMNIST Balanced train split, [-1,1] pixels",
+    "pattern_overlaps": [
+      [
+        1.0,
+        0.155612,
+        -0.147959,
+        -0.114796,
+        0.109694,
+        0.020408
+      ],
+      [
+        0.155612,
+        1.0,
+        0.17602,
+        0.147959,
+        0.030612,
+        -0.165816
+      ],
+      [
+        -0.147959,
+        0.17602,
+        1.0,
+        0.068878,
+        -0.007653,
+        -0.168367
+      ],
+      [
+        -0.114796,
+        0.147959,
+        0.068878,
+        1.0,
+        0.005102,
+        0.135204
+      ],
+      [
+        0.109694,
+        0.030612,
+        -0.007653,
+        0.005102,
+        1.0,
+        0.293367
+      ],
+      [
+        0.020408,
+        -0.165816,
+        -0.168367,
+        0.135204,
+        0.293367,
+        1.0
+      ]
+    ],
+    "cue_flip_fraction": 0.2,
+    "recall": [
+      {
+        "letter": "O",
+        "exact": true,
+        "overlap": 1.0
+      },
+      {
+        "letter": "V",
+        "exact": true,
+        "overlap": 1.0
+      },
+      {
+        "letter": "T",
+        "exact": true,
+        "overlap": 1.0
+      },
+      {
+        "letter": "X",
+        "exact": true,
+        "overlap": 1.0
+      },
+      {
+        "letter": "E",
+        "exact": true,
+        "overlap": 1.0
+      },
+      {
+        "letter": "R",
+        "exact": true,
+        "overlap": 1.0
+      }
+    ],
+    "random_start_census": {
+      "retrieval": 281,
+      "inverted": 293,
+      "mixture": 300,
+      "other": 126,
+      "n_random": 1000,
+      "fractions": {
+        "retrieval": 0.281,
+        "inverted": 0.293,
+        "mixture": 0.3,
+        "other": 0.126
+      }
+    },
+    "mixtures_seen": {
+      "+O+E+R": 22,
+      "+T-E-R": 16,
+      "-V-T-X": 16,
+      "+V+T+X": 15,
+      "-O+T+X": 14,
+      "-V-T+R": 13,
+      "-T+E+R": 12,
+      "-O+T-R": 11,
+      "+O-T-X": 10,
+      "+O+V+E": 10,
+      "-O-E-R": 9,
+      "-X-E-R": 9,
+      "+O-T+R": 9,
+      "+V+T-R": 9,
+      "+V+X+E": 8,
+      "-V-X+R": 7,
+      "-V+E+R": 6,
+      "-O+X+R": 6,
+      "+T+E-R": 6,
+      "+V+T+E": 5,
+      "-T-X-R": 5,
+      "-O-V-E": 5,
+      "-O+X-E": 5,
+      "+V-E-R": 5,
+      "-O-V+R": 4,
+      "-T-X+R": 4,
+      "+T+X+R": 4,
+      "+O-T+E": 4,
+      "+O-X+E": 4,
+      "-V-X-E": 4,
+      "+O-X-R": 4,
+      "+O+V-R": 4,
+      "+V+X-R": 3,
+      "+V+X-E": 3,
+      "+O-V-X": 3,
+      "-O+T-E": 2,
+      "+O-T-E": 2,
+      "+V-X+E": 2,
+      "-V-T-E": 2,
+      "+V-T+X": 2,
+      "+O-V-E": 2,
+      "+O+X-E": 2,
+      "+T+X-R": 2,
+      "-T+X-E": 1,
+      "-O+T+E": 1,
+      "+X+E+R": 1,
+      "-O+T+R": 1,
+      "-O-T-E": 1,
+      "+O-T-R": 1,
+      "+O+T+E": 1,
+      "-O-T+X": 1,
+      "-O+V+X": 1,
+      "-T-E+R": 1
+    },
+    "pair_mixture": {
+      "O/V": {
+        "third": "E",
+        "third_sign": 1.0,
+        "overlaps": {
+          "O": 0.6173469387755102,
+          "V": 0.5382653061224489,
+          "T": 0.03571428571428571,
+          "X": -0.06377551020408163,
+          "E": 0.4923469387755102,
+          "R": 0.02040816326530612
+        },
+        "min_pair_overlap": 0.5382653061224489,
+        "fixed_point": true,
+        "n_fixed_candidates": 3,
+        "n_candidates": 8
+      },
+      "T/X": {
+        "third": "E",
+        "third_sign": 1.0,
+        "overlaps": {
+          "O": -0.14540816326530612,
+          "V": 0.03571428571428571,
+          "T": 0.5280612244897959,
+          "X": 0.5408163265306123,
+          "E": 0.4642857142857143,
+          "R": 0.08928571428571429
+        },
+        "min_pair_overlap": 0.5280612244897959,
+        "fixed_point": true,
+        "n_fixed_candidates": 3,
+        "n_candidates": 8
+      },
+      "E/R": {
+        "third": "O",
+        "third_sign": 1.0,
+        "overlaps": {
+          "O": 0.41836734693877553,
+          "V": -0.04336734693877551,
+          "T": -0.20408163265306123,
+          "X": -0.007653061224489796,
+          "E": 0.6913265306122449,
+          "R": 0.6020408163265306
+        },
+        "min_pair_overlap": 0.6020408163265306,
+        "fixed_point": true,
+        "n_fixed_candidates": 3,
+        "n_candidates": 8
+      }
+    },
+    "classification": {
+      "retrieval_overlap": 0.9,
+      "mixture_correlation": 0.9
+    }
+  },
+  "diffusion": {
+    "O/V|64": {
+      "pair": "O/V",
+      "K": 64,
+      "seed": 0,
+      "regime_shown": "memorized",
+      "run": "results/diffusion/emnist_pairs/grid/O_V/seed0_K64",
+      "indices": [
+        66,
+        53
+      ],
+      "labels": [
+        "memorized",
+        "memorized"
+      ],
+      "labels_provisional": [
+        "memorized",
+        "memorized"
+      ],
+      "selection": "first memorized sample (most confident) and its nearest training image",
+      "tau_M_rms": 0.014719242569701614,
+      "predicted_class": [
+        "O",
+        "V"
+      ],
+      "confidence": [
+        1.0,
+        1.0
+      ],
+      "d1_L2": [
+        0.1802582976162967,
+        0.08326646346799749
+      ],
+      "d1_rms": [
+        0.006437796343439168,
+        0.002973802266714196
+      ],
+      "tau_M": 0.4121387919516452,
+      "fractions": {
+        "memorized": 0.9995,
+        "spurious": 0.0,
+        "generalized": 0.0005
+      },
+      "counts": {
+        "memorized": 1999,
+        "spurious": 0,
+        "generalized": 1
+      },
+      "data_sha256": "2d4e224e4789fb97dbeb5e220074fdaa4f79d19dddaa3e8eca9cda4662939ce4",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 0,
+        "tau_M_rms": 0.014719242569701614,
+        "spurious_d1_rms": null,
+        "spurious_d1_over_tau": null,
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 0,
+        "n_low_confidence_generalized": 0,
+        "low_confidence_fraction": 0.0,
+        "low_confidence_generalized_fraction": 0.0,
+        "low_confidence_conditional_generalized_fraction": null,
+        "low_confidence_d1_rms": null,
+        "low_confidence_min_p": 0.827780544757843,
+        "provisional_spurious_fraction": 0.0,
+        "generalized_d1_rms_median": 0.11438045386216152,
+        "spurious_d1_over_tau_median": null,
+        "spurious_within_two_tau_fraction": null,
+        "generalized_d1_over_tau_median": 7.770811121599731
+      }
+    },
+    "O/V|512": {
+      "pair": "O/V",
+      "K": 512,
+      "seed": 0,
+      "regime_shown": "spurious",
+      "run": "results/diffusion/emnist_pairs/grid/O_V/seed0_K512",
+      "indices": [
+        1098,
+        672
+      ],
+      "labels": [
+        "spurious",
+        "generalized"
+      ],
+      "labels_provisional": [
+        "memorized",
+        "spurious"
+      ],
+      "selection": "first: least confident pham_full-spurious sample; second: least confident sample of any label",
+      "tau_M_rms": 0.014719242569701614,
+      "predicted_class": [
+        "V",
+        "O"
+      ],
+      "confidence": [
+        0.9542959928512573,
+        0.5278833508491516
+      ],
+      "d1_L2": [
+        0.4786256535575084,
+        4.840071026036521
+      ],
+      "d1_rms": [
+        0.017093773341339585,
+        0.17285967950130435
+      ],
+      "tau_M": 0.4121387919516452,
+      "fractions": {
+        "memorized": 0.219,
+        "spurious": 0.0715,
+        "generalized": 0.7095
+      },
+      "counts": {
+        "memorized": 438,
+        "spurious": 143,
+        "generalized": 1419
+      },
+      "data_sha256": "9c29525a8a1caa2cc27dc5343be70e5b637f9776967f820ed96e61267474a2a7",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 143,
+        "tau_M_rms": 0.014719242569701614,
+        "spurious_d1_rms": [
+          0.014733413131887698,
+          0.07612650003077052
+        ],
+        "spurious_d1_over_tau": [
+          1.000962723599328,
+          5.1719033550999995
+        ],
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 5,
+        "n_low_confidence_generalized": 5,
+        "low_confidence_fraction": 0.0025,
+        "low_confidence_generalized_fraction": 0.0025,
+        "low_confidence_conditional_generalized_fraction": 1.0,
+        "low_confidence_d1_rms": [
+          0.17285967950130435,
+          0.4544335744197335
+        ],
+        "low_confidence_min_p": 0.5278833508491516,
+        "provisional_spurious_fraction": 0.0025,
+        "generalized_d1_rms_median": 0.05771691173302961,
+        "spurious_d1_over_tau_median": 1.3377793223134768,
+        "spurious_within_two_tau_fraction": 0.8461538461538461,
+        "generalized_d1_over_tau_median": 3.921187619520264
+      }
+    },
+    "O/V|4096": {
+      "pair": "O/V",
+      "K": 4096,
+      "seed": 0,
+      "regime_shown": "generalized",
+      "run": "results/diffusion/emnist_pairs/grid/O_V/seed0_K4096",
+      "indices": [
+        277,
+        193
+      ],
+      "labels": [
+        "generalized",
+        "generalized"
+      ],
+      "labels_provisional": [
+        "generalized",
+        "generalized"
+      ],
+      "selection": "most confident generalized sample per class",
+      "tau_M_rms": 0.014719242569701614,
+      "predicted_class": [
+        "O",
+        "V"
+      ],
+      "confidence": [
+        1.0,
+        1.0
+      ],
+      "d1_L2": [
+        10.043536180345619,
+        6.999243639620058
+      ],
+      "d1_rms": [
+        0.35869772072662925,
+        0.24997298712928778
+      ],
+      "tau_M": 0.4121387919516452,
+      "fractions": {
+        "memorized": 0.0,
+        "spurious": 0.0,
+        "generalized": 1.0
+      },
+      "counts": {
+        "memorized": 0,
+        "spurious": 0,
+        "generalized": 2000
+      },
+      "data_sha256": "7869fb64398062b8e87882ba1b621111306783e02f7a93cdf2f452eb342dfec5",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 0,
+        "tau_M_rms": 0.014719242569701614,
+        "spurious_d1_rms": null,
+        "spurious_d1_over_tau": null,
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 28,
+        "n_low_confidence_generalized": 28,
+        "low_confidence_fraction": 0.014,
+        "low_confidence_generalized_fraction": 0.014,
+        "low_confidence_conditional_generalized_fraction": 1.0,
+        "low_confidence_d1_rms": [
+          0.27579483437416574,
+          0.5098055844936668
+        ],
+        "low_confidence_min_p": 0.5021823048591614,
+        "provisional_spurious_fraction": 0.014,
+        "generalized_d1_rms_median": 0.2699812673511709,
+        "spurious_d1_over_tau_median": null,
+        "spurious_within_two_tau_fraction": null,
+        "generalized_d1_over_tau_median": 18.34206251257152
+      }
+    },
+    "T/X|64": {
+      "pair": "T/X",
+      "K": 64,
+      "seed": 0,
+      "regime_shown": "memorized",
+      "run": "results/diffusion/emnist_pairs/grid/T_X/seed0_K64",
+      "indices": [
+        37,
+        3
+      ],
+      "labels": [
+        "memorized",
+        "memorized"
+      ],
+      "labels_provisional": [
+        "memorized",
+        "memorized"
+      ],
+      "selection": "first memorized sample (most confident) and its nearest training image",
+      "tau_M_rms": 0.018881837097225792,
+      "predicted_class": [
+        "T",
+        "X"
+      ],
+      "confidence": [
+        1.0,
+        1.0
+      ],
+      "d1_L2": [
+        0.07648647667434999,
+        0.06682319018169125
+      ],
+      "d1_rms": [
+        0.0027316598812267856,
+        0.0023865425064889733
+      ],
+      "tau_M": 0.5286914387223222,
+      "fractions": {
+        "memorized": 0.9995,
+        "spurious": 0.0,
+        "generalized": 0.0005
+      },
+      "counts": {
+        "memorized": 1999,
+        "spurious": 0,
+        "generalized": 1
+      },
+      "data_sha256": "31418e1a7d87bc2716bdb035283863f1d5f7af54c322654294a64db9b7823ff2",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 0,
+        "tau_M_rms": 0.018881837097225792,
+        "spurious_d1_rms": null,
+        "spurious_d1_over_tau": null,
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 0,
+        "n_low_confidence_generalized": 0,
+        "low_confidence_fraction": 0.0,
+        "low_confidence_generalized_fraction": 0.0,
+        "low_confidence_conditional_generalized_fraction": null,
+        "low_confidence_d1_rms": null,
+        "low_confidence_min_p": 0.7455448508262634,
+        "provisional_spurious_fraction": 0.0,
+        "generalized_d1_rms_median": 0.5651091669352399,
+        "spurious_d1_over_tau_median": null,
+        "spurious_within_two_tau_fraction": null,
+        "generalized_d1_over_tau_median": 29.928717424337297
+      }
+    },
+    "T/X|512": {
+      "pair": "T/X",
+      "K": 512,
+      "seed": 0,
+      "regime_shown": "spurious",
+      "run": "results/diffusion/emnist_pairs/grid/T_X/seed0_K512",
+      "indices": [
+        296,
+        1286
+      ],
+      "labels": [
+        "spurious",
+        "generalized"
+      ],
+      "labels_provisional": [
+        "memorized",
+        "spurious"
+      ],
+      "selection": "first: least confident pham_full-spurious sample; second: least confident sample of any label",
+      "tau_M_rms": 0.018881837097225792,
+      "predicted_class": [
+        "T",
+        "X"
+      ],
+      "confidence": [
+        0.9973064661026001,
+        0.5300788283348083
+      ],
+      "d1_L2": [
+        0.607992845388149,
+        12.545220732265053
+      ],
+      "d1_rms": [
+        0.021714030192433894,
+        0.44804359758089474
+      ],
+      "tau_M": 0.5286914387223222,
+      "fractions": {
+        "memorized": 0.322,
+        "spurious": 0.055,
+        "generalized": 0.623
+      },
+      "counts": {
+        "memorized": 644,
+        "spurious": 110,
+        "generalized": 1246
+      },
+      "data_sha256": "061ad08cddbe0b6dc8de7c3928275ccc83858a5276fdd01bfb8f149171c44d93",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 110,
+        "tau_M_rms": 0.018881837097225792,
+        "spurious_d1_rms": [
+          0.018885347334231924,
+          0.3795393695359409
+        ],
+        "spurious_d1_over_tau": [
+          1.0001859054809157,
+          20.100764961673388
+        ],
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 11,
+        "n_low_confidence_generalized": 10,
+        "low_confidence_fraction": 0.0055,
+        "low_confidence_generalized_fraction": 0.005,
+        "low_confidence_conditional_generalized_fraction": 0.9090909090909091,
+        "low_confidence_d1_rms": [
+          0.018412796828549342,
+          0.44804359758089474
+        ],
+        "low_confidence_min_p": 0.5300788283348083,
+        "provisional_spurious_fraction": 0.005,
+        "generalized_d1_rms_median": 0.1484072165708516,
+        "spurious_d1_over_tau_median": 1.3083677033130425,
+        "spurious_within_two_tau_fraction": 0.7636363636363637,
+        "generalized_d1_over_tau_median": 7.859786937397965
+      }
+    },
+    "T/X|4096": {
+      "pair": "T/X",
+      "K": 4096,
+      "seed": 0,
+      "regime_shown": "generalized",
+      "run": "results/diffusion/emnist_pairs/grid/T_X/seed0_K4096",
+      "indices": [
+        37,
+        1
+      ],
+      "labels": [
+        "generalized",
+        "generalized"
+      ],
+      "labels_provisional": [
+        "generalized",
+        "generalized"
+      ],
+      "selection": "most confident generalized sample per class",
+      "tau_M_rms": 0.018881837097225792,
+      "predicted_class": [
+        "T",
+        "X"
+      ],
+      "confidence": [
+        1.0,
+        1.0
+      ],
+      "d1_L2": [
+        8.154962570686205,
+        10.210569356064285
+      ],
+      "d1_rms": [
+        0.29124866323879306,
+        0.36466319128801017
+      ],
+      "tau_M": 0.5286914387223222,
+      "fractions": {
+        "memorized": 0.0,
+        "spurious": 0.0,
+        "generalized": 1.0
+      },
+      "counts": {
+        "memorized": 0,
+        "spurious": 0,
+        "generalized": 2000
+      },
+      "data_sha256": "63682ca8847f2f8ae8e3e9cfb0f5187882bd12e95ebd091088db8d29ba749e19",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 0,
+        "tau_M_rms": 0.018881837097225792,
+        "spurious_d1_rms": null,
+        "spurious_d1_over_tau": null,
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 8,
+        "n_low_confidence_generalized": 8,
+        "low_confidence_fraction": 0.004,
+        "low_confidence_generalized_fraction": 0.004,
+        "low_confidence_conditional_generalized_fraction": 1.0,
+        "low_confidence_d1_rms": [
+          0.37251092104223565,
+          0.501817989272994
+        ],
+        "low_confidence_min_p": 0.5170392990112305,
+        "provisional_spurious_fraction": 0.004,
+        "generalized_d1_rms_median": 0.29690240200111717,
+        "spurious_d1_over_tau_median": null,
+        "spurious_within_two_tau_fraction": null,
+        "generalized_d1_over_tau_median": 15.724232789019212
+      }
+    },
+    "E/R|64": {
+      "pair": "E/R",
+      "K": 64,
+      "seed": 0,
+      "regime_shown": "memorized",
+      "run": "results/diffusion/emnist_pairs/grid/E_R/seed0_K64",
+      "indices": [
+        60,
+        65
+      ],
+      "labels": [
+        "memorized",
+        "memorized"
+      ],
+      "labels_provisional": [
+        "memorized",
+        "memorized"
+      ],
+      "selection": "first memorized sample (most confident) and its nearest training image",
+      "tau_M_rms": 0.017480675141867213,
+      "predicted_class": [
+        "E",
+        "R"
+      ],
+      "confidence": [
+        1.0,
+        0.9999997615814209
+      ],
+      "d1_L2": [
+        0.07198776232369716,
+        0.0817818070572131
+      ],
+      "d1_rms": [
+        0.0025709915115606128,
+        0.0029207788234718963
+      ],
+      "tau_M": 0.489458903972282,
+      "fractions": {
+        "memorized": 1.0,
+        "spurious": 0.0,
+        "generalized": 0.0
+      },
+      "counts": {
+        "memorized": 2000,
+        "spurious": 0,
+        "generalized": 0
+      },
+      "data_sha256": "670db3aaf4645651d72b500ec30bf67d3661418d561b72852811216480de4ed1",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 0,
+        "tau_M_rms": 0.017480675141867213,
+        "spurious_d1_rms": null,
+        "spurious_d1_over_tau": null,
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 0,
+        "n_low_confidence_generalized": 0,
+        "low_confidence_fraction": 0.0,
+        "low_confidence_generalized_fraction": 0.0,
+        "low_confidence_conditional_generalized_fraction": null,
+        "low_confidence_d1_rms": null,
+        "low_confidence_min_p": 0.9853479266166687,
+        "provisional_spurious_fraction": 0.0,
+        "generalized_d1_rms_median": null,
+        "spurious_d1_over_tau_median": null,
+        "spurious_within_two_tau_fraction": null,
+        "generalized_d1_over_tau_median": null
+      }
+    },
+    "E/R|512": {
+      "pair": "E/R",
+      "K": 512,
+      "seed": 0,
+      "regime_shown": "spurious",
+      "run": "results/diffusion/emnist_pairs/grid/E_R/seed0_K512",
+      "indices": [
+        794,
+        737
+      ],
+      "labels": [
+        "spurious",
+        "generalized"
+      ],
+      "labels_provisional": [
+        "memorized",
+        "spurious"
+      ],
+      "selection": "first: least confident pham_full-spurious sample; second: least confident sample of any label",
+      "tau_M_rms": 0.017480675141867213,
+      "predicted_class": [
+        "E",
+        "E"
+      ],
+      "confidence": [
+        0.9528505206108093,
+        0.5003387928009033
+      ],
+      "d1_L2": [
+        0.5580749613316279,
+        11.749019648532784
+      ],
+      "d1_rms": [
+        0.01993124861898671,
+        0.4196078445904566
+      ],
+      "tau_M": 0.489458903972282,
+      "fractions": {
+        "memorized": 0.209,
+        "spurious": 0.0465,
+        "generalized": 0.7445
+      },
+      "counts": {
+        "memorized": 418,
+        "spurious": 93,
+        "generalized": 1489
+      },
+      "data_sha256": "50a67592fba073b775c7c8e809866120ae9e03205cf309e4e0191d939c172597",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 93,
+        "tau_M_rms": 0.017480675141867213,
+        "spurious_d1_rms": [
+          0.017515712552125837,
+          0.07239514409777606
+        ],
+        "spurious_d1_over_tau": [
+          1.0020043510890897,
+          4.141438675007784
+        ],
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 24,
+        "n_low_confidence_generalized": 24,
+        "low_confidence_fraction": 0.012,
+        "low_confidence_generalized_fraction": 0.012,
+        "low_confidence_conditional_generalized_fraction": 1.0,
+        "low_confidence_d1_rms": [
+          0.27391117365337364,
+          0.6070555457255208
+        ],
+        "low_confidence_min_p": 0.5003387928009033,
+        "provisional_spurious_fraction": 0.012,
+        "generalized_d1_rms_median": 0.16686133045453086,
+        "spurious_d1_over_tau_median": 1.2918917652388942,
+        "spurious_within_two_tau_fraction": 0.9139784946236559,
+        "generalized_d1_over_tau_median": 9.545474022046692
+      }
+    },
+    "E/R|4096": {
+      "pair": "E/R",
+      "K": 4096,
+      "seed": 0,
+      "regime_shown": "generalized",
+      "run": "results/diffusion/emnist_pairs/grid/E_R/seed0_K4096",
+      "indices": [
+        0,
+        3
+      ],
+      "labels": [
+        "generalized",
+        "generalized"
+      ],
+      "labels_provisional": [
+        "generalized",
+        "generalized"
+      ],
+      "selection": "most confident generalized sample per class",
+      "tau_M_rms": 0.017480675141867213,
+      "predicted_class": [
+        "E",
+        "R"
+      ],
+      "confidence": [
+        1.0,
+        1.0
+      ],
+      "d1_L2": [
+        10.70728075094054,
+        10.662285662590612
+      ],
+      "d1_rms": [
+        0.38240288396216215,
+        0.3807959165210933
+      ],
+      "tau_M": 0.489458903972282,
+      "fractions": {
+        "memorized": 0.0,
+        "spurious": 0.0,
+        "generalized": 1.0
+      },
+      "counts": {
+        "memorized": 0,
+        "spurious": 0,
+        "generalized": 2000
+      },
+      "data_sha256": "7940707e90396c7428e2d5587b5a5bfaed84b6a81b70d8938d43fdb877f8725c",
+      "all_samples": {
+        "n": 2000,
+        "n_spurious": 0,
+        "tau_M_rms": 0.017480675141867213,
+        "spurious_d1_rms": null,
+        "spurious_d1_over_tau": null,
+        "low_confidence_threshold": 0.7,
+        "n_low_confidence": 44,
+        "n_low_confidence_generalized": 44,
+        "low_confidence_fraction": 0.022,
+        "low_confidence_generalized_fraction": 0.022,
+        "low_confidence_conditional_generalized_fraction": 1.0,
+        "low_confidence_d1_rms": [
+          0.37872892385486157,
+          0.6085328477989232
+        ],
+        "low_confidence_min_p": 0.5006042122840881,
+        "provisional_spurious_fraction": 0.022,
+        "generalized_d1_rms_median": 0.3973943131957956,
+        "spurious_d1_over_tau_median": null,
+        "spurious_within_two_tau_fraction": null,
+        "generalized_d1_over_tau_median": 22.733350398121267
+      }
+    }
+  },
+  "figures": [
+    "results/diffusion/analysis/F8_bridge_hopfield_diffusion.pdf",
+    "results/diffusion/analysis/F8_bridge_hopfield_diffusion.png"
+  ],
+  "note": "Hopfield prototypes are EMNIST class means, not the NOVER font set."
+}

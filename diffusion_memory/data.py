@@ -1,4 +1,4 @@
-"""Data utilities for Step 2/4: EMNIST Balanced uppercase letters and pair statistics.
+"""Data utilities for Part 4/4: EMNIST Balanced uppercase letters and pair statistics.
 
 EMNIST is loaded through torchvision (imported lazily, so the rest of this module works without torch).
 """
@@ -119,7 +119,7 @@ def pair_statistics(Xa: np.ndarray, Xb: np.ndarray, global_mean: np.ndarray) -> 
 
     - centred_cosine: cos(mu_a - M, mu_b - M), M = ``global_mean``.
     - separation_ratio: ||mu_a - mu_b|| / sqrt((tr S_a + tr S_b) / 2), S = class covariance.
-    - binary_overlap: (1/d) sum_i s_a,i s_b,i with s = mean image binarized at its own median (Phase 2 style).
+    - binary_overlap: (1/d) sum_i s_a,i s_b,i with s = mean image binarized at its own median (Part 2 style).
     - Pooled equal-weight covariance C = (S_a + S_b)/2 + D D^T / 4 with D = mu_a - mu_b (exact for the
       equal mixture, no data dropped): lambda_1 and u_1 its top eigenpair; lambda_sep = e^T C e with
       e = D/||D||; u1_dot_dir = |<u_1, e>|.

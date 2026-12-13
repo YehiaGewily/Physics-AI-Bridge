@@ -224,7 +224,7 @@ def evaluate_classifier(model: nn.Module, test_images: torch.Tensor, test_labels
     return correct/len(test_images)
 
 
-# Arm B additions: the original MLP numerical code above remains unchanged.
+# Letters additions: the original MLP numerical code above remains unchanged.
 def _compatible_mlp_source_hashes() -> dict[str,str]:
     """Preserve legacy identity only after reconstructing and hashing its exact sources.
 
@@ -234,7 +234,7 @@ def _compatible_mlp_source_hashes() -> dict[str,str]:
     train_path=Path(__file__)
     model_path=train_path.with_name("models.py")
     original_train=train_path.read_text(encoding="utf-8").split(
-        "\n\n\n# Arm B additions:",1)[0]+"\n"
+        "\n\n\n# Letters additions:",1)[0]+"\n"
     original_train=original_train.replace("    return _compatible_mlp_source_hashes()\n",
         '    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest()\n'
         '            for path in (Path(__file__),Path(__file__).with_name("models.py"))}\n',1)
