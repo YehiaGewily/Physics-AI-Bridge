@@ -1,0 +1,3 @@
+# Training code records SHA-256 hashes of its own source files (diffusion_memory/train.py,
+# models.py) to verify saved checkpoints, so Python sources must keep LF endings on every OS.
+*.py text eol=lf
