@@ -1,0 +1,419 @@
+{
+  "seed": 0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "model": "Krotov-Hopfield dense associative memory, E = -sum_mu (xi.sigma)^n, polynomial-form async update, tie keeps the spin (n = 3 uses the same polynomial rule)",
+  "ns": [
+    2,
+    3,
+    4
+  ],
+  "N": 100,
+  "grid": "10x10",
+  "P_max": 26,
+  "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "flip_fraction": 0.1,
+  "n_flip": 10,
+  "max_sweeps": 100,
+  "binarization": "class mean over EMNIST Balanced train -> [0,1] -> zero-pad 1px, 3x3 block average to 10x10 -> min-max scale to [0,1] -> +1 if > 0.5 else -1 (ink = +1)",
+  "emnist_split": "balanced/train",
+  "emnist_merged_classes": [
+    "C",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "O",
+    "P",
+    "S",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "emnist_uppercase_only_classes": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "N",
+    "Q",
+    "R",
+    "T"
+  ],
+  "retrieval_threshold": 0.9,
+  "Pstar_definition": "largest P with mean over seeds >= threshold (0 if none); *_prefix: largest P such that the mean is >= threshold for every P' <= P",
+  "Pstar_retrieval": {
+    "2": 2,
+    "3": 2,
+    "4": 3
+  },
+  "Pstar_retrieval_prefix": {
+    "2": 2,
+    "3": 2,
+    "4": 3
+  },
+  "Pstar_fixed_point": {
+    "2": 2,
+    "3": 2,
+    "4": 3
+  },
+  "Pstar_fixed_point_prefix": {
+    "2": 2,
+    "3": 2,
+    "4": 3
+  },
+  "at_Pmax": {
+    "2": {
+      "retrieval_mean": 0.0,
+      "retrieval_sem": 0.0,
+      "fixed_point_mean": 0.0,
+      "fixed_point_sem": 0.0
+    },
+    "3": {
+      "retrieval_mean": 0.0,
+      "retrieval_sem": 0.0,
+      "fixed_point_mean": 0.0,
+      "fixed_point_sem": 0.0
+    },
+    "4": {
+      "retrieval_mean": 0.0,
+      "retrieval_sem": 0.0,
+      "fixed_point_mean": 0.0,
+      "fixed_point_sem": 0.0
+    }
+  },
+  "mean_abs_offdiagonal_overlap": 0.608,
+  "max_abs_offdiagonal_overlap": 0.96,
+  "max_overlap_pair": "I--L",
+  "mean_ink_fraction": 0.21307692307692308,
+  "pattern_sets": {
+    "letters": {
+      "Pstar_retrieval": {
+        "2": 2,
+        "3": 2,
+        "4": 3
+      },
+      "Pstar_retrieval_prefix": {
+        "2": 2,
+        "3": 2,
+        "4": 3
+      },
+      "Pstar_fixed_point": {
+        "2": 2,
+        "3": 2,
+        "4": 3
+      },
+      "Pstar_fixed_point_prefix": {
+        "2": 2,
+        "3": 2,
+        "4": 3
+      },
+      "at_Pmax": {
+        "2": {
+          "retrieval_mean": 0.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 0.0,
+          "fixed_point_sem": 0.0
+        },
+        "3": {
+          "retrieval_mean": 0.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 0.0,
+          "fixed_point_sem": 0.0
+        },
+        "4": {
+          "retrieval_mean": 0.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 0.0,
+          "fixed_point_sem": 0.0
+        }
+      },
+      "mean_abs_offdiagonal_overlap": 0.608,
+      "mean_abs_offdiagonal_overlap_sem": null
+    },
+    "random": {
+      "Pstar_retrieval": {
+        "2": 11,
+        "3": 26,
+        "4": 26
+      },
+      "Pstar_retrieval_prefix": {
+        "2": 11,
+        "3": 26,
+        "4": 26
+      },
+      "Pstar_fixed_point": {
+        "2": 12,
+        "3": 26,
+        "4": 26
+      },
+      "Pstar_fixed_point_prefix": {
+        "2": 12,
+        "3": 26,
+        "4": 26
+      },
+      "at_Pmax": {
+        "2": {
+          "retrieval_mean": 0.053846153846153856,
+          "retrieval_sem": 0.015384615384615384,
+          "fixed_point_mean": 0.15384615384615385,
+          "fixed_point_sem": 0.017200522903844537
+        },
+        "3": {
+          "retrieval_mean": 1.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 1.0,
+          "fixed_point_sem": 0.0
+        },
+        "4": {
+          "retrieval_mean": 1.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 1.0,
+          "fixed_point_sem": 0.0
+        }
+      },
+      "mean_abs_offdiagonal_overlap": 0.07880615384615386,
+      "mean_abs_offdiagonal_overlap_sem": 0.0008929652749399163,
+      "mean_ink_fraction": 0.501923076923077
+    },
+    "sparse": {
+      "Pstar_retrieval": {
+        "2": 3,
+        "3": 6,
+        "4": 12
+      },
+      "Pstar_retrieval_prefix": {
+        "2": 3,
+        "3": 6,
+        "4": 12
+      },
+      "Pstar_fixed_point": {
+        "2": 3,
+        "3": 6,
+        "4": 14
+      },
+      "Pstar_fixed_point_prefix": {
+        "2": 3,
+        "3": 6,
+        "4": 14
+      },
+      "at_Pmax": {
+        "2": {
+          "retrieval_mean": 0.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 0.0,
+          "fixed_point_sem": 0.0
+        },
+        "3": {
+          "retrieval_mean": 0.0,
+          "retrieval_sem": 0.0,
+          "fixed_point_mean": 0.0,
+          "fixed_point_sem": 0.0
+        },
+        "4": {
+          "retrieval_mean": 0.24615384615384617,
+          "retrieval_sem": 0.031246301556292155,
+          "fixed_point_mean": 0.38461538461538464,
+          "fixed_point_sem": 0.04213250442347431
+        }
+      },
+      "mean_abs_offdiagonal_overlap": 0.34128,
+      "mean_abs_offdiagonal_overlap_sem": 0.0026536138136867777,
+      "mean_ink_fraction": 0.20823076923076922
+    }
+  },
+  "control_sets": {
+    "random": "i.i.d. +-1, P(+1)=1/2; np.random.default_rng([seed, 1001])",
+    "sparse": "i.i.d. +-1, P(+1)=mean_ink_fraction of the letters; np.random.default_rng([seed, 1002])",
+    "pairing": "same letter order, cue flip positions and sweep orders as the letters (per seed)"
+  },
+  "crosstalk_estimate_P": {
+    "2": 1.6447368421052633,
+    "3": 2.7051592797783934,
+    "4": 4.449275131214463
+  },
+  "crosstalk_estimate_note": "ESTIMATE, not a fit: P ~ q^-(n-1) with q = mean_abs_offdiagonal_overlap of the letters (cross-talk ~ P q^n against signal ~ 1 in units of N^n)",
+  "nonconverged_cue_fraction_overall_max": 0.0,
+  "letter_order_per_seed": {
+    "0": [
+      "T",
+      "E",
+      "K",
+      "L",
+      "Z",
+      "C",
+      "Y",
+      "G",
+      "Q",
+      "X",
+      "D",
+      "V",
+      "I",
+      "A",
+      "U",
+      "M",
+      "S",
+      "N",
+      "H",
+      "F",
+      "R",
+      "O",
+      "W",
+      "J",
+      "B",
+      "P"
+    ],
+    "1": [
+      "B",
+      "U",
+      "H",
+      "V",
+      "R",
+      "P",
+      "Y",
+      "Q",
+      "Z",
+      "L",
+      "C",
+      "X",
+      "M",
+      "K",
+      "D",
+      "E",
+      "F",
+      "I",
+      "A",
+      "J",
+      "O",
+      "S",
+      "W",
+      "N",
+      "G",
+      "T"
+    ],
+    "2": [
+      "O",
+      "W",
+      "U",
+      "H",
+      "Q",
+      "S",
+      "Y",
+      "G",
+      "Z",
+      "M",
+      "P",
+      "T",
+      "C",
+      "L",
+      "K",
+      "N",
+      "A",
+      "X",
+      "R",
+      "J",
+      "F",
+      "V",
+      "D",
+      "E",
+      "I",
+      "B"
+    ],
+    "3": [
+      "U",
+      "W",
+      "D",
+      "R",
+      "N",
+      "M",
+      "Z",
+      "L",
+      "A",
+      "P",
+      "I",
+      "J",
+      "S",
+      "G",
+      "B",
+      "K",
+      "C",
+      "X",
+      "Q",
+      "O",
+      "E",
+      "H",
+      "F",
+      "V",
+      "T",
+      "Y"
+    ],
+    "4": [
+      "J",
+      "R",
+      "A",
+      "I",
+      "H",
+      "P",
+      "W",
+      "K",
+      "X",
+      "S",
+      "L",
+      "F",
+      "N",
+      "Q",
+      "B",
+      "U",
+      "Y",
+      "C",
+      "G",
+      "T",
+      "Z",
+      "E",
+      "D",
+      "M",
+      "V",
+      "O"
+    ]
+  },
+  "sem": "std(ddof=1)/sqrt(n_seeds)"
+}

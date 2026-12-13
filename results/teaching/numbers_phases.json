@@ -1,0 +1,649 @@
+{
+  "seed": 0,
+  "script": "experiments/teaching_numbers.py",
+  "sources": {
+    "fss": "results/ising/fss_replicas/fss_errors.json",
+    "fss_meta": "results/ising/fss_replicas/fss_replicas_meta.json",
+    "exp1": "results/hopfield/exp1_results.csv",
+    "exp2": "results/hopfield/exp2_results.csv",
+    "exp2b": "results/hopfield/exp2b_results.csv",
+    "exp2b_txt": "results/hopfield/exp2b_summary.txt",
+    "rbm": "results/rbm/exact_tests/rbm_pytest.txt",
+    "script": "experiments/teaching_numbers.py"
+  },
+  "macros": {
+    "PhNumbersSeed": {
+      "value": "0",
+      "source": "experiments/teaching_numbers.py",
+      "key": "--seed",
+      "raw": 0
+    },
+    "PhOneTc": {
+      "value": "2.2710",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.Tc",
+      "raw": 2.2710216813872806
+    },
+    "PhOneTcErr": {
+      "value": "0.0027",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.Tc_err (bootstrap std)",
+      "raw": 0.002694261696094675
+    },
+    "PhOneTcCILo": {
+      "value": "2.2670",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.Tc_ci95[0]",
+      "raw": 2.2669756405086754
+    },
+    "PhOneTcCIHi": {
+      "value": "2.2776",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.Tc_ci95[1]",
+      "raw": 2.277626347418329
+    },
+    "PhOneTcOnsager": {
+      "value": "2.2692",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "exact.Tc_onsager",
+      "raw": 2.269185314213022
+    },
+    "PhOneTcSigma": {
+      "value": "0.68",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.Tc_minus_onsager_in_sigma",
+      "raw": 0.6815845605942108
+    },
+    "PhOneTcRelErrPct": {
+      "value": "0.081",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "100 * fits.all_L.Tc_rel_error_vs_onsager",
+      "raw": 0.000809262761730579
+    },
+    "PhOneGammaNu": {
+      "value": "1.740",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.gamma_over_nu",
+      "raw": 1.7404300425296275
+    },
+    "PhOneGammaNuErr": {
+      "value": "0.011",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.gamma_over_nu_err",
+      "raw": 0.011099919370386298
+    },
+    "PhOneGammaNuExact": {
+      "value": "1.75",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "exact.gamma_over_nu",
+      "raw": 1.75
+    },
+    "PhOneGammaNuSigma": {
+      "value": "\\ensuremath{-0.86}",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.all_L.gamma_over_nu_minus_exact_in_sigma",
+      "raw": -0.86216459336672
+    },
+    "PhOneTcNoSixteen": {
+      "value": "2.2659",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.exclude_L16.Tc",
+      "raw": 2.265863421626258
+    },
+    "PhOneTcNoSixteenErr": {
+      "value": "0.0047",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.exclude_L16.Tc_err",
+      "raw": 0.0046550664116027304
+    },
+    "PhOneGammaNuNoSixteen": {
+      "value": "1.715",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.exclude_L16.gamma_over_nu",
+      "raw": 1.715304297795124
+    },
+    "PhOneGammaNuNoSixteenErr": {
+      "value": "0.028",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "fits.exclude_L16.gamma_over_nu_err",
+      "raw": 0.027961218022852816
+    },
+    "PhOneLList": {
+      "value": "16, 32, 48, 64, 96",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "L",
+      "raw": [
+        16,
+        32,
+        48,
+        64,
+        96
+      ]
+    },
+    "PhOneLMin": {
+      "value": "16",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "min(L)",
+      "raw": "16"
+    },
+    "PhOneLMax": {
+      "value": "96",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "max(L)",
+      "raw": "96"
+    },
+    "PhOneNL": {
+      "value": "5",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "len(L)",
+      "raw": "5"
+    },
+    "PhOneNRep": {
+      "value": "8",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "n_rep",
+      "raw": "8"
+    },
+    "PhOneNBoot": {
+      "value": "1000",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "n_boot",
+      "raw": "1000"
+    },
+    "PhOneSweepsEquil": {
+      "value": "2000",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "sweeps_equil",
+      "raw": "2000"
+    },
+    "PhOneSweepsMeas": {
+      "value": "10000",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "sweeps_meas",
+      "raw": "10000"
+    },
+    "PhOneTMin": {
+      "value": "2.15",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "T_grid[0]",
+      "raw": 2.15
+    },
+    "PhOneTMax": {
+      "value": "2.40",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "T_grid[1]",
+      "raw": 2.4
+    },
+    "PhOneNT": {
+      "value": "26",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "T_grid[2] (number of temperatures)",
+      "raw": "26"
+    },
+    "PhOneRunSeed": {
+      "value": "42",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "run_seed",
+      "raw": "42"
+    },
+    "PhOneTpeakSixteen": {
+      "value": "2.3824",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=16].T_peak_mean",
+      "raw": 2.3824376800515674
+    },
+    "PhOneTpeakSemSixteen": {
+      "value": "0.0026",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=16].T_peak_sem",
+      "raw": 0.002609072348356221
+    },
+    "PhOneChiMaxSixteen": {
+      "value": "6.24",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=16].chi_max_mean",
+      "raw": 6.23936212456065
+    },
+    "PhOneChiMaxSemSixteen": {
+      "value": "0.05",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=16].chi_max_sem",
+      "raw": 0.05187405823925845
+    },
+    "PhOneTpeakThirtyTwo": {
+      "value": "2.3312",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=32].T_peak_mean",
+      "raw": 2.3312063142194153
+    },
+    "PhOneTpeakSemThirtyTwo": {
+      "value": "0.0037",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=32].T_peak_sem",
+      "raw": 0.0036937913704934012
+    },
+    "PhOneChiMaxThirtyTwo": {
+      "value": "21.12",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=32].chi_max_mean",
+      "raw": 21.11850393200129
+    },
+    "PhOneChiMaxSemThirtyTwo": {
+      "value": "0.28",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=32].chi_max_sem",
+      "raw": 0.27999053689715553
+    },
+    "PhOneTpeakFortyEight": {
+      "value": "2.3092",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=48].T_peak_mean",
+      "raw": 2.3092180287241852
+    },
+    "PhOneTpeakSemFortyEight": {
+      "value": "0.0032",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=48].T_peak_sem",
+      "raw": 0.0031565136284592006
+    },
+    "PhOneChiMaxFortyEight": {
+      "value": "42.90",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=48].chi_max_mean",
+      "raw": 42.89583519434615
+    },
+    "PhOneChiMaxSemFortyEight": {
+      "value": "1.10",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=48].chi_max_sem",
+      "raw": 1.0971042770854469
+    },
+    "PhOneTpeakSixtyFour": {
+      "value": "2.2983",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=64].T_peak_mean",
+      "raw": 2.2983146276469313
+    },
+    "PhOneTpeakSemSixtyFour": {
+      "value": "0.0033",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=64].T_peak_sem",
+      "raw": 0.0032886411400375633
+    },
+    "PhOneChiMaxSixtyFour": {
+      "value": "69.05",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=64].chi_max_mean",
+      "raw": 69.05398228067133
+    },
+    "PhOneChiMaxSemSixtyFour": {
+      "value": "1.10",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=64].chi_max_sem",
+      "raw": 1.0987534328093471
+    },
+    "PhOneTpeakNinetySix": {
+      "value": "2.2878",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=96].T_peak_mean",
+      "raw": 2.287787164503489
+    },
+    "PhOneTpeakSemNinetySix": {
+      "value": "0.0033",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=96].T_peak_sem",
+      "raw": 0.003335869505645523
+    },
+    "PhOneChiMaxNinetySix": {
+      "value": "142.24",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=96].chi_max_mean",
+      "raw": 142.23977688101422
+    },
+    "PhOneChiMaxSemNinetySix": {
+      "value": "6.69",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "per_L[L=96].chi_max_sem",
+      "raw": 6.689561671877368
+    },
+    "PhOneGammaNuTwoPoint": {
+      "value": "1.75",
+      "source": "results/ising/fss_replicas/fss_errors.json",
+      "key": "ln(chi_max_mean[L=96]/chi_max_mean[L=16]) / ln(96/16) (derived)",
+      "raw": 1.7450089162771822
+    },
+    "PhOneWallSeconds": {
+      "value": "493",
+      "source": "results/ising/fss_replicas/fss_replicas_meta.json",
+      "key": "wall_seconds",
+      "raw": 493.4
+    },
+    "PhTwoOneTrials": {
+      "value": "50",
+      "source": "results/hopfield/exp1_results.csv",
+      "key": "rows per corruption_level",
+      "raw": "50"
+    },
+    "PhTwoOneStrictTwentyFive": {
+      "value": "100.0",
+      "source": "results/hopfield/exp1_results.csv",
+      "key": "mean strict_success at corruption_level 0.25",
+      "raw": 1.0
+    },
+    "PhTwoOneStrictFifty": {
+      "value": "50.0",
+      "source": "results/hopfield/exp1_results.csv",
+      "key": "mean strict_success at corruption_level 0.5",
+      "raw": 0.5
+    },
+    "PhTwoOneTolFifty": {
+      "value": "100.0",
+      "source": "results/hopfield/exp1_results.csv",
+      "key": "mean inversion_tolerant_success at corruption_level 0.5",
+      "raw": 1.0
+    },
+    "PhTwoOneStepsTwentyFive": {
+      "value": "4.1",
+      "source": "results/hopfield/exp1_results.csv",
+      "key": "mean steps_to_converge at corruption_level 0.25",
+      "raw": 4.14
+    },
+    "PhTwoCapTrials": {
+      "value": "50",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "trials per n_patterns",
+      "raw": "50"
+    },
+    "PhTwoCapPList": {
+      "value": "1, 2, 3, 5, 7, 10, 12, 14",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "n_patterns values",
+      "raw": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        10,
+        12,
+        14
+      ]
+    },
+    "PhTwoCapOne": {
+      "value": "100.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=1 (percent)",
+      "raw": 1.0
+    },
+    "PhTwoCapSemOne": {
+      "value": "0.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=1 (percent)",
+      "raw": 0.0
+    },
+    "PhTwoCapTwo": {
+      "value": "100.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=2 (percent)",
+      "raw": 1.0
+    },
+    "PhTwoCapSemTwo": {
+      "value": "0.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=2 (percent)",
+      "raw": 0.0
+    },
+    "PhTwoCapThree": {
+      "value": "100.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=3 (percent)",
+      "raw": 1.0
+    },
+    "PhTwoCapSemThree": {
+      "value": "0.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=3 (percent)",
+      "raw": 0.0
+    },
+    "PhTwoCapFive": {
+      "value": "67.2",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=5 (percent)",
+      "raw": 0.672
+    },
+    "PhTwoCapSemFive": {
+      "value": "2.3",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=5 (percent)",
+      "raw": 0.02268506656146195
+    },
+    "PhTwoCapSeven": {
+      "value": "60.3",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=7 (percent)",
+      "raw": 0.6028571428571429
+    },
+    "PhTwoCapSemSeven": {
+      "value": "2.1",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=7 (percent)",
+      "raw": 0.020526189323559443
+    },
+    "PhTwoCapTen": {
+      "value": "52.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=10 (percent)",
+      "raw": 0.52
+    },
+    "PhTwoCapSemTen": {
+      "value": "2.0",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=10 (percent)",
+      "raw": 0.01979486637221574
+    },
+    "PhTwoCapTwelve": {
+      "value": "37.5",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=12 (percent)",
+      "raw": 0.375
+    },
+    "PhTwoCapSemTwelve": {
+      "value": "1.7",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=12 (percent)",
+      "raw": 0.017374427999198125
+    },
+    "PhTwoCapFourteen": {
+      "value": "24.9",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "mean over trials of per-trial strict_success, n_patterns=14 (percent)",
+      "raw": 0.2485714285714285
+    },
+    "PhTwoCapSemFourteen": {
+      "value": "1.5",
+      "source": "results/hopfield/exp2_results.csv",
+      "key": "SEM over trials of per-trial strict_success, n_patterns=14 (percent)",
+      "raw": 0.015168085041683306
+    },
+    "PhTwoBTrials": {
+      "value": "500",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "rows (random initial states)",
+      "raw": "500"
+    },
+    "PhTwoBStored": {
+      "value": "206",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "count classification == 'Stored'",
+      "raw": "206"
+    },
+    "PhTwoBStoredPct": {
+      "value": "41.2",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "percent classification == 'Stored'",
+      "raw": 0.412
+    },
+    "PhTwoBInverted": {
+      "value": "201",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "count classification == 'Inverted'",
+      "raw": "201"
+    },
+    "PhTwoBInvertedPct": {
+      "value": "40.2",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "percent classification == 'Inverted'",
+      "raw": 0.402
+    },
+    "PhTwoBMixture": {
+      "value": "40",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "count classification == 'Mixture'",
+      "raw": "40"
+    },
+    "PhTwoBMixturePct": {
+      "value": "8.0",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "percent classification == 'Mixture'",
+      "raw": 0.08
+    },
+    "PhTwoBUnknown": {
+      "value": "53",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "count classification == 'Unknown Attractor'",
+      "raw": "53"
+    },
+    "PhTwoBUnknownPct": {
+      "value": "10.6",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "percent classification == 'Unknown Attractor'",
+      "raw": 0.106
+    },
+    "PhTwoBLegitPct": {
+      "value": "81.4",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "percent Stored + Inverted",
+      "raw": 0.814
+    },
+    "PhTwoBStoredInvZ": {
+      "value": "0.25",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "(Stored - Inverted)/sqrt(Stored + Inverted) (derived)",
+      "raw": 0.24784079854830482
+    },
+    "PhTwoBESpur": {
+      "value": "\\ensuremath{-39.23}",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "mean final_energy of Mixture + Unknown Attractor",
+      "raw": -39.23118279569891
+    },
+    "PhTwoBESpurSem": {
+      "value": "0.46",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "SEM final_energy of Mixture + Unknown Attractor",
+      "raw": 0.4566022308630724
+    },
+    "PhTwoBELegit": {
+      "value": "\\ensuremath{-49.62}",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "mean final_energy of Stored + Inverted",
+      "raw": -49.61823095823095
+    },
+    "PhTwoBELegitSem": {
+      "value": "0.03",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "SEM final_energy of Stored + Inverted",
+      "raw": 0.025442183838520385
+    },
+    "PhTwoBEGap": {
+      "value": "10.39",
+      "source": "results/hopfield/exp2b_results.csv",
+      "key": "mean spurious - mean stored/inverted final_energy",
+      "raw": 10.38704816253204
+    },
+    "PhTwoBUniqueSpurious": {
+      "value": "8",
+      "source": "results/hopfield/exp2b_summary.txt",
+      "key": "Number of unique spurious attractors",
+      "raw": "8"
+    },
+    "PhTwoBEStoredN": {
+      "value": "\\ensuremath{-48.90}",
+      "source": "results/hopfield/exp2b_summary.txt",
+      "key": "Energy of stored patterns, N",
+      "raw": -48.9
+    },
+    "PhTwoBEStoredO": {
+      "value": "\\ensuremath{-50.10}",
+      "source": "results/hopfield/exp2b_summary.txt",
+      "key": "Energy of stored patterns, O",
+      "raw": -50.1
+    },
+    "PhTwoBEStoredV": {
+      "value": "\\ensuremath{-49.86}",
+      "source": "results/hopfield/exp2b_summary.txt",
+      "key": "Energy of stored patterns, V",
+      "raw": -49.86
+    },
+    "PhRbmStates": {
+      "value": "256",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "states",
+      "raw": "256"
+    },
+    "PhRbmNVisible": {
+      "value": "8",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "log2(states) (derived)",
+      "raw": "8"
+    },
+    "PhRbmOffset": {
+      "value": "1.5",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "expected_offset (= P/2)",
+      "raw": 1.5
+    },
+    "PhRbmP": {
+      "value": "3",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "2 * expected_offset (derived)",
+      "raw": "3"
+    },
+    "PhRbmOffsetErr": {
+      "value": "\\ensuremath{1.8\\times10^{-15}}",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "offset_max_abs_error",
+      "raw": 1.7763568394e-15
+    },
+    "PhRbmFreeEnergyErr": {
+      "value": "\\ensuremath{8.9\\times10^{-16}}",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "free_energy_max_abs_error",
+      "raw": 8.881784197e-16
+    },
+    "PhRbmTV": {
+      "value": "0.0100",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "TV (Gibbs vs enumerated)",
+      "raw": 0.01002797
+    },
+    "PhRbmChiP": {
+      "value": "0.206",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "chi_square_p",
+      "raw": 0.20648017
+    },
+    "PhRbmRetained": {
+      "value": "100000",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "retained (Gibbs samples)",
+      "raw": "100000"
+    },
+    "PhRbmTestsPassed": {
+      "value": "13",
+      "source": "results/rbm/exact_tests/rbm_pytest.txt",
+      "key": "'N passed' line",
+      "raw": "13"
+    }
+  }
+}
