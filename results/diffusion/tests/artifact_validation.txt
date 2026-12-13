@@ -1,0 +1,8 @@
+seed=0
+PASS required gate checks: 104
+PASS Part A: 15 raw runs, 60 crossing records, 3 explicitly absent latent crossings
+PASS Part B: 12 raw runs; all endpoints memorize; all four fits independently recomputed
+PASS seed metadata in all CSV/JSON files and all 27 raw parquet files
+PASS archived simulation source, evaluator source and figure producer hashes
+PASS all 3 PNG files verified and visually inspected
+PASS final full suite: 74 tests

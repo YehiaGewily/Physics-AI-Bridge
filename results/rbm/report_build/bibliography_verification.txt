@@ -1,0 +1,38 @@
+Bibliography verification for the Phase 2.5 report
+Checked 2026-11-14. No empirical results are taken from these sources.
+
+hopfield1982 (reused from docs/phase2_project/references.bib)
+J. J. Hopfield. Neural networks and physical systems with emergent collective computational abilities.
+PNAS 79(8), 2554-2558 (1982). DOI: 10.1073/pnas.79.8.2554.
+Primary publisher record: https://www.pnas.org/doi/10.1073/pnas.79.8.2554
+Bibliographic cross-check: https://pubmed.ncbi.nlm.nih.gov/6953413/
+
+hinton2002
+Geoffrey E. Hinton. Training Products of Experts by Minimizing Contrastive Divergence.
+Neural Computation 14(8), 1771-1800 (2002). DOI: 10.1162/089976602760128018.
+Published article copy: https://www.cs.cmu.edu/~bhiksha/courses/deeplearning/Fall.2016/pdfs/Hinton_2002.pdf
+Author record (earlier technical-report version; not the journal date): https://www.cs.toronto.edu/~hinton/absps/tr00-004.html
+Metadata cross-check: https://dblp.org/rec/journals/neco/Hinton02.html
+The journal title, author, volume, pages and date are visible in the indexed published-article PDF.
+Direct DOI retrieval returned HTTP 403; direct PDF open timed out after its text was returned by search.
+
+ tieleman2008
+Tijmen Tieleman. Training Restricted Boltzmann Machines using Approximations to the Likelihood Gradient.
+Proceedings of the 25th International Conference on Machine Learning (2008).
+Official conference paper: https://icml.cc/Conferences/2008/papers/638.pdf
+Official conference schedule: https://icml.cc/Conferences/2008/detailed_sessions.shtml.html
+No unverified page range or DOI is included in the local BibTeX entry.
+
+barra2012
+Adriano Barra, Alberto Bernacchia, Enrica Santucci, Pierluigi Contucci.
+On the equivalence of Hopfield networks and Boltzmann Machines.
+Neural Networks 34, 1-9 (2012). DOI: 10.1016/j.neunet.2012.06.003.
+Author-hosted published article: https://www.adrianobarra.com/uploads/3/7/8/8/37889083/ontheequivalenceofhopfieldnetworksandrestrictedboltzmannmachines.pdf
+Publisher record: https://www.sciencedirect.com/science/article/abs/pii/S0893608012001608
+Bibliographic cross-check: https://pubmed.ncbi.nlm.nih.gov/22784924/
+
+Google Scholar limitation
+Direct exact-title Scholar search URLs were attempted for all four cited works.
+All were inaccessible through the web tool. The report does not claim direct Scholar verification.
+Instead, the records above were checked against primary papers/publisher records; no uncertain citation fields were retained.
+No % VERIFY markers are required for the retained entries. Repeat the Scholar-specific check manually if desired.

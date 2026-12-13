@@ -1,0 +1,21 @@
+# Batch 1 finite-separation validation; independent seeds, float64, no training.
+seed: 0
+seeds: [0, 1, 2]
+d: 100
+R: 3.0
+sigma: 0.5
+correlations: [0.0, 0.5, 0.8, 0.9, 0.95]
+t_min: 0.00001
+T: 10.0
+grid_N: 2000
+n_base: 20000
+batch_size: 20000
+n_clone_times: 55
+n_bootstrap: 1000
+part_b_K: [16, 64, 256, 1024]
+part_b_n_base: 1000
+part_b_sigma: 1.0
+part_b_R: 10.0
+part_b_clone_times: 65
+output: results/diffusion/speciation_check
+device: cuda

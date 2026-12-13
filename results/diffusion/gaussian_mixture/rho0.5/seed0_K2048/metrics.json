@@ -1,0 +1,66 @@
+{
+  "seed": 0,
+  "K": 2048,
+  "config_hash": "3edc3eaf35b50d1e448f510f2a768993ddb558635503c292183ae7e1df899687",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.31662237787963,
+  "n_gen": 2000,
+  "eps": 0.25500460057730123,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 1,
+  "pham_full_memorized_fraction": 0.0005,
+  "pham_full_spurious_count": 0,
+  "pham_full_spurious_fraction": 0.0,
+  "pham_full_generalized_count": 1999,
+  "pham_full_generalized_fraction": 0.9995,
+  "pham_prop4k_n": 2000,
+  "pham_prop4k_memorized_count": 1,
+  "pham_prop4k_memorized_fraction": 0.0005,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 1999,
+  "pham_prop4k_generalized_fraction": 0.9995,
+  "t_S_sign": 0.6982324040771712,
+  "t_S_latent": 0.4954385428486016,
+  "t_half_sign": 0.7099046158552872,
+  "t_half_latent": 0.7098836671769633,
+  "t_S_exact_sign": 0.5501570702593915,
+  "t_S_exact_latent": 0.5497806959738267,
+  "t_S_covariance": 0.4581453659370777,
+  "t_C_distance": 0.039445730207527854,
+  "t_C_same_nn": 0.016039463727736528,
+  "provisional_memorized_count": 9,
+  "provisional_memorized_fraction": 0.0045,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 1991,
+  "provisional_generalized_fraction": 0.9955,
+  "t_S_sign_bootstrap": {
+    "seed": 0,
+    "estimate": 0.6982324040771712,
+    "ci95": [
+      0.46469718362770596,
+      0.7177942912713617
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": null,
+    "0.5": 0.010000000000000004,
+    "1.0": 0.039445730207527854
+  },
+  "per_regime": {
+    "generalized": {
+      "n_base": 200,
+      "t_S_sign": 0.6982324040771712,
+      "t_C_distance": 0.039445730207527854
+    }
+  },
+  "rho": 0.5,
+  "training_seconds": 133.04265400000077,
+  "optimizer_steps": 20000,
+  "evaluation_seconds": 42.93064089999825
+}

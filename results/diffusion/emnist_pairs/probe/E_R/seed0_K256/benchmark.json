@@ -1,0 +1,12 @@
+{
+  "seed": 0,
+  "parameter_count": 3553505,
+  "optimizer_steps": 10000,
+  "training_seconds": 953.7979706999613,
+  "seconds_per_1000_steps": 95.37979706999613,
+  "peak_allocated_bytes": 875117568,
+  "peak_reserved_bytes": 1124073472,
+  "final_dsm_loss": 0.00359145225957036,
+  "final_1000_mean_dsm_loss": 0.003697388333035633,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

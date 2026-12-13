@@ -22,7 +22,7 @@ TEXT_COLOR = (255, 0, 0)   # Red for text
 def main():
     pygame.init()
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    pygame.display.set_caption("Ising Model Simulation - Phase 1")
+    pygame.display.set_caption("Ising Model Simulation - Part 1")
     clock = pygame.time.Clock()
     font = pygame.font.SysFont('Arial', 24)
 

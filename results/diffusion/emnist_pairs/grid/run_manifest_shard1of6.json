@@ -1,0 +1,156 @@
+{
+  "seed": 0,
+  "config": {
+    "arm": "B",
+    "seed": 0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pairs": [
+      "O/V",
+      "T/X",
+      "E/R"
+    ],
+    "K": [
+      64,
+      256,
+      512,
+      1024,
+      4096
+    ],
+    "steps": 10000,
+    "batch_size": 128,
+    "lr": 0.0002,
+    "grid_N": 500,
+    "n_gen": 2000,
+    "n_base": 200,
+    "n_clone_times": 25,
+    "inference_chunk_size": 512,
+    "emnist_root": "/kaggle/input/datasets/yehiagewily/armb-bundle/emnist",
+    "output": "results/step4/armB/grid"
+  },
+  "config_hash": "9774e8035201feed187745ab203558cf7b4b4925ea4ca3ae238c97f05b408ae6",
+  "shard_index": 1,
+  "shard_count": 6,
+  "source_sha256": {
+    "experiments/step4_sweep.py": "3f8e5d319642d6062bfb0a22e354cf4c4757a3cee36ff75e1944cdd044bc882a",
+    "diffusion_memory/sde.py": "26a008cb8cde14e57d6b2e341f07f9826deaf3d729a7f82a14ea82981459e524",
+    "diffusion_memory/cloning.py": "06ef6c974faab5ea6ae09e4fc59152a1100480c851c57d382c5a6f0bf8a7f952",
+    "diffusion_memory/metrics.py": "a4ed954dcddd1e19e5ab4520214c958e4f41516f647df02f3decf17d0ff44f45",
+    "diffusion_memory/data.py": "922723081a72cde0f08ddd25d3f22140835927221e6dd2817b4537f6e39dda94",
+    "diffusion_memory/models.py": "872cd17c7ee537ea1cc7a643956fb61fac49c22a620d3c39615f66c674cb2edb",
+    "diffusion_memory/train.py": "e850bc711bfd041dbc4809a4898ff86c8fa9805b332c88e26331caee54221fea"
+  },
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "planned": [
+    {
+      "pair": "O/V",
+      "seed": 0,
+      "K": 256
+    },
+    {
+      "pair": "T/X",
+      "seed": 0,
+      "K": 512
+    },
+    {
+      "pair": "E/R",
+      "seed": 0,
+      "K": 1024
+    },
+    {
+      "pair": "O/V",
+      "seed": 1,
+      "K": 4096
+    },
+    {
+      "pair": "E/R",
+      "seed": 1,
+      "K": 64
+    },
+    {
+      "pair": "O/V",
+      "seed": 2,
+      "K": 256
+    },
+    {
+      "pair": "T/X",
+      "seed": 2,
+      "K": 512
+    },
+    {
+      "pair": "E/R",
+      "seed": 2,
+      "K": 1024
+    }
+  ],
+  "runs": [
+    {
+      "pair": "O/V",
+      "seed": 0,
+      "K": 256,
+      "path": "results/step4/armB/grid/O_V/seed0_K256",
+      "config_hash": "b9c18f83bddce2a8099ab83f0549acb169c6f7039d31595bd47775681ed9d68b",
+      "data_sha256": "78442f501498b55b46e12f99d8d083eddd879896f79a5cc22482ca14ee7f182e"
+    },
+    {
+      "pair": "T/X",
+      "seed": 0,
+      "K": 512,
+      "path": "results/step4/armB/grid/T_X/seed0_K512",
+      "config_hash": "7900304079d334af0ae204a2cfe29cb05cba325fe18d524e79a2dd4ac4a25ea4",
+      "data_sha256": "061ad08cddbe0b6dc8de7c3928275ccc83858a5276fdd01bfb8f149171c44d93"
+    },
+    {
+      "pair": "E/R",
+      "seed": 0,
+      "K": 1024,
+      "path": "results/step4/armB/grid/E_R/seed0_K1024",
+      "config_hash": "d11f2f59af290049ab50e13837807a79d33a08e645e854569545297c1ed702a3",
+      "data_sha256": "8bf51f199bbf5e4ab76b48142c4904f131b446091b7eb01eb78f3948f07cf903"
+    },
+    {
+      "pair": "O/V",
+      "seed": 1,
+      "K": 4096,
+      "path": "results/step4/armB/grid/O_V/seed1_K4096",
+      "config_hash": "3a5ce17e5d7cb2a68a497e41e683b53fad0e20e40cd556b732847088a8a5e8c8",
+      "data_sha256": "c3a47782accd514fb765bd71f37cacec62f7fd42975c801eea8efcbbb49d7de2"
+    },
+    {
+      "pair": "E/R",
+      "seed": 1,
+      "K": 64,
+      "path": "results/step4/armB/grid/E_R/seed1_K64",
+      "config_hash": "cc5408a4ac9a7475c543ea5b61684339501deb16a17b0858bbb3fc78cff26300",
+      "data_sha256": "793082784d807baa410c1fa564cce29c11d51857da8621d58b42512502e3cae3"
+    },
+    {
+      "pair": "O/V",
+      "seed": 2,
+      "K": 256,
+      "path": "results/step4/armB/grid/O_V/seed2_K256",
+      "config_hash": "8866fd90c46f7c5039f983c8aee10f57a16458714b25e90f1ba8bb14599d1d83",
+      "data_sha256": "ecc0161b6a4f699a2bd730816b6e68cd4b4ffa31381c2485a07c45a842ac81bf"
+    },
+    {
+      "pair": "T/X",
+      "seed": 2,
+      "K": 512,
+      "path": "results/step4/armB/grid/T_X/seed2_K512",
+      "config_hash": "a95fb4deef091313ff04424c20e97865513e06a98657d22a2032d22931e0d7ee",
+      "data_sha256": "406f5475a0576cccdaed10b5b5427c703fb264a0dbf38d511e0dcc8edb56e007"
+    },
+    {
+      "pair": "E/R",
+      "seed": 2,
+      "K": 1024,
+      "path": "results/step4/armB/grid/E_R/seed2_K1024",
+      "config_hash": "c749b2a91251c3283fa98d4033aac5ef902c0e434286326e49d7166813f59d25",
+      "data_sha256": "79a29f3bd1a2639e89b837d1669342df2f47c814c3adf53cf0262a44b6bd1d33"
+    }
+  ]
+}

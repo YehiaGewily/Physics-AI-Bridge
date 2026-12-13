@@ -9,17 +9,75 @@ results/animations/*.mp4
 # Keep figures and small stats
 !results/figures/
 !results/hysteresis_stats.csv
-.qoder/
 
-docs/Physics_of_AI_Research_Project.pdf
+docs/part2_hopfield/*.aux
+docs/part2_hopfield/*.bbl
+docs/part2_hopfield/*.blg
+docs/part2_hopfield/*.fdb_latexmk
+docs/part2_hopfield/*.fls
+docs/part2_hopfield/*.log
+docs/part2_hopfield/*.out
+docs/part2_hopfield/*.synctex.gz
+docs/part2_hopfield/main.pdf
+
+docs/part3_rbm/*.aux
+docs/part3_rbm/*.bbl
+docs/part3_rbm/*.blg
+docs/part3_rbm/*.fdb_latexmk
+docs/part3_rbm/*.fls
+docs/part3_rbm/*.log
+docs/part3_rbm/*.out
+docs/part3_rbm/*.synctex.gz
+docs/part3_rbm/main.pdf
+
+# Downloaded datasets (EMNIST), top level only
+/data/
+
+# Large replica pickles and model weights
+results/ising/fss_replicas/*.pkl
+results/**/model.pt
+results/**/*.parquet
+results/**/samples.pt
+
+# Paper builds (Step 5): tectonic --outdir build, and loose LaTeX auxiliaries
+papers/**/build/
+papers/**/*.aux
+papers/**/*.bbl
+papers/**/*.blg
+papers/**/*.log
+papers/**/*.out
+papers/**/*.synctex.gz
+
+# ---- Private: never in the public repo ----
+# Local tooling and environments
+.venv/
+.pytest_cache/
+.claude/
+.qoder/
+.vscode/
+.idea/
+
+# Agent instructions, internal plans, notes and handoffs
+AGENTS.md
+CLAUDE.md
+NOTES.md
 md-docs-for-me/
-docs/phase2_project/*.aux
-docs/phase2_project/*.bbl
-docs/phase2_project/*.blg
-docs/phase2_project/*.fdb_latexmk
-docs/phase2_project/*.fls
-docs/phase2_project/*.log
-docs/phase2_project/*.out
-docs/phase2_project/*.synctex.gz
-docs/phase2_project/main.pdf
+HANDOFF*.md
+OUTLINE*.md
+*Plan*.md
+*Plan*.pdf
 docs/Physics_of_AI_Research_Project.pdf
+
+# Unsubmitted paper drafts and their tooling (double-blind venues; publish after acceptance)
+papers/
+paper_results_section.md
+scripts/make_arxiv_package.py
+tests/test_arxiv_package.py
+tests/test_paper_claims.py
+dist/
+
+# Credentials, in case they ever land here
+.env
+.env.*
+kaggle.json
+*.pem

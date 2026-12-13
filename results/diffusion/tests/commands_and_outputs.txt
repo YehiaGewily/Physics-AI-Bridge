@@ -1,0 +1,292 @@
+Batch 1 command/output index
+Main commands: .venv/Scripts/python.exe -m pip install pyyaml; .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider; experiments/step4_gate1_speciation.py --config configs/gate1.yaml --seed 0; same driver with --reassess.
+Tests-first expected failures: missing diffusion config/cloning modules, then missing gate driver, then missing approved-policy helper. The actual initial failure traces are in the chat tool outputs.
+The original collector log uses the pre-clarification both-reference policy. The reassessment log and gate1_report.json implement the user-approved Eq.10 policy.
+
+FILE: pytest_full.txt
+......................................................................   [100%]
+70 passed in 254.19s (0:04:14)
+
+FILE: pytest_fast_final.txt
+...............                                                          [100%]
+15 passed, 5 deselected in 4.09s
+
+FILE: pytest_collapse_final.txt
+.                                                                        [100%]
+1 passed, 5 deselected in 126.60s (0:02:06)
+
+FILE: pytest_final.txt
+........................................................................ [ 98%]
+.                                                                        [100%]
+73 passed in 320.59s (0:05:20)
+
+FILE: pytest_policy_final.txt
+................                                                         [100%]
+16 passed, 5 deselected in 5.05s
+
+FILE: pytest_final_with_policy.txt
+........................................................................ [ 97%]
+..                                                                       [100%]
+74 passed in 360.68s (0:06:00)
+
+FILE: gate1_console.txt
+Part A seed=0 rho=0: max errors sign=0.00710 latent=0.00711; 30.4s
+Part A seed=0 rho=0.5: max errors sign=0.01430 latent=0.01430; 28.2s
+Part A seed=0 rho=0.8: max errors sign=0.01037 latent=0.01009; 29.0s
+Part A seed=0 rho=0.9: max errors sign=0.00868 latent=0.00707; 30.4s
+Part A seed=0 rho=0.95: max errors sign=0.00769 latent=0.00401; 32.6s
+Part A seed=1 rho=0: max errors sign=0.00882 latent=0.00882; 32.3s
+Part A seed=1 rho=0.5: max errors sign=0.00854 latent=0.00851; 34.8s
+Part A seed=1 rho=0.8: max errors sign=0.00641 latent=0.00578; 31.2s
+Part A seed=1 rho=0.9: max errors sign=0.00816 latent=0.00554; 29.9s
+Part A seed=1 rho=0.95: max errors sign=0.00752 latent=0.00393; 30.3s
+Part A seed=2 rho=0: max errors sign=0.01141 latent=0.01139; 27.7s
+Part A seed=2 rho=0.5: max errors sign=0.01106 latent=0.01061; 28.8s
+Part A seed=2 rho=0.8: max errors sign=0.00826 latent=0.00794; 27.6s
+Part A seed=2 rho=0.9: max errors sign=0.00777 latent=0.00541; 30.8s
+Part A seed=2 rho=0.95: max errors sign=0.00907 latent=0.00428; 26.4s
+Part B seed=0 K=16: tC distance=1.5922 same_nn=1.6545; 87.1s
+Part B seed=0 K=64: tC distance=1.2853 same_nn=1.4050; 117.4s
+Part B seed=0 K=256: tC distance=1.1508 same_nn=1.2369; 257.1s
+Part B seed=0 K=1024: tC distance=1.0375 same_nn=1.1091; 858.9s
+Part B seed=1 K=16: tC distance=1.5922 same_nn=1.6494; 123.9s
+Part B seed=1 K=64: tC distance=1.2853 same_nn=1.3883; 141.9s
+Part B seed=1 K=256: tC distance=1.1508 same_nn=1.2185; 271.2s
+Part B seed=1 K=1024: tC distance=1.0375 same_nn=1.1013; 876.3s
+Part B seed=2 K=16: tC distance=1.5922 same_nn=1.6567; 139.4s
+Part B seed=2 K=64: tC distance=1.2853 same_nn=1.3865; 134.5s
+Part B seed=2 K=256: tC distance=1.1508 same_nn=1.2353; 273.6s
+Part B seed=2 K=1024: tC distance=1.0375 same_nn=1.1104; 876.8s
+PASS A_rho0_seed0_sign_curve
+PASS A_rho0_seed0_sign_crossing_0.75
+PASS A_rho0_seed0_sign_crossing_0.775
+PASS A_rho0_seed0_latent_curve
+PASS A_rho0_seed0_latent_crossing_0.75
+PASS A_rho0_seed0_latent_crossing_0.775
+PASS A_rho0.5_seed0_sign_curve
+PASS A_rho0.5_seed0_sign_crossing_0.75
+PASS A_rho0.5_seed0_sign_crossing_0.775
+PASS A_rho0.5_seed0_latent_curve
+PASS A_rho0.5_seed0_latent_crossing_0.75
+PASS A_rho0.5_seed0_latent_crossing_0.775
+PASS A_rho0.8_seed0_sign_curve
+PASS A_rho0.8_seed0_sign_crossing_0.75
+PASS A_rho0.8_seed0_sign_crossing_0.775
+PASS A_rho0.8_seed0_latent_curve
+PASS A_rho0.8_seed0_latent_crossing_0.75
+PASS A_rho0.8_seed0_latent_crossing_0.775
+PASS A_rho0.9_seed0_sign_curve
+PASS A_rho0.9_seed0_sign_crossing_0.75
+PASS A_rho0.9_seed0_sign_crossing_0.775
+PASS A_rho0.9_seed0_latent_curve
+PASS A_rho0.9_seed0_latent_crossing_0.75
+PASS A_rho0.9_seed0_latent_crossing_0.775
+PASS A_rho0.95_seed0_sign_curve
+PASS A_rho0.95_seed0_sign_crossing_0.75
+PASS A_rho0.95_seed0_sign_crossing_0.775
+PASS A_rho0.95_seed0_latent_curve
+PASS A_rho0.95_seed0_latent_crossing_0.75
+PASS A_rho0.95_seed0_latent_crossing_0.775
+PASS A_rho0_seed1_sign_curve
+PASS A_rho0_seed1_sign_crossing_0.75
+PASS A_rho0_seed1_sign_crossing_0.775
+PASS A_rho0_seed1_latent_curve
+PASS A_rho0_seed1_latent_crossing_0.75
+PASS A_rho0_seed1_latent_crossing_0.775
+PASS A_rho0.5_seed1_sign_curve
+PASS A_rho0.5_seed1_sign_crossing_0.75
+PASS A_rho0.5_seed1_sign_crossing_0.775
+PASS A_rho0.5_seed1_latent_curve
+PASS A_rho0.5_seed1_latent_crossing_0.75
+PASS A_rho0.5_seed1_latent_crossing_0.775
+PASS A_rho0.8_seed1_sign_curve
+PASS A_rho0.8_seed1_sign_crossing_0.75
+PASS A_rho0.8_seed1_sign_crossing_0.775
+PASS A_rho0.8_seed1_latent_curve
+PASS A_rho0.8_seed1_latent_crossing_0.75
+PASS A_rho0.8_seed1_latent_crossing_0.775
+PASS A_rho0.9_seed1_sign_curve
+PASS A_rho0.9_seed1_sign_crossing_0.75
+PASS A_rho0.9_seed1_sign_crossing_0.775
+PASS A_rho0.9_seed1_latent_curve
+PASS A_rho0.9_seed1_latent_crossing_0.75
+PASS A_rho0.9_seed1_latent_crossing_0.775
+PASS A_rho0.95_seed1_sign_curve
+PASS A_rho0.95_seed1_sign_crossing_0.75
+PASS A_rho0.95_seed1_sign_crossing_0.775
+PASS A_rho0.95_seed1_latent_curve
+PASS A_rho0.95_seed1_latent_crossing_0.75
+PASS A_rho0.95_seed1_latent_crossing_0.775
+PASS A_rho0_seed2_sign_curve
+PASS A_rho0_seed2_sign_crossing_0.75
+PASS A_rho0_seed2_sign_crossing_0.775
+PASS A_rho0_seed2_latent_curve
+PASS A_rho0_seed2_latent_crossing_0.75
+PASS A_rho0_seed2_latent_crossing_0.775
+PASS A_rho0.5_seed2_sign_curve
+PASS A_rho0.5_seed2_sign_crossing_0.75
+PASS A_rho0.5_seed2_sign_crossing_0.775
+PASS A_rho0.5_seed2_latent_curve
+PASS A_rho0.5_seed2_latent_crossing_0.75
+PASS A_rho0.5_seed2_latent_crossing_0.775
+PASS A_rho0.8_seed2_sign_curve
+PASS A_rho0.8_seed2_sign_crossing_0.75
+PASS A_rho0.8_seed2_sign_crossing_0.775
+PASS A_rho0.8_seed2_latent_curve
+PASS A_rho0.8_seed2_latent_crossing_0.75
+PASS A_rho0.8_seed2_latent_crossing_0.775
+PASS A_rho0.9_seed2_sign_curve
+PASS A_rho0.9_seed2_sign_crossing_0.75
+PASS A_rho0.9_seed2_sign_crossing_0.775
+PASS A_rho0.9_seed2_latent_curve
+PASS A_rho0.9_seed2_latent_crossing_0.75
+PASS A_rho0.9_seed2_latent_crossing_0.775
+PASS A_rho0.95_seed2_sign_curve
+PASS A_rho0.95_seed2_sign_crossing_0.75
+PASS A_rho0.95_seed2_sign_crossing_0.775
+PASS A_rho0.95_seed2_latent_curve
+PASS A_rho0.95_seed2_latent_crossing_0.75
+PASS A_rho0.95_seed2_latent_crossing_0.775
+PASS B_K16_seed0_endpoints
+PASS B_K64_seed0_endpoints
+PASS B_K256_seed0_endpoints
+PASS B_K1024_seed0_endpoints
+PASS B_K16_seed1_endpoints
+PASS B_K64_seed1_endpoints
+PASS B_K256_seed1_endpoints
+PASS B_K1024_seed1_endpoints
+PASS B_K16_seed2_endpoints
+PASS B_K64_seed2_endpoints
+PASS B_K256_seed2_endpoints
+PASS B_K1024_seed2_endpoints
+FAIL t_C_distance_vs_predicted_power
+PASS t_C_distance_vs_predicted_biroli_eq10
+FAIL t_C_same_nn_vs_predicted_power
+PASS t_C_same_nn_vs_predicted_biroli_eq10
+GATE 1 FAIL; stopped before training; results: E:\side projects\Physics-AI-Bridge\results\step4\gate1
+
+FILE: gate1_reassessment_console.txt
+PASS A_rho0_seed0_sign_curve
+PASS A_rho0_seed0_sign_crossing_0.75
+PASS A_rho0_seed0_sign_crossing_0.775
+PASS A_rho0_seed0_latent_curve
+PASS A_rho0_seed0_latent_crossing_0.75
+PASS A_rho0_seed0_latent_crossing_0.775
+PASS A_rho0.5_seed0_sign_curve
+PASS A_rho0.5_seed0_sign_crossing_0.75
+PASS A_rho0.5_seed0_sign_crossing_0.775
+PASS A_rho0.5_seed0_latent_curve
+PASS A_rho0.5_seed0_latent_crossing_0.75
+PASS A_rho0.5_seed0_latent_crossing_0.775
+PASS A_rho0.8_seed0_sign_curve
+PASS A_rho0.8_seed0_sign_crossing_0.75
+PASS A_rho0.8_seed0_sign_crossing_0.775
+PASS A_rho0.8_seed0_latent_curve
+PASS A_rho0.8_seed0_latent_crossing_0.75
+PASS A_rho0.8_seed0_latent_crossing_0.775
+PASS A_rho0.9_seed0_sign_curve
+PASS A_rho0.9_seed0_sign_crossing_0.75
+PASS A_rho0.9_seed0_sign_crossing_0.775
+PASS A_rho0.9_seed0_latent_curve
+PASS A_rho0.9_seed0_latent_crossing_0.75
+PASS A_rho0.9_seed0_latent_crossing_0.775
+PASS A_rho0.95_seed0_sign_curve
+PASS A_rho0.95_seed0_sign_crossing_0.75
+PASS A_rho0.95_seed0_sign_crossing_0.775
+PASS A_rho0.95_seed0_latent_curve
+PASS A_rho0.95_seed0_latent_crossing_0.75
+PASS A_rho0.95_seed0_latent_crossing_0.775
+PASS A_rho0_seed1_sign_curve
+PASS A_rho0_seed1_sign_crossing_0.75
+PASS A_rho0_seed1_sign_crossing_0.775
+PASS A_rho0_seed1_latent_curve
+PASS A_rho0_seed1_latent_crossing_0.75
+PASS A_rho0_seed1_latent_crossing_0.775
+PASS A_rho0.5_seed1_sign_curve
+PASS A_rho0.5_seed1_sign_crossing_0.75
+PASS A_rho0.5_seed1_sign_crossing_0.775
+PASS A_rho0.5_seed1_latent_curve
+PASS A_rho0.5_seed1_latent_crossing_0.75
+PASS A_rho0.5_seed1_latent_crossing_0.775
+PASS A_rho0.8_seed1_sign_curve
+PASS A_rho0.8_seed1_sign_crossing_0.75
+PASS A_rho0.8_seed1_sign_crossing_0.775
+PASS A_rho0.8_seed1_latent_curve
+PASS A_rho0.8_seed1_latent_crossing_0.75
+PASS A_rho0.8_seed1_latent_crossing_0.775
+PASS A_rho0.9_seed1_sign_curve
+PASS A_rho0.9_seed1_sign_crossing_0.75
+PASS A_rho0.9_seed1_sign_crossing_0.775
+PASS A_rho0.9_seed1_latent_curve
+PASS A_rho0.9_seed1_latent_crossing_0.75
+PASS A_rho0.9_seed1_latent_crossing_0.775
+PASS A_rho0.95_seed1_sign_curve
+PASS A_rho0.95_seed1_sign_crossing_0.75
+PASS A_rho0.95_seed1_sign_crossing_0.775
+PASS A_rho0.95_seed1_latent_curve
+PASS A_rho0.95_seed1_latent_crossing_0.75
+PASS A_rho0.95_seed1_latent_crossing_0.775
+PASS A_rho0_seed2_sign_curve
+PASS A_rho0_seed2_sign_crossing_0.75
+PASS A_rho0_seed2_sign_crossing_0.775
+PASS A_rho0_seed2_latent_curve
+PASS A_rho0_seed2_latent_crossing_0.75
+PASS A_rho0_seed2_latent_crossing_0.775
+PASS A_rho0.5_seed2_sign_curve
+PASS A_rho0.5_seed2_sign_crossing_0.75
+PASS A_rho0.5_seed2_sign_crossing_0.775
+PASS A_rho0.5_seed2_latent_curve
+PASS A_rho0.5_seed2_latent_crossing_0.75
+PASS A_rho0.5_seed2_latent_crossing_0.775
+PASS A_rho0.8_seed2_sign_curve
+PASS A_rho0.8_seed2_sign_crossing_0.75
+PASS A_rho0.8_seed2_sign_crossing_0.775
+PASS A_rho0.8_seed2_latent_curve
+PASS A_rho0.8_seed2_latent_crossing_0.75
+PASS A_rho0.8_seed2_latent_crossing_0.775
+PASS A_rho0.9_seed2_sign_curve
+PASS A_rho0.9_seed2_sign_crossing_0.75
+PASS A_rho0.9_seed2_sign_crossing_0.775
+PASS A_rho0.9_seed2_latent_curve
+PASS A_rho0.9_seed2_latent_crossing_0.75
+PASS A_rho0.9_seed2_latent_crossing_0.775
+PASS A_rho0.95_seed2_sign_curve
+PASS A_rho0.95_seed2_sign_crossing_0.75
+PASS A_rho0.95_seed2_sign_crossing_0.775
+PASS A_rho0.95_seed2_latent_curve
+PASS A_rho0.95_seed2_latent_crossing_0.75
+PASS A_rho0.95_seed2_latent_crossing_0.775
+PASS B_K16_seed0_endpoints
+PASS B_K64_seed0_endpoints
+PASS B_K256_seed0_endpoints
+PASS B_K1024_seed0_endpoints
+PASS B_K16_seed1_endpoints
+PASS B_K64_seed1_endpoints
+PASS B_K256_seed1_endpoints
+PASS B_K1024_seed1_endpoints
+PASS B_K16_seed2_endpoints
+PASS B_K64_seed2_endpoints
+PASS B_K256_seed2_endpoints
+PASS B_K1024_seed2_endpoints
+DIAGNOSTIC FAIL t_C_distance_vs_predicted_power
+PASS t_C_distance_vs_predicted_biroli_eq10
+DIAGNOSTIC FAIL t_C_same_nn_vs_predicted_power
+PASS t_C_same_nn_vs_predicted_biroli_eq10
+GATE 1 PASS; stopped before training; results: E:\side projects\Physics-AI-Bridge\results\step4\gate1
+
+FILE: source_audit.txt
+seed=0
+Original simulation source archive: 10 hashes verified
+Current numerical modules: 7 hashes unchanged from the active collector
+Driver/test revisions implement the separately approved reporting policy.
+
+FILE: artifact_validation.txt
+seed=0
+PASS required gate checks: 104
+PASS Part A: 15 raw runs, 60 crossing records, 3 explicitly absent latent crossings
+PASS Part B: 12 raw runs; all endpoints memorize; all four fits independently recomputed
+PASS seed metadata in all CSV/JSON files and all 27 raw parquet files
+PASS archived simulation source, evaluator source and figure producer hashes
+PASS all 3 PNG files verified and visually inspected
+PASS final full suite: 74 tests
+

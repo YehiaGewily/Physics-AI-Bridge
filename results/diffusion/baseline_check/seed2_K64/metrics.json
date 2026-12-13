@@ -1,0 +1,64 @@
+{
+  "seed": 2,
+  "K": 64,
+  "config_hash": "0a59400aa964ae1e9fd0b38f79feb62df9b7b9c47c2ccdee8467d1ca6f02f5e0",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.14248096414672,
+  "n_gen": 2000,
+  "eps": 0.2554094671249671,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 1980,
+  "pham_full_memorized_fraction": 0.99,
+  "pham_full_spurious_count": 2,
+  "pham_full_spurious_fraction": 0.001,
+  "pham_full_generalized_count": 18,
+  "pham_full_generalized_fraction": 0.009,
+  "pham_prop4k_n": 256,
+  "pham_prop4k_memorized_count": 251,
+  "pham_prop4k_memorized_fraction": 0.98046875,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 5,
+  "pham_prop4k_generalized_fraction": 0.01953125,
+  "t_S_sign": 0.7970281937260648,
+  "t_S_latent": 0.7970277923026596,
+  "t_half_sign": 0.8309980410444322,
+  "t_half_latent": 0.8309981364321853,
+  "t_S_exact_sign": 0.8296582082004494,
+  "t_S_exact_latent": 0.829656346280658,
+  "t_S_covariance": 0.7790723090232751,
+  "t_C_distance": 0.2831391995799379,
+  "t_C_same_nn": 0.3342271045857982,
+  "provisional_memorized_count": 1988,
+  "provisional_memorized_fraction": 0.994,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 12,
+  "provisional_generalized_fraction": 0.006,
+  "t_S_sign_bootstrap": {
+    "seed": 2,
+    "estimate": 0.7970281937260648,
+    "ci95": [
+      0.6194410750767814,
+      1.0079287049942642
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": 0.2831391995799379,
+    "0.5": 0.2831391995799379,
+    "1.0": 0.2831391995799379
+  },
+  "per_regime": {
+    "memorized": {
+      "n_base": 197,
+      "t_S_sign": 0.7957744663019001,
+      "t_C_distance": 0.34355794789987454
+    }
+  },
+  "training_seconds": 95.33190249999461,
+  "optimizer_steps": 20000
+}

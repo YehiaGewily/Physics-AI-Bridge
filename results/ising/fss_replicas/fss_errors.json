@@ -1,0 +1,168 @@
+{
+  "source": "results/phase1/fss_replicas.pkl",
+  "run_seed": 42,
+  "worker_seeds": {
+    "L16_rep0": 2684470948,
+    "L16_rep1": 4091952314,
+    "L16_rep2": 233227757,
+    "L16_rep3": 3276785861,
+    "L16_rep4": 3644269654,
+    "L16_rep5": 1206282609,
+    "L16_rep6": 3543069911,
+    "L16_rep7": 3479688010,
+    "L32_rep0": 877132087,
+    "L32_rep1": 1244265337,
+    "L32_rep2": 2740186692,
+    "L32_rep3": 3884972972,
+    "L32_rep4": 829139639,
+    "L32_rep5": 2545567356,
+    "L32_rep6": 2718398101,
+    "L32_rep7": 176092387,
+    "L48_rep0": 3528048386,
+    "L48_rep1": 569531098,
+    "L48_rep2": 1337295874,
+    "L48_rep3": 612016888,
+    "L48_rep4": 232150720,
+    "L48_rep5": 2324106676,
+    "L48_rep6": 1658700540,
+    "L48_rep7": 609942288,
+    "L64_rep0": 3405943863,
+    "L64_rep1": 2257503667,
+    "L64_rep2": 4018327298,
+    "L64_rep3": 2224437599,
+    "L64_rep4": 168388230,
+    "L64_rep5": 911875363,
+    "L64_rep6": 3699796293,
+    "L64_rep7": 3195154224,
+    "L96_rep0": 3621210587,
+    "L96_rep1": 1945778437,
+    "L96_rep2": 2384190687,
+    "L96_rep3": 3249086786,
+    "L96_rep4": 439485575,
+    "L96_rep5": 2217192537,
+    "L96_rep6": 3412522237,
+    "L96_rep7": 555567425
+  },
+  "bootstrap_seed": 0,
+  "n_boot": 1000,
+  "L": [
+    16,
+    32,
+    48,
+    64,
+    96
+  ],
+  "n_rep": 8,
+  "T_grid": [
+    2.15,
+    2.4,
+    26
+  ],
+  "sweeps_equil": 2000,
+  "sweeps_meas": 10000,
+  "method": "per-replica chi peak by parabolic fit (+/-3 grid points around the discrete max); gamma/nu = WLS slope of mean ln chi_max vs ln L (weights 1/SEM^2); Tc = WLS intercept of mean T_peak vs 1/L (nu = 1 fixed); errors = std of 1000 bootstrap resamples of replicas within each L",
+  "exact": {
+    "gamma_over_nu": 1.75,
+    "Tc_onsager": 2.269185314213022
+  },
+  "fits": {
+    "all_L": {
+      "L": [
+        16,
+        32,
+        48,
+        64,
+        96
+      ],
+      "gamma_over_nu": 1.7404300425296275,
+      "gamma_over_nu_err": 0.011099919370386298,
+      "gamma_over_nu_ci95": [
+        1.7183865114871522,
+        1.7609529564651643
+      ],
+      "gamma_over_nu_minus_exact_in_sigma": -0.86216459336672,
+      "gamma_over_nu_exact_within_2sigma": true,
+      "Tc": 2.2710216813872806,
+      "Tc_err": 0.002694261696094675,
+      "Tc_ci95": [
+        2.2669756405086754,
+        2.277626347418329
+      ],
+      "Tc_rel_error_vs_onsager": 0.000809262761730579,
+      "Tc_minus_onsager_in_sigma": 0.6815845605942108,
+      "Tc_onsager_within_2sigma": true
+    },
+    "exclude_L16": {
+      "L": [
+        32,
+        48,
+        64,
+        96
+      ],
+      "gamma_over_nu": 1.715304297795124,
+      "gamma_over_nu_err": 0.027961218022852816,
+      "gamma_over_nu_ci95": [
+        1.669948440896199,
+        1.7771252394484855
+      ],
+      "gamma_over_nu_minus_exact_in_sigma": -1.2408508877016375,
+      "gamma_over_nu_exact_within_2sigma": true,
+      "Tc": 2.265863421626258,
+      "Tc_err": 0.0046550664116027304,
+      "Tc_ci95": [
+        2.2572386210026543,
+        2.2757199595094537
+      ],
+      "Tc_rel_error_vs_onsager": -0.0014639141924449894,
+      "Tc_minus_onsager_in_sigma": -0.7136079903144635,
+      "Tc_onsager_within_2sigma": true
+    }
+  },
+  "per_L": [
+    {
+      "L": 16,
+      "n_rep": 8,
+      "chi_max_mean": 6.23936212456065,
+      "chi_max_sem": 0.05187405823925845,
+      "T_peak_mean": 2.3824376800515674,
+      "T_peak_sem": 0.002609072348356221,
+      "replicas_with_peak_at_grid_edge": 0
+    },
+    {
+      "L": 32,
+      "n_rep": 8,
+      "chi_max_mean": 21.11850393200129,
+      "chi_max_sem": 0.27999053689715553,
+      "T_peak_mean": 2.3312063142194153,
+      "T_peak_sem": 0.0036937913704934012,
+      "replicas_with_peak_at_grid_edge": 0
+    },
+    {
+      "L": 48,
+      "n_rep": 8,
+      "chi_max_mean": 42.89583519434615,
+      "chi_max_sem": 1.0971042770854469,
+      "T_peak_mean": 2.3092180287241852,
+      "T_peak_sem": 0.0031565136284592006,
+      "replicas_with_peak_at_grid_edge": 0
+    },
+    {
+      "L": 64,
+      "n_rep": 8,
+      "chi_max_mean": 69.05398228067133,
+      "chi_max_sem": 1.0987534328093471,
+      "T_peak_mean": 2.2983146276469313,
+      "T_peak_sem": 0.0032886411400375633,
+      "replicas_with_peak_at_grid_edge": 0
+    },
+    {
+      "L": 96,
+      "n_rep": 8,
+      "chi_max_mean": 142.23977688101422,
+      "chi_max_sem": 6.689561671877368,
+      "T_peak_mean": 2.287787164503489,
+      "T_peak_sem": 0.003335869505645523,
+      "replicas_with_peak_at_grid_edge": 0
+    }
+  ]
+}

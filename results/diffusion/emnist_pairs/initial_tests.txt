@@ -1,0 +1,5 @@
+....CLASSIFIER O_V held-out accuracy=0.99625 (PASS)
+CLASSIFIER T_X held-out accuracy=0.99000 (PASS)
+CLASSIFIER E_R held-out accuracy=0.99750 (PASS)
+.
+5 passed, 1 deselected in 34.14s

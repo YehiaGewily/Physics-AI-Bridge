@@ -1,0 +1,46 @@
+{
+  "seed": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "d_shared_values": [
+    0,
+    5,
+    10
+  ],
+  "K": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "d": 50,
+  "d_sub": 10,
+  "R_sep": 2.1213203435596424,
+  "sigma_par": 0.5,
+  "sigma_perp": 0.05,
+  "steps": 20000,
+  "batch_size": 256,
+  "width": 512,
+  "blocks": 3,
+  "time_dim": 64,
+  "lr": 0.0003,
+  "min_lr": 1e-05,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "ema_decay": 0.999,
+  "t_min": 0.001,
+  "T": 10.0,
+  "grid_N": 1000,
+  "n_gen": 2000,
+  "tau_M_rms": 0.1,
+  "tau_dup_rms": 0.1,
+  "density_reference_n": 10000,
+  "device": "cuda",
+  "output": "results/step4/diagnostics/shared_subspace_control/grid"
+}

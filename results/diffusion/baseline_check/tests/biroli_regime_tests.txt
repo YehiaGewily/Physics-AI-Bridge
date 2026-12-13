@@ -1,0 +1,36 @@
+.....TRAIN seed=3 K=4 step=1/20 DSM=0.626306 elapsed=0.0s
+TRAIN seed=3 K=4 step=20/20 DSM=1.228720 elapsed=0.1s
+TRAIN seed=3 K=4 step=1/20 DSM=0.626306 elapsed=0.0s
+TRAIN seed=3 K=4 step=20/20 DSM=1.228720 elapsed=0.1s
+.TRAIN seed=0 K=2 step=1/20000 DSM=0.997854 elapsed=0.3s
+TRAIN seed=0 K=2 step=5000/20000 DSM=0.002626 elapsed=30.7s
+TRAIN seed=0 K=2 step=10000/20000 DSM=0.002266 elapsed=62.1s
+TRAIN seed=0 K=2 step=15000/20000 DSM=0.003252 elapsed=93.2s
+TRAIN seed=0 K=2 step=20000/20000 DSM=0.001715 elapsed=116.0s
+seed=0 case=empirical_K2 K=2 t=0.05 relative_L2=0.01235742 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=empirical_K2 K=2 t=0.1 relative_L2=0.01336203 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=empirical_K2 K=2 t=0.5 relative_L2=0.03026213 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=empirical_K2 K=2 t=1 relative_L2=0.01872622 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=empirical_K2 K=2 t=3 relative_L2=0.01542689 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+.TRAIN seed=0 K=200000 step=1/20000 DSM=0.997253 elapsed=0.0s
+TRAIN seed=0 K=200000 step=5000/20000 DSM=0.478195 elapsed=24.1s
+TRAIN seed=0 K=200000 step=10000/20000 DSM=0.486863 elapsed=47.2s
+TRAIN seed=0 K=200000 step=15000/20000 DSM=0.468410 elapsed=70.0s
+TRAIN seed=0 K=200000 step=20000/20000 DSM=0.439932 elapsed=94.0s
+seed=0 case=population_pool K=200000 t=0.05 relative_L2=0.02366291 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=population_pool K=200000 t=0.1 relative_L2=0.02505515 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=population_pool K=200000 t=0.5 relative_L2=0.02509576 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=population_pool K=200000 t=1 relative_L2=0.02455444 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=population_pool K=200000 t=3 relative_L2=0.02378342 empirical_vs_population=nan criterion=relative_l2 <= 0.10 pass=True
+.TRAIN seed=0 K=5000 step=1/20000 DSM=0.997451 elapsed=0.0s
+TRAIN seed=0 K=5000 step=5000/20000 DSM=0.467622 elapsed=22.1s
+TRAIN seed=0 K=5000 step=10000/20000 DSM=0.439636 elapsed=44.8s
+TRAIN seed=0 K=5000 step=15000/20000 DSM=0.386952 elapsed=67.9s
+TRAIN seed=0 K=5000 step=20000/20000 DSM=0.353720 elapsed=91.0s
+seed=0 case=finite_K5000_biroli_regime K=5000 t=0.05 relative_L2=0.86697435 empirical_vs_population=2.35645485 criterion=mlp_pop < empirical_pop pass=True
+seed=0 case=finite_K5000_biroli_regime K=5000 t=0.1 relative_L2=0.39969060 empirical_vs_population=1.10517669 criterion=mlp_pop < empirical_pop pass=True
+seed=0 case=finite_K5000_biroli_regime K=5000 t=0.5 relative_L2=0.07377369 empirical_vs_population=0.08511054 criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=finite_K5000_biroli_regime K=5000 t=1 relative_L2=0.05500233 empirical_vs_population=0.00879044 criterion=relative_l2 <= 0.10 pass=True
+seed=0 case=finite_K5000_biroli_regime K=5000 t=3 relative_L2=0.05284362 empirical_vs_population=0.00032326 criterion=relative_l2 <= 0.10 pass=True
+..........
+18 passed in 307.42s (0:05:07)

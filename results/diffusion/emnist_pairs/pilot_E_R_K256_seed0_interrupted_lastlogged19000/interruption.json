@@ -1,0 +1,7 @@
+{
+  "seed": 0,
+  "last_logged_step": 19000,
+  "last_logged_elapsed_seconds": 1321.3172183999995,
+  "completed_checkpoint_saved": false,
+  "reason": "User interrupted the prior turn; process is no longer running."
+}

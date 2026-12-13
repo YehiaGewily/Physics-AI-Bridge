@@ -1,0 +1,66 @@
+{
+  "seed": 0,
+  "K": 16,
+  "config_hash": "8924288c5a9932be2f697f0af9ad85355a8e783c604f53c244799d498abdd1a4",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.0126573869717,
+  "n_gen": 2000,
+  "eps": 0.25252894099304934,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 2000,
+  "pham_full_memorized_fraction": 1.0,
+  "pham_full_spurious_count": 0,
+  "pham_full_spurious_fraction": 0.0,
+  "pham_full_generalized_count": 0,
+  "pham_full_generalized_fraction": 0.0,
+  "pham_prop4k_n": 64,
+  "pham_prop4k_memorized_count": 64,
+  "pham_prop4k_memorized_fraction": 1.0,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 0,
+  "pham_prop4k_generalized_fraction": 0.0,
+  "t_S_sign": 0.6121489978665284,
+  "t_S_latent": 0.4069122221887832,
+  "t_half_sign": 0.7079457843841379,
+  "t_half_latent": 0.4693572343073755,
+  "t_S_exact_sign": 0.1390865874110896,
+  "t_S_exact_latent": 0.09139811051667576,
+  "t_S_covariance": -0.17833747196936622,
+  "t_C_distance": 0.6194410750767814,
+  "t_C_same_nn": 0.6102390566446632,
+  "provisional_memorized_count": 2000,
+  "provisional_memorized_fraction": 1.0,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 0,
+  "provisional_generalized_fraction": 0.0,
+  "t_S_sign_bootstrap": {
+    "seed": 0,
+    "estimate": 0.6121489978665284,
+    "ci95": [
+      0.5715624244279984,
+      0.7613798507288263
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": 0.6194410750767814,
+    "0.5": 0.6194410750767814,
+    "1.0": 0.6194410750767814
+  },
+  "per_regime": {
+    "memorized": {
+      "n_base": 200,
+      "t_S_sign": 0.6121489978665284,
+      "t_C_distance": 0.6194410750767814
+    }
+  },
+  "rho": 0.9,
+  "training_seconds": 126.94046530000196,
+  "optimizer_steps": 20000,
+  "evaluation_seconds": 42.33960360000492
+}

@@ -1,0 +1,28 @@
+{
+  "seed": 0,
+  "branch": "step3/rbm-report",
+  "pages": 7,
+  "latex_package_warnings": [],
+  "overfull_boxes": 0,
+  "underfull_hboxes": 8,
+  "underfull_vboxes": 0,
+  "bibliography_warnings": 0,
+  "verify_markers": 0,
+  "reproduction_commands_extract_exactly": true,
+  "numerical_sources": "results/rbm/report_build/report_provenance.json",
+  "pre_authoring_tests": "results/rbm/report_build/pytest_rbm.txt",
+  "scholar_check": "Attempted; inaccessible. Primary papers and publisher records checked.",
+  "bibliography_verification": "results/rbm/report_build/bibliography_verification.txt",
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "first_six_final_renders_equal_inspected_renders": true,
+  "pdf_sha256": "1b24ea1bf6a92589df59265e79744281f7e9f3e00854189fab80d0080bd75935",
+  "final_bibliography_column_visually_checked": true
+}

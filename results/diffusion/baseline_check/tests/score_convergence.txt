@@ -1,0 +1,73 @@
+TRAIN seed=0 K=2 step=1/20000 DSM=0.997854 elapsed=0.5s
+TRAIN seed=0 K=2 step=5000/20000 DSM=0.002626 elapsed=27.8s
+TRAIN seed=0 K=2 step=10000/20000 DSM=0.002266 elapsed=52.5s
+TRAIN seed=0 K=2 step=15000/20000 DSM=0.003252 elapsed=77.4s
+TRAIN seed=0 K=2 step=20000/20000 DSM=0.001715 elapsed=103.0s
+seed=0 K=2 t=0.05 relative_L2=0.01235742 limit=0.1
+seed=0 K=2 t=0.1 relative_L2=0.01336203 limit=0.1
+seed=0 K=2 t=0.5 relative_L2=0.03026213 limit=0.1
+seed=0 K=2 t=1 relative_L2=0.01872622 limit=0.1
+seed=0 K=2 t=3 relative_L2=0.01542689 limit=0.1
+.TRAIN seed=0 K=5000 step=1/20000 DSM=0.997451 elapsed=0.0s
+TRAIN seed=0 K=5000 step=5000/20000 DSM=0.467622 elapsed=26.9s
+TRAIN seed=0 K=5000 step=10000/20000 DSM=0.439636 elapsed=51.4s
+TRAIN seed=0 K=5000 step=15000/20000 DSM=0.386952 elapsed=76.1s
+TRAIN seed=0 K=5000 step=20000/20000 DSM=0.353720 elapsed=101.4s
+seed=0 K=5000 t=0.05 relative_L2=0.86697435 limit=0.1
+seed=0 K=5000 t=0.1 relative_L2=0.39969060 limit=0.1
+seed=0 K=5000 t=0.5 relative_L2=0.07377369 limit=0.1
+seed=0 K=5000 t=1 relative_L2=0.05500233 limit=0.1
+seed=0 K=5000 t=3 relative_L2=0.05284362 limit=0.1
+F
+================================== FAILURES ===================================
+______ test_score_convergence_against_exact_reference[population_K5000] _______
+
+K = 5000
+
+    @pytest.mark.slow
+    @pytest.mark.parametrize("K", [2, 5000], ids=["empirical_K2", "population_K5000"])
+    def test_score_convergence_against_exact_reference(K):
+        """<=10% relative L2 at EACH t=.05,.1,.5,1,3; fixed before any training.
+    
+        K=2 uses the noised empirical law for both probes and the target score.
+        K=5000 uses independent population probes and the exact population score.
+        Both use d=50,R=3,sigma=.5,rho=0 and the prescribed 20,000 optimizer steps.
+        """
+        means, _, _, sample = gaussian_mixture(50, 0., 3., .5, seed=0)
+        training, _ = sample(K)
+        points = torch.tensor(training, dtype=torch.float32)
+        config = TrainConfig(seed=0, device="cuda", batch_size=256)
+        destination = ROOT/"results"/"step4"/"gate2"/"exact_tests"/f"K{K}_seed0"
+        trained = train_score_model(points, config, destination, resume=True)
+        model = trained["ema"].model.eval()
+        device = next(model.parameters()).device
+        target = EmpiricalScore(points.to(device)) if K == 2 else MixtureScore(torch.tensor(means, device=device, dtype=torch.float32), .5)
+        gen = torch.Generator(device=device).manual_seed(101)
+        if K == 2:
+            clean = points.to(device)[torch.randint(K, (4096,), device=device, generator=gen)]
+        else:
+            probes, _ = sample(4096)
+            clean = torch.tensor(probes, device=device, dtype=torch.float32)
+        errors = []
+        with torch.no_grad():
+            for time in (.05, .1, .5, 1., 3.):
+                noise = torch.randn(clean.shape, device=device, generator=gen)
+                x = np.exp(-time)*clean+np.sqrt(-np.expm1(-2*time))*noise
+                expected = target(x, time)
+                prediction = model(x, time)
+                error = float(torch.linalg.vector_norm(prediction-expected)/torch.linalg.vector_norm(expected))
+                errors.append({"seed": 0, "K": K, "t": time, "relative_l2": error, "limit": .1})
+                print(f"seed=0 K={K} t={time:g} relative_L2={error:.8f} limit=0.1", flush=True)
+        import pandas as pd
+        destination.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(errors).to_csv(destination/"score_convergence.csv", index=False)
+>       assert all(row["relative_l2"] <= .1 for row in errors), errors
+E       AssertionError: [{'seed': 0, 'K': 5000, 't': 0.05, 'relative_l2': 0.8669743537902832, ...}, {'seed': 0, 'K': 5000, 't': 0.1, 'relative... 'relative_l2': 0.055002328008413315, ...}, {'seed': 0, 'K': 5000, 't': 3.0, 'relative_l2': 0.052843619138002396, ...}]
+E       assert False
+E        +  where False = all(<generator object test_score_convergence_against_exact_reference.<locals>.<genexpr> at 0x00000226EC6CC7B0>)
+
+tests\test_score_mlp.py:136: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_score_mlp.py::test_score_convergence_against_exact_reference[population_K5000]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 passed, 6 deselected in 209.12s (0:03:29)

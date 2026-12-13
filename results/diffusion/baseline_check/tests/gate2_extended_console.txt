@@ -1,0 +1,95 @@
+RESUME EVAL seed0_K2; training-data SHA256 verified
+EVAL seed=0 K=2 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed0_K4; training-data SHA256 verified
+EVAL seed=0 K=4 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed0_K8; training-data SHA256 verified
+EVAL seed=0 K=8 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed0_K16; training-data SHA256 verified
+EVAL seed=0 K=16 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed0_K32; training-data SHA256 verified
+EVAL seed=0 K=32 primary M/S/G=1.000/0.000/0.001
+RESUME EVAL seed0_K64; training-data SHA256 verified
+EVAL seed=0 K=64 primary M/S/G=0.986/0.002/0.013
+RESUME EVAL seed0_K128; training-data SHA256 verified
+EVAL seed=0 K=128 primary M/S/G=0.863/0.010/0.128
+RESUME EVAL seed0_K256; training-data SHA256 verified
+EVAL seed=0 K=256 primary M/S/G=0.642/0.011/0.346
+RESUME EVAL seed0_K512; training-data SHA256 verified
+EVAL seed=0 K=512 primary M/S/G=0.561/0.049/0.390
+TRAIN seed=0 K=1024 step=1/20000 DSM=0.998211 elapsed=0.3s
+TRAIN seed=0 K=1024 step=5000/20000 DSM=0.192807 elapsed=32.2s
+TRAIN seed=0 K=1024 step=10000/20000 DSM=0.137328 elapsed=65.8s
+TRAIN seed=0 K=1024 step=15000/20000 DSM=0.097858 elapsed=102.8s
+TRAIN seed=0 K=1024 step=20000/20000 DSM=0.093242 elapsed=138.1s
+EVAL seed=0 K=1024 primary M/S/G=0.186/0.045/0.768
+TRAIN seed=0 K=2048 step=1/20000 DSM=0.998825 elapsed=0.0s
+TRAIN seed=0 K=2048 step=5000/20000 DSM=0.322905 elapsed=34.1s
+TRAIN seed=0 K=2048 step=10000/20000 DSM=0.235074 elapsed=68.7s
+TRAIN seed=0 K=2048 step=15000/20000 DSM=0.184297 elapsed=105.6s
+TRAIN seed=0 K=2048 step=20000/20000 DSM=0.166355 elapsed=144.6s
+EVAL seed=0 K=2048 primary M/S/G=0.000/0.000/1.000
+RESUME EVAL seed1_K2; training-data SHA256 verified
+EVAL seed=1 K=2 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed1_K4; training-data SHA256 verified
+EVAL seed=1 K=4 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed1_K8; training-data SHA256 verified
+EVAL seed=1 K=8 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed1_K16; training-data SHA256 verified
+EVAL seed=1 K=16 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed1_K32; training-data SHA256 verified
+EVAL seed=1 K=32 primary M/S/G=0.999/0.000/0.001
+RESUME EVAL seed1_K64; training-data SHA256 verified
+EVAL seed=1 K=64 primary M/S/G=0.991/0.002/0.007
+RESUME EVAL seed1_K128; training-data SHA256 verified
+EVAL seed=1 K=128 primary M/S/G=0.890/0.005/0.104
+RESUME EVAL seed1_K256; training-data SHA256 verified
+EVAL seed=1 K=256 primary M/S/G=0.709/0.029/0.263
+RESUME EVAL seed1_K512; training-data SHA256 verified
+EVAL seed=1 K=512 primary M/S/G=0.505/0.041/0.454
+TRAIN seed=1 K=1024 step=1/20000 DSM=1.017421 elapsed=0.0s
+TRAIN seed=1 K=1024 step=5000/20000 DSM=0.199525 elapsed=32.2s
+TRAIN seed=1 K=1024 step=10000/20000 DSM=0.134216 elapsed=62.3s
+TRAIN seed=1 K=1024 step=15000/20000 DSM=0.107334 elapsed=94.2s
+TRAIN seed=1 K=1024 step=20000/20000 DSM=0.104167 elapsed=130.7s
+EVAL seed=1 K=1024 primary M/S/G=0.194/0.049/0.757
+TRAIN seed=1 K=2048 step=1/20000 DSM=1.016367 elapsed=0.0s
+TRAIN seed=1 K=2048 step=5000/20000 DSM=0.351566 elapsed=41.4s
+TRAIN seed=1 K=2048 step=10000/20000 DSM=0.235425 elapsed=75.3s
+TRAIN seed=1 K=2048 step=15000/20000 DSM=0.190335 elapsed=112.5s
+TRAIN seed=1 K=2048 step=20000/20000 DSM=0.184542 elapsed=148.2s
+EVAL seed=1 K=2048 primary M/S/G=0.001/0.000/0.999
+RESUME EVAL seed2_K2; training-data SHA256 verified
+EVAL seed=2 K=2 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed2_K4; training-data SHA256 verified
+EVAL seed=2 K=4 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed2_K8; training-data SHA256 verified
+EVAL seed=2 K=8 primary M/S/G=1.000/0.000/0.000
+RESUME EVAL seed2_K16; training-data SHA256 verified
+EVAL seed=2 K=16 primary M/S/G=0.999/0.000/0.001
+RESUME EVAL seed2_K32; training-data SHA256 verified
+EVAL seed=2 K=32 primary M/S/G=0.999/0.000/0.001
+RESUME EVAL seed2_K64; training-data SHA256 verified
+EVAL seed=2 K=64 primary M/S/G=0.990/0.001/0.009
+RESUME EVAL seed2_K128; training-data SHA256 verified
+EVAL seed=2 K=128 primary M/S/G=0.921/0.011/0.068
+RESUME EVAL seed2_K256; training-data SHA256 verified
+EVAL seed=2 K=256 primary M/S/G=0.719/0.021/0.261
+RESUME EVAL seed2_K512; training-data SHA256 verified
+EVAL seed=2 K=512 primary M/S/G=0.548/0.031/0.420
+TRAIN seed=2 K=1024 step=1/20000 DSM=1.006423 elapsed=0.0s
+TRAIN seed=2 K=1024 step=5000/20000 DSM=0.203666 elapsed=38.4s
+TRAIN seed=2 K=1024 step=10000/20000 DSM=0.128212 elapsed=75.2s
+TRAIN seed=2 K=1024 step=15000/20000 DSM=0.109027 elapsed=109.3s
+TRAIN seed=2 K=1024 step=20000/20000 DSM=0.094668 elapsed=147.2s
+EVAL seed=2 K=1024 primary M/S/G=0.195/0.072/0.733
+TRAIN seed=2 K=2048 step=1/20000 DSM=1.008019 elapsed=0.0s
+TRAIN seed=2 K=2048 step=5000/20000 DSM=0.359169 elapsed=35.6s
+TRAIN seed=2 K=2048 step=10000/20000 DSM=0.227662 elapsed=64.5s
+TRAIN seed=2 K=2048 step=15000/20000 DSM=0.192109 elapsed=100.5s
+TRAIN seed=2 K=2048 step=20000/20000 DSM=0.177272 elapsed=133.5s
+EVAL seed=2 K=2048 primary M/S/G=0.003/0.000/0.998
+PASS memorization_at_K2: {'name': 'memorization_at_K2', 'seed': 0, 'memorized_fraction': 1.0, 'minimum': 0.85, 'pass': True}
+PASS generalization_at_K2048: {'name': 'generalization_at_K2048', 'seed': 0, 'K': 2048, 'generalized_fraction': 0.9988333333333334, 'memorized_fraction': 0.0011666666666666668, 'minimum_generalized': 0.75, 'maximum_memorized': 0.15, 'pass': True}
+PASS interior_transition_and_CI: {'name': 'interior_transition_and_CI', 'seed': 0, 'estimate': 552.8062477003863, 'ci_width_decades': 0.0437177868322258, 'minimum_K': 4, 'maximum_K': 1024, 'maximum_ci_width_decades': 1.5, 'pass': True}
+PASS trained_speciation_at_K2048: {'name': 'trained_speciation_at_K2048', 'seed': 0, 'K': 2048, 'measured': 0.7893665333664514, 'exact': 0.8296582082004492, 'absolute_error': 0.04029167483399787, 'limit': 0.25, 'pass': True}
+GATE 2 PASS; stop after Prompt 4.6

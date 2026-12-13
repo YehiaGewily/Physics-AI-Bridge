@@ -1,295 +1,239 @@
 # Physics-AI Bridge
 
-A structured research project tracing the mathematical foundation of artificial intelligence back to its roots in statistical mechanics. Each phase proves that the same energy minimization principle that governs physical systems also governs neural computation.
+A four-part study of one idea: the energy landscapes of statistical physics also describe how neural networks store and recall memories. Parts 1-3 rebuild that link from the 2D Ising model to Hopfield networks and restricted Boltzmann machines, each checked against exact results. Part 4 trains 204 diffusion models to test how the correlation between data classes moves the point where a model stops copying its training data, and when a sample commits to a class.
 
-## The Big Idea
+Every number in this README is written by code into a results file, and the file is named next to the number.
 
-Inspired by the ScienceClic English video "The Physics of A.I.", this project proves that AI is not "just code" — it is the laws of statistical mechanics in action. We trace a single mathematical thread from 19th-century physics through modern deep learning to quantum field theory.
+## At a glance
 
-```
-Ising Model (Phase 1)
-↓ Replace fixed coupling J with learned weights Wᵢⱼ
-Hopfield Networks (Phase 2)
-↓ Add hidden units and stochasticity
-Boltzmann Machines (Phase 2.5)
-↓ Stack layers + backpropagation
-Deep Belief Networks
-↓ Take width to infinity
-Neural Network Gaussian Processes (Phase 3)
-↓ Recognize as free quantum field
-Quantum Field Theory Connection (Phase 4)
-```
+| Part | Question | Headline result | Source |
+|------|----------|-----------------|--------|
+| 1. [2D Ising model](#part-1-2d-ising-model) | Does a Metropolis simulation recover the exact critical point? | Tc = 2.2710 ± 0.0027 (Onsager: 2.2692); γ/ν = 1.740 ± 0.011 (exact: 1.75) | `results/ising/fss_replicas/fss_errors.json` |
+| 2. [Hopfield networks](#part-2-hopfield-networks) | Does Ising-style energy descent work as associative memory? | 100% strict recall at 25% corruption (single pattern); stored vs inverted attractors 206 vs 201, as Z₂ symmetry predicts | `results/hopfield/exp1_results.csv`, `results/hopfield/exp2b_summary.txt` |
+| 3. [RBMs](#part-3-restricted-boltzmann-machines) | Do Gibbs sampling and free energies match exact enumeration? | All 13 exact-enumeration tests pass | `results/rbm/exact_tests/rbm_pytest.txt` |
+| 4. [Diffusion models](#part-4-class-correlation-in-diffusion-models) | Does class correlation shift memorization and speciation? | Mixed: K* is nearly flat for Gaussian mixtures, rises in a shared-subspace control, falls for EMNIST pairs only under some criteria; speciation happens later as classes become more correlated | `results/diffusion/analysis/numbers.tex` |
 
-## Progress Tracker
+Parts 5 (neural network Gaussian processes) and 6 (the link to quantum field theory) are not started.
 
-| Phase | Title | Status | Key Result |
-|-------|-------|--------|------------|
-| 1 | 2D Ising Model | Complete | Tc = 2.2677 (0.05% error vs Onsager exact) |
-| 2 | Hopfield Networks | Complete | 68% strict recall at 25% corruption; Z₂ symmetry empirically confirmed (201/201 split) |
-| 2.5 | Boltzmann Machines | Next | Hidden units + Contrastive Divergence |
-| 3 | Neural Network Gaussian Processes | Planned | Finite → infinite width convergence |
-| 4 | Quantum Field Theory Connection | Planned | NN ↔ Free quantum field theory |
+## Part 1: 2D Ising model
 
-## Published Papers
+Metropolis Monte Carlo of the 2D Ising model (J = 1, k_B = 1) with finite-size scaling, compared with Onsager's exact solution.
 
-### Phase 1: 2D Ising Model
+| Metric | Measured | Exact | Source |
+|--------|----------|-------|--------|
+| Critical temperature Tc | 2.2710 ± 0.0027 | 2.2692 | `results/ising/fss_replicas/fss_errors.json` |
+| Exponent ratio γ/ν | 1.740 ± 0.011 | 1.75 | `results/ising/fss_replicas/fss_errors.json` |
+| Autocorrelation time τ_exp at T = 2.269 vs T = 1.0 | 84.9 vs 0.54 sweeps | — | `results/equilibration_stats.csv` |
 
-- **PDF:** [`docs/Computational_2D_Ising_Simulation_Phase1.pdf`](docs/Computational_2D_Ising_Simulation_Phase1.pdf)
-- Validated Tc to 0.05% accuracy against Onsager's exact solution
-- 60 FPS real-time simulation of 65,536 spins
-- Critical exponents within 4.5% of theory
+Tc and γ/ν come from L = 16-96 with 8 replicas per L (seed 42; errors from 1,000 bootstrap resamples). The original report and the figures below come from an earlier run with L = 16-64 and no error bars, which gave Tc = 2.2677 and γ/ν = 1.672 (`results/critical_exponents.csv`).
 
-### Phase 2: Hopfield Networks
+- **Report:** [`docs/part1_ising/ising_report.pdf`](docs/part1_ising/ising_report.pdf)
+- **Interactive dashboard:** adjust temperature, coupling and field in real time (see [Reproduce](#reproduce)).
 
-- **PDF:** [`docs/Hopfield Networks as Learnable Ising Models - Phase 2.pdf`](docs/Hopfield%20Networks%20as%20Learnable%20Ising%20Models%20-%20Phase%202.pdf)
-- **LaTeX source:** [`docs/phase2_project/`](docs/phase2_project/)
-- Demonstrated formal Ising–Hopfield isomorphism
-- Empirically confirmed Z₂ symmetry through 500-trial spurious states analysis
-- 9.65-unit energy gap between stored attractors and spurious states
-
-## Authors
-
-- **Yehia Said Gewily** — Software & Data Engineer, Machine Learning  
-  [yehia@nover.studio](mailto:yehia@nover.studio)
-- **Omar Hosney Mahmoud** (Phase 2 co-author) — Co-founder and CTO, Nover Studio  
-  [omar@nover.studio](mailto:omar@nover.studio)
-
-The five stored memory patterns used in Phase 2 (N, O, V, E, R) spell "NOVER" — the authors' AI-driven media production startup.
-
-## Repository Structure
-
-```
-Physics-AI-Bridge/
-├── docs/                                    # Papers and documentation
-│   ├── Computational_2D_Ising_Simulation_Phase1.pdf
-│   ├── Hopfield Networks as Learnable Ising Models - Phase 2.pdf
-│   ├── Physics_of_AI_Research_Project.pdf  # Original project guide
-│   └── phase2_project/                     # Phase 2 LaTeX project
-│       ├── main.tex                        # LaTeX source
-│       ├── main.pdf                        # Compiled paper
-│       ├── references.bib                  # Bibliography
-│       ├── README.md                       # Build instructions
-│       ├── figures/                        # All 8 paper figures (PNG, 300 DPI)
-│       └── data/                           # Raw experimental data (CSVs)
-├── spin-equilibrium/                       # Phase 1: Interactive dashboard
-│   ├── core/ising_model.py                 # IsingSimulation class
-│   └── viz/                                # Streamlit + Pygame visualizers
-├── ising_simulation/                       # Modular simulation package
-│   ├── ising/                              # Phase 1: Modular Ising components
-│   │   ├── core.py                         # SimulationParams, IsingLattice
-│   │   └── simulation.py                   # MetropolisEngine
-│   └── hopfield/                           # Phase 2: Hopfield Network
-│       ├── core.py                         # HopfieldNetwork class
-│       ├── utils.py                        # Pattern utilities (NOVER letters)
-│       └── visualization.py               # Visualization tools
-├── experiments/                            # Reproducible experiments
-│   ├── # Phase 1 experiments
-│   ├── run_simulation.py                   # Full thermodynamic suite
-│   ├── hysteresis_loop.py                  # Hysteresis analysis
-│   ├── correlation_analysis.py             # Spatial correlations
-│   ├── equilibration_analysis.py           # Equilibration dynamics
-│   ├── fss_run.py / fss_analyze.py         # Finite-size scaling
-│   ├── # Phase 2 experiments
-│   ├── experiment_1_single_pattern.py      # Robustness vs corruption
-│   ├── experiment_2_capacity.py            # Storage capacity
-│   ├── experiment_2b_spurious.py           # Spurious states + Z₂ symmetry
-│   ├── experiment_3_energy_landscape.py    # PCA energy landscape
-│   ├── comparison_ising_hopfield.py        # Isomorphism figure
-│   └── generate_recall_gif.py             # Recall animation
-└── results/
-    ├── ising/                              # Phase 1 figures
-    ├── hopfield/                           # Phase 2 figures, CSVs, GIF
-    └── animations/                         # MP4 + GIF animations
-```
-
-## Quick Start
-
-### Run the Phase 1 Interactive Dashboard
-
-```bash
-pip install -r spin-equilibrium/requirements.txt
-streamlit run spin-equilibrium/viz/dashboard.py
-```
-
-The dashboard lets you adjust temperature, coupling, and external field in real time, and overlays your simulation against the exact Onsager solution.
-
-### Reproduce Phase 1 Results
-
-```bash
-python experiments/run_simulation.py        # Full thermodynamic suite
-python experiments/hysteresis_loop.py       # Hysteresis loops
-python experiments/fss_run.py               # Finite-size scaling data
-python experiments/fss_analyze.py           # Critical exponents
-```
-
-### Reproduce Phase 2 Results
-
-```bash
-python experiments/experiment_1_single_pattern.py    # Single pattern robustness
-python experiments/experiment_2_capacity.py           # Storage capacity
-python experiments/experiment_2b_spurious.py          # Spurious states
-python experiments/experiment_3_energy_landscape.py   # Energy landscape
-python experiments/comparison_ising_hopfield.py       # Isomorphism comparison
-python experiments/generate_recall_gif.py             # Recall animation
-```
-
-### Compile the Phase 2 LaTeX Paper
-
-```bash
-cd docs/phase2_project
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
-```
-
-Output: `docs/phase2_project/main.pdf`
-
-## Key Results & Visualizations
-
-### Phase 1: 2D Ising Model
-
-| Metric | Measured | Theory | Error |
-|--------|----------|--------|-------|
-| Critical temperature Tc | 2.2677 ± 0.001 | 2.269 | 0.05% |
-| Critical exponent γ/ν | 1.672 ± 0.05 | 1.75 | 4.5% |
-| Peak susceptibility | 63.2 at T=2.269 | — | — |
-| Autocorrelation at Tc | ~85 sweeps | — | 160× from T=1.0 |
-
-#### Phase 1 Core Visualizations
-
-- **Lattice Real-Time Simulation** (`results/animations/ising_evolution.gif`)
-  Full Metropolis-Hastings evolution animation showing domain formation, critical fluctuations near $T_c$, and relaxation to ferromagnetic order on a $256 \times 256$ grid.
-  
-  ![Lattice Real-Time Simulation](results/animations/ising_evolution.gif)
-
-- **Lattice Spin Evolution (Static Snapshots)** (`results/ising/lattice_evolution.png`)
-  Displays grid configurations at different temperatures, illustrating the transition from high-temperature disorder to low-temperature ferromagnetic order.
-  
-  ![Lattice Evolution](results/ising/lattice_evolution.png)
-
-- **Thermodynamic Transition Overview** (`results/ising/Fig1_Transition_Overview.png`)
-  Plots the order parameters and response functions against temperature, illustrating the diverging susceptibility ($\chi$) and specific heat ($C_v$) peaks at $T_c \approx 2.269$.
-  
-  ![Thermodynamic Transition Overview](results/ising/Fig1_Transition_Overview.png)
-
-- **Critical Divergence near $T_c$** (`results/ising/Fig2_Critical_Detail.png`)
-  Detailed view of the specific heat and magnetic susceptibility in the critical region $T \in [2.0, 2.5]$, showing peak alignment with the Onsager exact critical temperature (dashed line).
-  
-  ![Critical Divergence near Tc](results/ising/Fig2_Critical_Detail.png)
-
-- **Magnetic Hysteresis Loops** (`results/ising/hysteresis_loops.png`)
-  Demonstrates magnetic memory retention under cycles of external field $B$ across different temperatures, showing coercivity collapse as temperature increases.
-  
-  ![Hysteresis Loops](results/ising/hysteresis_loops.png)
+![Thermodynamic transition overview](results/ising/Fig1_Transition_Overview.png)
 
 <details>
-<summary><b>View Advanced Finite-Size Scaling & Universality Analysis</b></summary>
+<summary><b>More Part 1 figures: lattice evolution, hysteresis, finite-size scaling, critical slowing down</b></summary>
 
-- **Peak Susceptibility scaling** (`results/ising/Fig_FSS_Peak_Scaling.png`)
-  Log-log plot of peak susceptibility versus lattice size $L$. The power-law fit $\chi_{max} \sim L^{\gamma/\nu}$ yields a critical exponent ratio of $1.672$, matching the exact 2D Ising exponent of $1.75$ within $4.5\%$.
-  
-  ![Peak Susceptibility Scaling](results/ising/Fig_FSS_Peak_Scaling.png)
+![Lattice evolution animation](results/animations/ising_evolution.gif)
 
-- **Critical Temperature Extrapolation** (`results/ising/Fig_FSS_Tc_Scaling.png`)
-  Pseudo-critical temperatures $T_{\chi}(L)$ plotted against inverse lattice size $1/L$. Linear extrapolation to the thermodynamic limit ($1/L \to 0$) yields $T_c(\infty) = 2.2677 \pm 0.002$ (0.05% error).
-  
-  ![Critical Temperature Extrapolation](results/ising/Fig_FSS_Tc_Scaling.png)
+![Lattice snapshots across temperature](results/ising/lattice_evolution.png)
 
-- **Scaling Collapse master curves** (`results/ising/Fig_FSS_Chi_Collapse.png` & `results/ising/Fig_FSS_M_Collapse.png`)
-  Scaling collapse of susceptibility ($\chi L^{-\gamma/\nu}$) and magnetization ($|M| L^{\beta/\nu}$) against scaled reduced temperature $t L^{1/\nu}$ for different grid sizes. The collapse onto single master curves validates the scaling hypothesis and confirms the simulated system's universality class.
-  
-  ![Susceptibility Scaling Collapse](results/ising/Fig_FSS_Chi_Collapse.png)
-  ![Magnetization Scaling Collapse](results/ising/Fig_FSS_M_Collapse.png)
+![Specific heat and susceptibility near Tc](results/ising/Fig2_Critical_Detail.png)
+
+![Hysteresis loops](results/ising/hysteresis_loops.png)
+
+![Peak susceptibility scaling](results/ising/Fig_FSS_Peak_Scaling.png)
+
+![Tc extrapolation](results/ising/Fig_FSS_Tc_Scaling.png)
+
+![Susceptibility scaling collapse](results/ising/Fig_FSS_Chi_Collapse.png)
+![Magnetization scaling collapse](results/ising/Fig_FSS_M_Collapse.png)
+
+![Spatial correlation decay](results/ising/Fig_C_r_Decay.png)
+
+![Equilibration curves](results/ising/Fig_Equilibration_Curves.png)
+
+![Autocorrelation and relaxation times](results/ising/Fig_Autocorrelation_Functions.png)
 
 </details>
 
-<details>
-<summary><b>View Correlation & Relaxation Dynamics (Critical Slowing Down)</b></summary>
+## Part 2: Hopfield networks
 
-- **Spatial Spin-Spin Correlation Decay** (`results/ising/Fig_C_r_Decay.png`)
-  The correlation function $G(r)$ as a function of distance $r$ across multiple temperatures, showing the transition from fast exponential decay (disordered phase) to slow power-law decay (near critical temperature $T_c$).
-  
-  ![Spatial Correlation Decay](results/ising/Fig_C_r_Decay.png)
-
-- **Thermal Equilibration Curves** (`results/ising/Fig_Equilibration_Curves.png`)
-  Magnetization and energy time evolution starting from ordered (cold) vs. disordered (hot) configurations, illustrating the severe divergence in convergence times near the critical point.
-  
-  ![Thermal Equilibration Curves](results/ising/Fig_Equilibration_Curves.png)
-
-- **Autocorrelation & Relaxation Times** (`results/ising/Fig_Autocorrelation_Functions.png`)
-  (Top) Magnetization autocorrelation function $A(t)$ vs. sweep lag. (Bottom) Integrated relaxation time $\tau$ peaking sharply at $T_c$, validating critical slowing down.
-  
-  ![Autocorrelation & Relaxation Times](results/ising/Fig_Autocorrelation_Functions.png)
-
-</details>
-
----
-
-### Phase 2: Hopfield Networks
+A Hopfield network (N = 100 spins) stores five 10 × 10 letter patterns (N, O, V, E, R) and recalls them by the same energy descent as the Ising model.
 
 | Metric | Value |
 |--------|-------|
-| Strict recall at 25% corruption | 68.0% ± 6.7% |
-| Convergence steps (avg) | 4.4 |
-| Capacity collapse (<50%) | Between P=3 and P=5 |
-| Theoretical capacity (AGS) | 0.138N = 13.8 patterns |
-| Stored vs Inverted convergence | 201/201 (exact Z₂ symmetry) |
-| Energy gap (spurious vs stored) | 9.65 units |
+| Strict recall at 25% corruption (single pattern) | 100% (50/50 trials) |
+| Strict / inversion-tolerant recall at 50% corruption | 50.0% ± 7.1% / 100% |
+| Mean convergence sweeps at 25% corruption | 4.1 |
+| Capacity: perfect recall | up to P = 3 |
+| Capacity: first drop (E-R correlation) | 67.2% ± 2.3% at P = 5 |
+| Capacity: accuracy below 50% | between P = 10 and P = 12 |
+| Stored vs inverted attractors (500 trials) | 206 vs 201 |
+| Energy gap, spurious vs stored | 10.39 |
 
-#### Phase 2 Core Visualizations
+Sources: `results/hopfield/exp1_results.csv` (recall), `results/hopfield/exp2_results.csv` (capacity), `results/hopfield/exp2b_summary.txt` (attractors, energy gap). The theoretical capacity 0.138N = 13.8 patterns is the Amit-Gutfreund-Sompolinsky result.
 
-- **Ising–Hopfield Isomorphism** (`results/hopfield/comparison_ising_hopfield.png`)
-  A side-by-side dynamical comparison showing how the Ising relaxation (top) and Hopfield error correction (bottom) both minimize quadratic spin Hamiltonian systems to achieve stable attractors.
-  
-  ![Ising-Hopfield Isomorphism](results/hopfield/comparison_ising_hopfield.png)
+An earlier version stopped recall before full convergence and under-reported recall (68% instead of 100%). All numbers and figures here come from the corrected code.
 
-- **Associative Memory Recall** (`results/hopfield/recall_animation.gif`)
-  An animation showing the step-by-step asynchronous energy descent correcting 25% random corruption in the stored patterns.
-  
-  ![Memory Recall Animation](results/hopfield/recall_animation.gif)
+- **Report:** [`docs/part2_hopfield/hopfield_report.pdf`](docs/part2_hopfield/hopfield_report.pdf), with its LaTeX source, figures and data in [`docs/part2_hopfield/`](docs/part2_hopfield/)
 
-- **Stored Memory Templates** (`results/hopfield/letter_patterns_verified.png`)
-  Visualizes the five $10 \times 10$ binary letter patterns (N, O, V, E, R) used as training memories, spelling out the authors' startup "NOVER".
-  
-  ![Stored Memory Templates](results/hopfield/letter_patterns_verified.png)
-
-- **PCA Energy Landscape & Recall Trajectories** (`results/hopfield/exp3_energy_landscape.png` & `results/hopfield/exp3_recall_trajectories.png`)
-  Left: 2D PCA projection of the 100-dimensional state space showing a ~49 unit energy gap between the disordered state cloud and the stored attractors. Right: 10 random initial states successfully tracing energy descent paths to the stored/inverted basins.
-  
-  ![PCA Energy Landscape](results/hopfield/exp3_energy_landscape.png)
-  ![Recall Trajectories](results/hopfield/exp3_recall_trajectories.png)
+![Ising-Hopfield isomorphism](results/hopfield/comparison_ising_hopfield.png)
 
 <details>
-<summary><b>View Robustness, Storage Capacity, & Spurious Attractors Analysis</b></summary>
+<summary><b>More Part 2 figures: recall animation, patterns, energy landscape, capacity, spurious states</b></summary>
 
-- **Corruption Robustness Metrics** (`results/hopfield/exp1_single_pattern_results.png`)
-  Recall success rate and mean convergence steps vs. noise corruption level. The network maintains perfect recall up to 20% noise and completes in under 5 sweeps.
-  
-  ![Corruption Robustness Metrics](results/hopfield/exp1_single_pattern_results.png)
+![Recall animation](results/hopfield/recall_animation.gif)
 
-- **Storage Capacity Limits** (`results/hopfield/exp2_capacity_results.png`)
-  Recall accuracy as a function of the number of stored patterns $P$. Capacity degrades before the theoretical limit $0.138N$ due to cross-correlation among letter patterns (detailed in the inset correlation matrix).
-  
-  ![Storage Capacity Limits](results/hopfield/exp2_capacity_results.png)
+![Stored letter patterns](results/hopfield/letter_patterns_verified.png)
 
-- **Spurious Attractors & Energy Distribution** (`results/hopfield/exp2b_spurious_states.png`)
-  Detailed analysis of 500 random initializations, classifying terminal states (stored, inverted, mixture, and unknown), graphing the energy gap between stored and spurious states, and presenting stable spurious mixture configurations.
-  
-  ![Spurious Attractors](results/hopfield/exp2b_spurious_states.png)
+![PCA energy landscape](results/hopfield/exp3_energy_landscape.png)
+![Recall trajectories](results/hopfield/exp3_recall_trajectories.png)
+
+![Recall vs corruption](results/hopfield/exp1_single_pattern_results.png)
+
+![Storage capacity](results/hopfield/exp2_capacity_results.png)
+
+![Spurious attractors](results/hopfield/exp2b_spurious_states.png)
 
 </details>
 
-## Inspiration & Acknowledgments
+## Part 3: Restricted Boltzmann machines
 
-This project was inspired by the YouTube channel **ScienceClic English** and their video "The Physics of A.I." which sketches the conceptual bridge from statistical mechanics to modern AI.
+Adding hidden units turns the Hopfield network into a restricted Boltzmann machine. On models small enough to enumerate every state, the Gibbs sampler's distribution and the free energy agree with exact enumeration, and Gaussian hidden units reproduce the Hopfield energy up to the predicted offset. All 13 exact-enumeration tests pass (`results/rbm/exact_tests/rbm_pytest.txt`).
+
+- **Report:** [`docs/part3_rbm/rbm_report.pdf`](docs/part3_rbm/rbm_report.pdf)
+- **Training runs:** `results/rbm/runs.csv`, `results/rbm/summary.csv`
+
+## Part 4: Class correlation in diffusion models
+
+A diffusion model trained on few examples reproduces its training set; trained on many, it generates new samples. Two transitions are measured:
+
+- **K\*** is the training-set size at which most generated samples stop being copies of training points.
+- **t_S** (speciation time) is the point in the reverse process at which a sample commits to a class. A smaller t_S means a later commitment.
+
+Three experiments vary how similar the two classes are:
+
+- **Mixtures:** 96 MLPs on two-class Gaussian mixtures in 50 dimensions, with class-mean cosine rho = 0, 0.5, 0.8, 0.9.
+- **Shared-subspace control:** 63 MLPs where the two classes share 0, 5 or 10 of their active axes.
+- **Letters:** 45 U-Nets on three EMNIST letter pairs (O/V, T/X, E/R), from least to most correlated.
+
+All models use the Ornstein-Uhlenbeck forward process dx = -x dt + sqrt(2) dW, 3 seeds per setting, 95% Student-t intervals.
+
+### Results
+
+| Question | Result |
+|----------|--------|
+| Mixtures: does K* move with rho? | Nearly flat: pooled K* = 552.8, 560.3, 572.8, 564.3 (spread 3.6%); slope interval [-0.010, 0.077] includes zero. |
+| Shared-subspace control | K* rises as axes are shared: 947.4, 1134.9, 1332.4 (+40.6%, Pham criterion). |
+| Letters | Depends on the memorization criterion. With per-pair calibrated radii, no trend (slope interval [-0.105, 0.060]). With a fixed radius or the scale-free d1/d2 < 1/3 criterion, K* falls from O/V to E/R (672.6, 621.0, 558.3 for d1/d2). |
+| Speciation time | More correlated classes commit later in both Mixtures and Letters (slope intervals [-1.062, -0.367] and [-1.117, -0.634]). |
+| Inside one model | Generalized trajectories commit to a sample later than memorized ones in 46 of 46 qualifying models. |
+
+Source for every value: `results/diffusion/analysis/numbers.tex`. The full tables, with the macro behind each number, are in [`docs/part4_results.md`](docs/part4_results.md).
+
+**What these results do not show.** In the Letters experiment, class overlap, per-letter complexity and the scale of the fixed radius change together, so the falling K* cannot be assigned to any one of them. E/R is also undertrained at 10,000 steps: a 60,000-step pilot raises its memorized fraction from 85.1% to 100.0%. Mixtures samples are under-dispersed (39.1-39.9% of the true within-class variance) for a reason that is untested. Details and sources are in [`docs/part4_results.md`](docs/part4_results.md#caveats-with-sources).
+
+![K* against class correlation](results/diffusion/analysis/F3_Kstar_vs_correlation.png)
+
+*K\* against class correlation, mean ± t-interval over 3 seeds. Left: Mixtures. Right: Letters under three memorization criteria.*
+
+![Speciation time against class correlation](results/diffusion/analysis/F5_tS_vs_correlation.png)
+
+*Speciation time against class correlation for trained models and exact references.*
+
+<details>
+<summary><b>More Part 4 figures: validation, label fractions, collapse times, sensitivity, Hopfield-diffusion comparison</b></summary>
+
+![Speciation check](results/diffusion/analysis/F1_speciation_check.png)
+
+![Mixtures label fractions against K](results/diffusion/analysis/F2_mixtures_fractions_vs_K.png)
+
+![Mixtures agreement curves at K = 2048](results/diffusion/analysis/F4_mixtures_agreement_K2048.png)
+
+![Speciation and collapse times against K](results/diffusion/analysis/F6_tS_tC_vs_K.png)
+
+![Threshold sensitivity](results/diffusion/analysis/F7_sensitivity.png)
+
+![Hopfield network and diffusion models side by side](results/diffusion/analysis/F8_bridge_hopfield_diffusion.png)
+
+</details>
+
+A smaller experiment, dense associative memory on EMNIST letters, shows that 26 correlated letter prototypes store far fewer patterns than random ones (see [`docs/part4_results.md`](docs/part4_results.md#dense-associative-memory-experiment)).
+
+## Reproduce
+
+Parts 1-3 need the packages in `environment.yml`. Part 4 also needs PyYAML and PyTorch; the Letters experiment needs the EMNIST dataset in `data/emnist` and a GPU (the 45-run grid was trained in shards with `--shard` and `--num-shards`). Every script takes `--seed` and writes the seed into its outputs.
+
+```bash
+# Part 1: interactive dashboard
+pip install -r spin-equilibrium/requirements.txt
+streamlit run spin-equilibrium/viz/dashboard.py
+
+# Part 1
+python experiments/ising_run_simulation.py            # thermodynamic sweep
+python experiments/ising_hysteresis.py                # hysteresis loops
+python experiments/ising_fss_run.py                   # finite-size scaling replicas
+python experiments/ising_fss_analyze.py --errors      # Tc and gamma/nu with errors
+
+# Part 2
+python experiments/hopfield_single_pattern.py --seed 42
+python experiments/hopfield_capacity.py --seed 42
+python experiments/hopfield_spurious_states.py --seed 42
+python experiments/hopfield_energy_landscape.py
+
+# Part 3
+python experiments/rbm_train.py
+
+# Part 4
+python experiments/diffusion_speciation_check.py --config configs/speciation_check.yaml --seed 0
+python experiments/diffusion_baseline_check.py --config configs/baseline_check.yaml --seed 0
+python experiments/diffusion_sweep.py --config configs/gaussian_mixture.yaml --seed 0   # Mixtures, 96 models
+python experiments/diffusion_sweep.py --config configs/emnist_pairs.yaml --seed 0       # Letters, 45 models (GPU)
+python experiments/diffusion_shared_subspace.py --full --seed 0                        # control, 63 models
+python experiments/diffusion_aggregate.py --arm A --seed 0                             # Mixtures tables
+python experiments/diffusion_aggregate.py --arm B --seed 0                             # Letters tables
+python experiments/diffusion_analysis.py --seed 0                                      # numbers.tex, F1-F7
+python experiments/hopfield_diffusion_bridge.py --seed 0                               # F8
+python experiments/teaching_denseam.py --seed 0                                        # dense associative memory
+```
+
+Tests check the code against exact results (for example, exact enumeration of a 4 × 4 Ising lattice):
+
+```bash
+pytest -q -m "not slow"   # fast suite
+pytest -q                 # includes slow tests
+```
+
+## Repository structure
+
+```
+Physics-AI-Bridge/
+├── docs/                 # Reports for Parts 1-3 and the full Part 4 results tables
+├── spin-equilibrium/     # Part 1 Ising engine and interactive dashboard
+├── ising_simulation/     # Ising, Hopfield and RBM models (Parts 1-3)
+├── diffusion_memory/     # Part 4: forward process, exact scores, models, cloning, metrics
+├── experiments/          # One script per experiment, prefixed by part (ising_, hopfield_, rbm_, diffusion_)
+├── configs/              # Part 4 YAML configs
+├── tests/                # pytest suite with exact-result tests
+├── legacy/               # Early scripts kept for reference
+└── results/              # Outputs by part: ising/, hopfield/, rbm/, diffusion/, teaching/
+```
+
+## Authors
+
+- **Yehia Gewily**: all parts
+- **Omar Hosney Mahmoud**: Part 2 co-author
+
+## Acknowledgments
+
+Inspired by the ScienceClic English video "The Physics of A.I.", which sketches the bridge from statistical mechanics to modern AI.
 
 ## License
 
-MIT License.
+[MIT](LICENSE)
 
 ## Contact
 
-For questions, collaborations, or discussion:
-- Yehia Said Gewily: [yehia@nover.studio](mailto:yehia@nover.studio)
-- Omar Hosney Mahmoud: [omar@nover.studio](mailto:omar@nover.studio)
+Yehia Gewily: [yehiasaidgewily@gmail.com](mailto:yehiasaidgewily@gmail.com)

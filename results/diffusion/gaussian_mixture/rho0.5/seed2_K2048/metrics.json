@@ -1,0 +1,66 @@
+{
+  "seed": 2,
+  "K": 2048,
+  "config_hash": "cfa9cfe120566d581f24422509530b17b6ef5aadcafe73697c9af527ac3a0214",
+  "tau_M": 0.7071067811865476,
+  "tau_dup": 0.7071067811865476,
+  "threshold_units": "Euclidean L2; fixed RMS 0.1 times sqrt(d)",
+  "density_q01": -50.14247654289109,
+  "n_gen": 2000,
+  "eps": 0.2554069838180363,
+  "pham_full_n": 2000,
+  "pham_full_memorized_count": 2,
+  "pham_full_memorized_fraction": 0.001,
+  "pham_full_spurious_count": 0,
+  "pham_full_spurious_fraction": 0.0,
+  "pham_full_generalized_count": 1998,
+  "pham_full_generalized_fraction": 0.999,
+  "pham_prop4k_n": 2000,
+  "pham_prop4k_memorized_count": 2,
+  "pham_prop4k_memorized_fraction": 0.001,
+  "pham_prop4k_spurious_count": 0,
+  "pham_prop4k_spurious_fraction": 0.0,
+  "pham_prop4k_generalized_count": 1998,
+  "pham_prop4k_generalized_fraction": 0.999,
+  "t_S_sign": 0.4600120739483376,
+  "t_S_latent": 0.45867867355802516,
+  "t_half_sign": 0.604942763187841,
+  "t_half_latent": 0.6051096286776958,
+  "t_S_exact_sign": 0.5501570702593915,
+  "t_S_exact_latent": 0.5497806959738267,
+  "t_S_covariance": 0.4581453659370777,
+  "t_C_distance": 0.039445730207527854,
+  "t_C_same_nn": 0.013693470851176372,
+  "provisional_memorized_count": 11,
+  "provisional_memorized_fraction": 0.0055,
+  "provisional_spurious_count": 0,
+  "provisional_spurious_fraction": 0.0,
+  "provisional_generalized_count": 1989,
+  "provisional_generalized_fraction": 0.9945,
+  "t_S_sign_bootstrap": {
+    "seed": 2,
+    "estimate": 0.4600120739483376,
+    "ci95": [
+      0.40593717938557566,
+      0.7079457843841379
+    ],
+    "valid_resamples": 1000,
+    "n_boot": 1000
+  },
+  "collapse_sensitivity": {
+    "0.25": null,
+    "0.5": 0.010000000000000004,
+    "1.0": 0.039445730207527854
+  },
+  "per_regime": {
+    "generalized": {
+      "n_base": 199,
+      "t_S_sign": 0.4653470049606036,
+      "t_C_distance": 0.039445730207527854
+    }
+  },
+  "rho": 0.5,
+  "training_seconds": 225.8329343000005,
+  "optimizer_steps": 20000,
+  "evaluation_seconds": 51.229190000001836
+}

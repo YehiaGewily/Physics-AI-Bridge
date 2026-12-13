@@ -1,0 +1,12 @@
+{
+  "seed": 0,
+  "parameter_count": 3553505,
+  "optimizer_steps": 10000,
+  "training_seconds": 982.978177338,
+  "seconds_per_1000_steps": 98.2978177338,
+  "peak_allocated_bytes": 922582528,
+  "peak_reserved_bytes": 1174405120,
+  "final_dsm_loss": 0.00897437147796154,
+  "final_1000_mean_dsm_loss": 0.009933817807585002,
+  "gpu": "Tesla T4"
+}
