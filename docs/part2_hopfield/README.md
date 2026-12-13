@@ -15,7 +15,7 @@ academic packages.
 To compile:
 
 ```
-cd docs/phase2_project
+cd docs/part2_hopfield
 pdflatex main.tex
 bibtex main
 pdflatex main.tex

@@ -1,7 +1,7 @@
-"""Phase 2 paper assets come from one source: results/hopfield/ (Prompt 0.5).
+"""Part 2 paper assets come from one source: results/hopfield/ (Prompt 0.5).
 
 Runs scripts/sync_paper_assets.py in dry-run mode and asserts that every figure (and any
-data file pulled in with \\input) referenced in docs/phase2_project/main.tex exists in
+data file pulled in with \\input) referenced in docs/part2_hopfield/main.tex exists in
 results/hopfield/ and is byte-identical to the copy the paper compiles from.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import pathlib
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TEX = ROOT / "docs" / "phase2_project" / "main.tex"
+TEX = ROOT / "docs" / "part2_hopfield" / "main.tex"
 
 
 def _load_sync():

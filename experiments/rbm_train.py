@@ -1,4 +1,4 @@
-"""Rebuild Phase 2.5: binary NOVER letters, PCD-10, and free-running samples.
+"""Rebuild Part 3: binary NOVER letters, PCD-10, and free-running samples.
 
 Default: 1,000 independently augmented images per letter (each pixel flips with
 probability 0.05), hidden widths 5/10/25, 200 epochs, lr 0.01, seeds 0/1/2.
@@ -33,7 +33,7 @@ LETTERS = "NOVER"
 
 def make_letter_data(rng: np.random.Generator, *, samples_per_letter: int = 1000,
                      flip_probability: float = 0.05) -> tuple[np.ndarray, np.ndarray]:
-    """Map Phase 2 spins to {0,1}, repeat, and flip pixels independently."""
+    """Map Part 2 spins to {0,1}, repeat, and flip pixels independently."""
     if samples_per_letter < 1 or not isinstance(samples_per_letter, (int, np.integer)):
         raise ValueError("samples_per_letter must be a positive integer")
     if not 0 <= flip_probability <= 1:
@@ -146,7 +146,7 @@ def run_experiment(*, seeds: list[int], hidden_sizes: list[int], epochs: int = 2
             ])
             _save_grid(samples, destination / "samples.png",
                        f"Binary RBM | hidden={width} | seed={seed} | {gibbs_steps} Gibbs steps")
-            config = {"seed": seed, "dataset": "Phase 2 NOVER 10x10 templates mapped (spin+1)/2",
+            config = {"seed": seed, "dataset": "Part 2 NOVER 10x10 templates mapped (spin+1)/2",
                       "letters": list(LETTERS), "n_visible": 100, "n_hidden": width,
                       "samples_per_letter": samples_per_letter, "flip_probability": 0.05,
                       "observed_flip_fraction": observed_flip_fraction, "sampler": "PCD-10",

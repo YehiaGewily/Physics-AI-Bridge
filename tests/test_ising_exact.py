@@ -1,4 +1,4 @@
-"""Exact-result tests for Phase 1 (2D Ising model, J = 1, k_B = 1).
+"""Exact-result tests for Part 1 (2D Ising model, J = 1, k_B = 1).
 
 Every expected value is a closed form (Onsager), an enumeration done inside this
 file (L = 4, all 2**16 states), or a brute-force energy difference computed from

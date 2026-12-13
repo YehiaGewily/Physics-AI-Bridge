@@ -1,4 +1,4 @@
-"""Phase 1 finite-size-scaling runner: independent replicas per lattice size.
+"""Part 1 finite-size-scaling runner: independent replicas per lattice size.
 
 Every (L, replica) pair is an independent task with its own child seed of ``--seed``
 (numpy ``SeedSequence(seed).spawn``, taken in a fixed L-major order), so the results do not
@@ -7,11 +7,11 @@ through the temperature grid exactly as the original runner did (one random star
 equilibration, then sequential T with re-equilibration at each T) and records, per T:
     chi = beta * Var(|M|) / N,   Cv = beta^2 * Var(E) / N,   <|M|>/N,   <E>/N.
 
-Outputs (the original Phase 1 data in results/fss_data.pkl is never touched):
-    results/phase1/fss_replicas.pkl        per-replica curves + metadata (all seeds)
-    results/phase1/fss_replicas_meta.json  the same metadata, human-readable
+Outputs (the original Part 1 data in results/fss_data.pkl is never touched):
+    results/ising/fss_replicas/fss_replicas.pkl        per-replica curves + metadata (all seeds)
+    results/ising/fss_replicas/fss_replicas_meta.json  the same metadata, human-readable
 
-Analyse with:  python experiments/fss_analyze.py --errors
+Analyse with:  python experiments/ising_fss_analyze.py --errors
 """
 import argparse
 import json
@@ -29,14 +29,14 @@ from tqdm import tqdm
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'spin-equilibrium')))
 from core.ising_model import IsingSimulation
 
-# Same temperature grid and sweep budget as the original Phase 1 run.
+# Same temperature grid and sweep budget as the original Part 1 run.
 T_GRID = np.linspace(2.15, 2.40, 26)
 SWEEPS_EQUIL = 2000
 SWEEPS_MEAS = 10000
 SAMPLE_INTERVAL = 10
 DEFAULT_LS = [16, 32, 48, 64, 96]  # L=96 added: one replica takes ~2 min (timed, see NOTES.md)
 DEFAULT_N_REP = 8
-DEFAULT_OUT = os.path.join("results", "phase1", "fss_replicas.pkl")
+DEFAULT_OUT = os.path.join("results", "ising", "fss_replicas", "fss_replicas.pkl")
 
 
 def run_replica(task):
@@ -115,7 +115,7 @@ def main(seed: int = 42, Ls=None, n_rep: int = DEFAULT_N_REP, workers=None, out:
     elapsed = time.time() - start
 
     meta = {
-        "script": "experiments/fss_run.py",
+        "script": "experiments/ising_fss_run.py",
         "run_seed": seed,
         "worker_seeds": {f"L{r['L']}_rep{r['rep']}": r["seed"] for r in runs},
         "Ls": Ls, "n_rep": n_rep, "workers": workers,
@@ -135,11 +135,11 @@ def main(seed: int = 42, Ls=None, n_rep: int = DEFAULT_N_REP, workers=None, out:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Phase 1 finite-size scaling: independent replicas per L.")
+    parser = argparse.ArgumentParser(description="Part 1 finite-size scaling: independent replicas per L.")
     parser.add_argument("--seed", type=int, default=42, help="run seed; one SeedSequence child per task (default 42)")
     parser.add_argument("--Ls", type=int, nargs="+", default=DEFAULT_LS, help="lattice sizes")
     parser.add_argument("--n-rep", type=int, default=DEFAULT_N_REP, help="replicas per L (default 8)")
     parser.add_argument("--workers", type=int, default=None, help="parallel processes (default min(16, cpus-4))")
-    parser.add_argument("--out", default=DEFAULT_OUT, help="output pickle (default results/phase1/fss_replicas.pkl)")
+    parser.add_argument("--out", default=DEFAULT_OUT, help="output pickle (default results/ising/fss_replicas/fss_replicas.pkl)")
     a = parser.parse_args()
     main(seed=a.seed, Ls=a.Ls, n_rep=a.n_rep, workers=a.workers, out=a.out)

@@ -30,8 +30,8 @@ docs/part3_rbm/*.out
 docs/part3_rbm/*.synctex.gz
 docs/part3_rbm/main.pdf
 
-# Downloaded datasets (Step 2+)
-data/
+# Downloaded datasets (EMNIST), top level only
+/data/
 
 # Large replica pickles and model weights
 results/ising/fss_replicas/*.pkl

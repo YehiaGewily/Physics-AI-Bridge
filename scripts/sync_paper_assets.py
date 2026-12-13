@@ -1,8 +1,8 @@
-"""Copy the Phase 2 paper's figures (and any \\input data) from results/hopfield/ into the paper.
+"""Copy the Part 2 paper's figures (and any \\input data) from results/hopfield/ into the paper.
 
-results/hopfield/ is the single source of truth. This script reads docs/phase2_project/main.tex,
+results/hopfield/ is the single source of truth. This script reads docs/part2_hopfield/main.tex,
 collects every file it pulls in with \\includegraphics{figures/...} or \\input{data/...}, maps
-each one to results/hopfield/<basename>, copies it into docs/phase2_project/<figures|data>/ and
+each one to results/hopfield/<basename>, copies it into docs/part2_hopfield/<figures|data>/ and
 prints a checksum table. It fails loudly (exit code 1, MissingAssetError) if a file the paper
 needs does not exist in results/hopfield/.
 
@@ -20,7 +20,7 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEFAULT_TEX = ROOT / "docs" / "phase2_project" / "main.tex"
+DEFAULT_TEX = ROOT / "docs" / "part2_hopfield" / "main.tex"
 DEFAULT_SOURCE = ROOT / "results" / "hopfield"
 GRAPHIC_EXTENSIONS = (".pdf", ".png", ".jpg", ".jpeg", ".eps")
 

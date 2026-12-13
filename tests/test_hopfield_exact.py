@@ -1,4 +1,4 @@
-"""Exact-result tests for Phase 2 (Hopfield network, spins +1/-1, N = 100).
+"""Exact-result tests for Part 2 (Hopfield network, spins +1/-1, N = 100).
 
 ``HopfieldNetwork.update``/``recall`` and ``corrupt_pattern`` draw from the global
 numpy RNG, so each trial calls ``np.random.seed(seed)`` first. Randomness that
@@ -123,7 +123,7 @@ def test_energy_never_increases_under_async_updates():
 
 # --------------------------------------------------------------------------- 4. regression
 def test_recall_returns_true_fixed_point_N_O_V_25pct():
-    """Regression for the Phase 2 bug (recall stopped when a window of N random updates
+    """Regression for the Part 2 bug (recall stopped when a window of N random updates
     changed nothing, which misses ~37% of neurons). Letters N, O, V stored; 200 seeded
     trials at 25% corruption; the state returned by recall() must satisfy
     is_fixed_point(state) in 100% of trials. Comparing with the previous state is the bug.
