@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+import hashlib
 from pathlib import Path
 import json
 
@@ -17,20 +18,51 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def test_armA_settled_recipe_and_gate2_reuse_hashes():
+    """Rebuild all baseline training hashes even in a checkout without weights."""
+    from experiments.diffusion_baseline_check import baseline_data
     from experiments.diffusion_sweep import load_armA_config, verify_gate2_run
+    from diffusion_memory.paths import resolve_result_path
     cfg=load_armA_config(ROOT/"configs/gaussian_mixture.yaml")
     assert cfg.correlations==[0.,.5,.8,.9]
     assert cfg.K==[16,32,64,128,256,512,1024,2048] and cfg.seeds==[0,1,2]
     assert (cfg.d,cfg.R,cfg.sigma,cfg.width,cfg.blocks,cfg.time_dim)==(50,3.,.5,512,3,64)
     assert (cfg.batch_size,cfg.lr,cfg.min_lr,cfg.weight_decay,cfg.ema_decay)==(256,3e-4,1e-5,1e-4,.999)
     assert (cfg.grid_N,cfg.n_gen,cfg.n_base,cfg.n_clone_times)==(1000,2000,200,30)
+    manifest = json.loads((ROOT / cfg.output / "run_manifest.json").read_text())
+    reused = {(r["seed"], r["K"]): r for r in manifest["runs"] if r["reused"]}
+    assert set(reused) == {(seed, K) for seed in cfg.seeds for K in cfg.K}
+    for seed in cfg.seeds:
+        _, _, pool, _, _ = baseline_data(cfg, seed=seed)
+        for K in cfg.K:
+            entry = reused[seed, K]
+            run = ROOT / resolve_result_path(entry["path"])
+            config = json.loads((run / "config.json").read_text())
+            metrics = json.loads((run / "metrics.json").read_text())
+            digest = hashlib.sha256(pool[:K].astype(np.float32).tobytes()).hexdigest()
+            assert digest == config["data_sha256"] == entry["data_sha256"]
+            assert config["config_hash"] == entry["training_config_hash"]
+            assert metrics["config_hash"] == entry["evaluation_config_hash"]
+            assert (metrics["seed"], metrics["K"]) == (seed, K)
+    cfg.lr=1e-3
+    with pytest.raises(ValueError, match="training configuration hash/recipe mismatch"):
+        verify_gate2_run(cfg,seed=0,K=16)
+
+
+def test_armA_gate2_checkpoint_reuse():
+    """Verify every available model and report any missing local checkpoints."""
+    from experiments.diffusion_sweep import load_armA_config, verify_gate2_run
+    cfg = load_armA_config(ROOT / "configs/gaussian_mixture.yaml")
+    missing = 0
     for seed in cfg.seeds:
         for K in cfg.K:
-            provenance=verify_gate2_run(cfg,seed=seed,K=K)
+            run = ROOT / "results/diffusion/baseline_check" / f"seed{seed}_K{K}"
+            if not (run / "model.pt").is_file():
+                missing += 1
+                continue
+            provenance = verify_gate2_run(cfg, seed=seed, K=K)
             assert provenance["data_hash_verified"] and provenance["config_hash_verified"]
-    cfg.lr=1e-3
-    with pytest.raises(ValueError):
-        verify_gate2_run(cfg,seed=0,K=16)
+    if missing:
+        pytest.skip(f"{missing} local baseline model.pt files absent (excluded from Git)")
 
 
 def test_armA_aggregation_exact_transition_peak_and_seed_bootstrap():

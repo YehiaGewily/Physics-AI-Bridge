@@ -1,16 +1,21 @@
 name: physics-ai-bridge
 channels:
   - conda-forge
-  - defaults
 dependencies:
-  - python=3.9
-  - numpy
-  - matplotlib
-  - pandas
-  - scipy
-  - seaborn
-  - tqdm
-  - streamlit
-  - pygame
-  - pytest
+  - python=3.10
   - pip
+  - pip:
+      - numpy==2.2.6
+      - scipy==1.15.3
+      - pandas==2.3.3
+      - pyarrow==22.0.0
+      - matplotlib==3.10.8
+      - seaborn==0.13.2
+      - tqdm==4.67.1
+      - streamlit==1.52.2
+      - pygame==2.6.1
+      - scikit-learn==1.7.2
+      - pyyaml==6.0.3
+      - torch==2.5.1
+      - torchvision==0.20.1
+      - pytest==9.2.0

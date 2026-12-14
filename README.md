@@ -129,7 +129,7 @@ All models use the Ornstein-Uhlenbeck forward process dx = -x dt + sqrt(2) dW, 3
 | Shared-subspace control | K* rises as axes are shared: 947.4, 1134.9, 1332.4 (+40.6%, Pham criterion). |
 | Letters | Depends on the memorization criterion. With per-pair calibrated radii, no trend (slope interval [-0.105, 0.060]). With a fixed radius or the scale-free d1/d2 < 1/3 criterion, K* falls from O/V to E/R (672.6, 621.0, 558.3 for d1/d2). |
 | Speciation time | More correlated classes commit later in both Mixtures and Letters (slope intervals [-1.062, -0.367] and [-1.117, -0.634]). |
-| Inside one model | Generalized trajectories commit to a sample later than memorized ones in 46 of 46 qualifying models. |
+| Inside one model | At the preregistered clone-distance threshold epsilon (ε), generalized trajectories collapse later than memorized ones in 46 of 46 qualifying models. |
 
 Source for every value: `results/diffusion/analysis/numbers.tex`. The full tables, with the macro behind each number, are in [`docs/part4_results.md`](docs/part4_results.md).
 
@@ -164,11 +164,29 @@ A smaller experiment, dense associative memory on EMNIST letters, shows that 26 
 
 ## Reproduce
 
-Parts 1-3 need the packages in `environment.yml`. Part 4 also needs PyYAML and PyTorch; the Letters experiment needs the EMNIST dataset in `data/emnist` and a GPU (the 45-run grid was trained in shards with `--shard` and `--num-shards`). Every script takes `--seed` and writes the seed into its outputs.
+### Set up the environment
+
+Run these commands from the repository root with Git and Conda installed. [`environment.yml`](environment.yml) specifies Python 3.10 and the package versions used for all four parts, including the dashboard and tests.
+
+```bash
+conda env create -f environment.yml
+conda activate physics-ai-bridge
+python -m pip check
+```
+
+The diffusion training configs and GPU convergence tests require CUDA. To match the CUDA 12.1 build used here on an NVIDIA machine, run the following in the activated environment. Check that the last command prints `True` before starting GPU work.
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cu121 torch==2.5.1+cu121 torchvision==0.20.1+cu121
+python -c "import torch; print(torch.cuda.is_available())"
+```
+
+### Run Parts 1–3
+
+Use a separate checkout for experiments that regenerate tracked figures and tables. The RBM trainer protects existing outputs. The command below writes to a new directory under `results/rbm/`. Choose another unused directory for each repeat.
 
 ```bash
 # Part 1: interactive dashboard
-pip install -r spin-equilibrium/requirements.txt
 streamlit run spin-equilibrium/viz/dashboard.py
 
 # Part 1
@@ -184,26 +202,49 @@ python experiments/hopfield_spurious_states.py --seed 42
 python experiments/hopfield_energy_landscape.py
 
 # Part 3
-python experiments/rbm_train.py
+python experiments/rbm_train.py --seed 0 1 2 --output-dir results/rbm/reproduction
+```
 
-# Part 4
+### Run Part 4
+
+**Rebuild the tables without training.** The [results tables](docs/part4_results.md), figures and per-run metrics are in Git. These commands read the tracked manifests and rewrite the summary tables and plots. Run them in a separate checkout to preserve the published files.
+
+```bash
+python experiments/diffusion_aggregate.py --arm A --seed 0
+python experiments/diffusion_aggregate.py --arm B --seed 0
+```
+
+**Retrain on a GPU.** Full figure regeneration needs generated samples and Parquet files, which Git excludes. For a fresh training run, copy `configs/`, `experiments/`, `diffusion_memory/` and `ising_simulation/` to a new directory. Keep the original checkout intact. Run the commands below from the new directory with an empty `results/` tree. The drivers reuse existing runs or reject conflicting manifests.
+
+```bash
+python experiments/emnist_pair_selection.py --root data/emnist --seed 0                # download EMNIST Balanced
 python experiments/diffusion_speciation_check.py --config configs/speciation_check.yaml --seed 0
 python experiments/diffusion_baseline_check.py --config configs/baseline_check.yaml --seed 0
+```
+
+After the baseline finishes, copy [`gate2_report_K512.json`](results/diffusion/baseline_check/gate2_report_K512.json) from the original checkout into `results/diffusion/baseline_check/` alongside the new `gate2_report.json`. The Mixtures sweep checks both reports for baseline provenance. The Letters pilot prepares the classifiers and establishes the evaluation settings for the grid. Use `--shard` and `--num-shards` on the Letters sweep to distribute it across GPUs.
+
+```bash
 python experiments/diffusion_sweep.py --config configs/gaussian_mixture.yaml --seed 0   # Mixtures, 96 models
+python experiments/diffusion_sweep.py --pilot --seed 0                                 # E/R pilot
 python experiments/diffusion_sweep.py --config configs/emnist_pairs.yaml --seed 0       # Letters, 45 models (GPU)
 python experiments/diffusion_shared_subspace.py --full --seed 0                        # control, 63 models
 python experiments/diffusion_aggregate.py --arm A --seed 0                             # Mixtures tables
 python experiments/diffusion_aggregate.py --arm B --seed 0                             # Letters tables
+python experiments/diffusion_threshold_sensitivity.py --controls --seed 0
+python experiments/diffusion_speciation_offset.py --seed 0
 python experiments/diffusion_analysis.py --seed 0                                      # numbers.tex, F1-F7
 python experiments/hopfield_diffusion_bridge.py --seed 0                               # F8
 python experiments/teaching_denseam.py --seed 0                                        # dense associative memory
 ```
 
-Tests check the code against exact results (for example, exact enumeration of a 4 × 4 Ising lattice):
+### Check the results
+
+Run tests from the checkout with the tracked results. The fast suite checks exact results, training data hashes and saved metrics. On a fresh clone, pytest reports skips for private paper sources, baseline checkpoints and Mixtures samples that are absent. The full suite includes CUDA training and can write convergence files under `results/diffusion/`. The E/R pilot comparison also needs EMNIST and the local pilot checkpoint and samples.
 
 ```bash
-pytest -q -m "not slow"   # fast suite
-pytest -q                 # includes slow tests
+python -m pytest -q -rs -m "not slow"   # fast suite
+python -m pytest -q -rs                 # includes slow tests
 ```
 
 ## Repository structure

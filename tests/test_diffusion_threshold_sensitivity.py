@@ -6,6 +6,7 @@ script's own earlier output.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -111,12 +112,35 @@ def test_null_rates_count_inclusive_threshold_hits_exactly():
     assert rates == {"null_memorized_rate": .5, "null_spurious_rate": .25}
 
 
-@pytest.mark.skipif(not (ROOT / "results/diffusion/gaussian_mixture/run_manifest.json").exists(), reason="Mixtures results absent")
-def test_real_run_relabelled_at_stored_thresholds_reproduces_stored_labels():
+@pytest.fixture
+def mixture_entry() -> dict:
+    """Select the archived run used for the label comparison."""
+    manifest = json.loads((ROOT / "results/diffusion/gaussian_mixture/run_manifest.json").read_text())
+    return next(e for e in manifest["runs"] if e["rho"] == .5 and e["seed"] == 1 and e["K"] == 512)
+
+
+def test_real_run_training_data_and_thresholds(mixture_entry: dict) -> None:
+    """Verify tracked inputs without relying on the generated samples."""
+    from experiments.diffusion_threshold_sensitivity import _geometry
+    entry = mixture_entry
+    cfg, _, _, pool, _ = _geometry(entry["rho"], entry["seed"])
+    run = ROOT / resolve_result_path(entry["path"])
+    config = json.loads((run / "config.json").read_text())
+    metrics = json.loads((run / "metrics.json").read_text())
+    digest = hashlib.sha256(pool[:entry["K"]].astype(np.float32).tobytes()).hexdigest()
+    assert digest == entry["data_sha256"] == config["data_sha256"]
+    assert metrics["config_hash"] == entry["evaluation_config_hash"]
+    assert metrics["tau_M"] == cfg.tau_M_rms * np.sqrt(cfg.d)
+    assert metrics["tau_dup"] == cfg.tau_dup_rms * np.sqrt(cfg.d)
+
+
+def test_real_run_relabelled_at_stored_thresholds_reproduces_stored_labels(mixture_entry: dict):
     """Integration check on saved data: regenerated training set hash and stored labels must match."""
     from experiments.diffusion_threshold_sensitivity import load_run
-    manifest = json.loads((ROOT / "results/diffusion/gaussian_mixture/run_manifest.json").read_text())
-    entry = next(e for e in manifest["runs"] if e["rho"] == .5 and e["seed"] == 1 and e["K"] == 512)
+    entry = mixture_entry
+    samples = ROOT / resolve_result_path(entry["path"]) / "samples.pt"
+    if not samples.is_file():
+        pytest.skip(f"Local {samples.relative_to(ROOT)} absent (excluded from Git)")
     threads = torch.get_num_threads()
     torch.set_num_threads(1)  # the Part 4 drivers evaluate with one thread; distances are then bit-exact
     try:
@@ -124,7 +148,7 @@ def test_real_run_relabelled_at_stored_thresholds_reproduces_stored_labels():
     finally:
         torch.set_num_threads(threads)
     assert run["data_sha256_verified"]
-    stored = torch.load(ROOT / resolve_result_path(entry["path"]) / "samples.pt", weights_only=False)
+    stored = torch.load(samples, weights_only=False)
     np.testing.assert_array_equal(run["d_train"], np.asarray(stored["d1"]))
     tau = json.loads((ROOT / resolve_result_path(entry["path"]) / "metrics.json").read_text())["tau_M"]
     np.testing.assert_array_equal(
